@@ -1,6 +1,1009 @@
 {
-  "syncedAt": "2026-12-01T12:56:53.345Z",
+  "syncedAt": "2026-12-03T21:21:22.924Z",
   "posts": [
+    {
+      "id": "42bebb8a-c86a-810b-a3c9-fff751e4f002",
+      "title": "卸下堅強的面具：Ashley Walters 談恐懼、教養與家庭關係",
+      "slug": "ashley-walters-fear-and-fatherhood-42bebb8a",
+      "date": "2026-12-03",
+      "topic": "family",
+      "status": "Published",
+      "publishedAt": "2026-12-03",
+      "updatedAt": "2026-12-03T12:03:00.000Z",
+      "excerpt": "從 Ashley Walters 的生命經驗反思情緒表達、親子期待、關係界線與尋求支持。",
+      "episode": {
+        "url": "https://podcasts.apple.com/tw/podcast/what-you-learn-when-you-listen-to-angry-young-men-ashley/id1347973549?i=1000802867311&l=en-GB"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "在家庭裡能表達情緒，到了同儕群體卻必須裝作毫不在乎，這種落差可能讓人逐漸習慣隱藏自己的需要。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "英國演員 Ashley Walters 在《Modern Wisdom》訪談中，回顧成長、親子關係與戒癮經驗。以下是從他的個人敘事延伸出的家庭生活反思，不是對所有男性的心理診斷。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-42bebb8ac8",
+          "inlines": [
+            {
+              "text": "憤怒之外，還有哪些情緒？"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "Walters 談到自己曾因外界壓力而掩飾情緒。對家人而言，理解憤怒背後可能存在的恐懼、羞恥或挫折，有助於開啟對話。但憤怒並非必然源於恐懼，理解原因也不代表容許暴力。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-42bebb8ac8",
+          "inlines": [
+            {
+              "text": "成功與期待"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "當責任增加，原有的自我認知可能受到挑戰。與其要求自己永遠表現出色，不如辨別哪些期待是必要責任，哪些只是對他人評價的猜測。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-42bebb8ac8",
+          "inlines": [
+            {
+              "text": "教養不等於追求零失誤"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "Walters 回顧家庭對完美的要求，並分享自己成為父親後更重視孩子的投入。家長可以提供具體回饋，讓孩子知道錯誤是可以討論和修正的，而不是人格價值的判決。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-42bebb8ac8",
+          "inlines": [
+            {
+              "text": "理解與界線可以並存"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "訪談談及他與父親的複雜關係。理解他人的成長背景是一種可能的反思方式，卻不是原諒或恢復聯絡的義務。面對傷害，仍應維護自身與家人的安全。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-42bebb8ac8",
+          "inlines": [
+            {
+              "text": "戒癮需要適當支持"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "Walters 分享自己接受戒癮協助的經歷。這是個人生命故事，不能據此認定成癮只源於心理問題，也不能將自我接納視為治療的替代品。若酒精或其他物質使用已影響生活，應尋求合格醫療專業協助。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-42bebb8ac8",
+          "inlines": [
+            {
+              "text": "家庭微練習"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            {
+              "inlines": [
+                {
+                  "text": "情緒辨識：衝突時先停止傷害性的言語，待情緒較穩定後，用具體語句描述自己的需要。"
+                }
+              ]
+            },
+            {
+              "inlines": [
+                {
+                  "text": "教養回饋：把對孩子的評價改成對行為的描述，指出已完成的努力與可改善之處。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-42bebb8ac8",
+          "inlines": [
+            {
+              "text": "結論"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "家庭中的信任不需要建立在永遠正確或毫無恐懼的形象上。承認限制、尊重界線並願意承擔行為責任，是建立關係的具體方向。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-42bebb8ac8",
+          "inlines": [
+            {
+              "text": "參考來源"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            {
+              "inlines": [
+                {
+                  "text": "Modern Wisdom：Ashley Walters 專訪節目頁",
+                  "href": "https://podcasts.apple.com/tw/podcast/what-you-learn-when-you-listen-to-angry-young-men-ashley/id1347973549?i=1000802867311&l=en-GB"
+                }
+              ]
+            },
+            {
+              "inlines": [
+                {
+                  "text": "訪談逐字稿（第三方轉錄）",
+                  "href": "https://podcasts.happyscribe.com/modern-wisdom/what-you-learn-when-you-listen-to-angry-young-men-ashley-walters-1178"
+                }
+              ]
+            },
+            {
+              "inlines": [
+                {
+                  "text": "節目日期與介紹",
+                  "href": "https://www.radioguide.fm/podcast/modern-wisdom/what-you-learn-when-you-listen-to-angry-young-men-ashley-walters-1178-dc23220d"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "source": "notion"
+    },
+    {
+      "id": "42aebb8a-c86a-8108-aaa5-dc729f178cde",
+      "title": "阿奎那的信仰與理性：從理解異議到追尋真正的幸福",
+      "slug": "aquinas-faith-reason-happiness-42aebb8a",
+      "date": "2026-12-02",
+      "topic": "spirit",
+      "status": "Published",
+      "publishedAt": "2026-12-02",
+      "updatedAt": "2026-12-02T12:04:00.000Z",
+      "excerpt": "從阿奎那的生平與經院哲學出發，思考理性對話、人生目的及信仰中的謙卑。",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "科技可以幫助我們更快取得資訊，卻不能替我們決定什麼值得追求。中世紀思想家托馬斯・阿奎那的著作，提供了一個從信仰、理性與人生目的重新思考這個問題的角度。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-42aebb8ac8",
+          "inlines": [
+            {
+              "text": "中世紀並非只有思想停滯"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "阿奎那生活於十三世紀，當時歐洲大學逐漸發展，希臘哲學經由不同語言的翻譯與學術交流進入拉丁世界。他在這個背景下嘗試整合亞里斯多德哲學與基督教神學。這並不表示中世紀沒有思想衝突，而是提醒我們不要用單一標籤概括整個時代。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-42aebb8ac8",
+          "inlines": [
+            {
+              "text": "在家族期待與個人志向之間"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "阿奎那出身富裕家庭，選擇加入道明會，與家人的安排不同，曾因此受到家族拘禁。後來他跟隨大阿爾伯特學習。至於「啞牛」綽號、老師的預言及其他戲劇性的生平故事，主要來自後世傳記傳統，不能全部視為可獨立證實的史實。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-42aebb8ac8",
+          "inlines": [
+            {
+              "text": "先理解異議，再提出自己的論證"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "《神學大全》的許多條目先列出異議，再提出作者的論證，最後回應各項異議。這種經院哲學的寫作結構，可以作為今天練習理性對話的參考。它與現代所稱的鋼鐵人論證有相似之處，但並非完全相同的方法。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "當我們不同意一個觀點時，先確認自己能否準確重述它，比急著找出對方的漏洞更有助於釐清分歧。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-42aebb8ac8",
+          "inlines": [
+            {
+              "text": "幸福不只是擁有更多"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "在《神學大全》的倫理學討論中，阿奎那探討財富、名聲、權力與享樂是否足以構成人的終極幸福。他的神學立場認為，完全的幸福在於與上帝的關係，而不是單靠人的成就取得。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "這是基督教哲學與神學的主張，不是心理學研究證實的普遍療效。它提供的反思是：我們是否把原本只是工具的事物，當成了人生最終目的？"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-42aebb8ac8",
+          "inlines": [
+            {
+              "text": "理性也需要承認自身有限"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "阿奎那晚年停止寫作，《神學大全》未能由他本人完成。傳記傳統記載，他曾以稻草比喻自己已完成的著作，相對於他所領受的啟示。這段敘述適合放在其宗教生命的脈絡中理解，而非當作可驗證的超自然事件。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-42aebb8ac8",
+          "inlines": [
+            {
+              "text": "今天的兩個微練習"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            {
+              "inlines": [
+                {
+                  "text": "遇到意見分歧時，先以對方可能接受的方式重述其主張，再區分事實、價值判斷與自己的推論。"
+                }
+              ]
+            },
+            {
+              "inlines": [
+                {
+                  "text": "盤點近期重要目標，辨別哪些是必要資源，哪些是自己真正重視的價值。對基督徒而言，也可以在禱告中重新檢視這些目標與信仰的關係。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "這些是本文的生活反思建議，不保證消除焦慮，也不能取代心理健康專業協助。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-42aebb8ac8",
+          "inlines": [
+            {
+              "text": "結論"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "阿奎那的思想提醒我們，認真思考與信仰並不必然互斥。理解異議、辨認人生目的，以及承認自身知識的有限，都是今天仍可實踐的態度。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-42aebb8ac8",
+          "inlines": [
+            {
+              "text": "參考來源"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            {
+              "inlines": [
+                {
+                  "text": "Stanford Encyclopedia of Philosophy：Thomas Aquinas",
+                  "href": "https://plato.stanford.edu/entries/aquinas/"
+                }
+              ]
+            },
+            {
+              "inlines": [
+                {
+                  "text": "Stanford Encyclopedia of Philosophy：Saint Thomas Aquinas，倫理與幸福",
+                  "href": "https://plato.stanford.edu/archives/spr2020/entries/aquinas/"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "source": "notion"
+    },
+    {
+      "id": "429ebb8a-c86a-814c-95ab-cc0437aeacc7",
+      "title": "人生沒有序曲：Chris Williamson 談延遲生活的觀念",
+      "slug": "deferred-life-429ebb8a",
+      "date": "2026-12-01",
+      "topic": "mood",
+      "status": "Published",
+      "publishedAt": "2026-12-01",
+      "updatedAt": "2026-12-01T12:47:00.000Z",
+      "excerpt": "辨別必要的等待與習慣性的延後，透過日常微練習，讓重要的人與事在現在就有位置。",
+      "episode": {
+        "url": "https://podcasts.apple.com/tw/podcast/chris-williamson-if-you-dont-fix-this-now-2026-is-already/id1291423644?i=1000743018029"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "等專案完成、等存夠錢、等孩子長大，再開始好好生活。這些想法可能出於真實責任，但若把所有重要的事都留給未來，生活便容易變成不斷延後的計畫。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "《Modern Wisdom》主持人 Chris Williamson 在 2025 年 12 月 29 日播出的《The Diary of a CEO》訪談中，談到延遲生活的觀念（Deferred Life Hypothesis）。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-429ebb8ac8",
+          "inlines": [
+            {
+              "text": "人生不必等待正式開場"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "Williamson 用這個概念描述一種生活態度：認為現在只是準備期，真正有意義的人生必須等到某個里程碑之後才開始。這是訪談提出的反思框架，不是已確立的臨床診斷或心理學因果理論。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "努力追求未來與珍惜現在並不矛盾。真正值得區分的是，有哪些延後源於必要條件，又有哪些只是習慣性的等待。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-429ebb8ac8",
+          "inlines": [
+            {
+              "text": "改變需要持續投入"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "訪談引用了 Jeff Bezos 的股東信。Bezos 在 2020 年度股東信中以維持差異需要持續投入為比喻，談論個人與組織保持特色的價值。將它運用在生活上，可以提醒我們：新的習慣需要具體行動，而不只是期待。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "這個比喻不能與統計學的回歸平均值畫上等號，也不能當作心理學機制的證明。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-429ebb8ac8",
+          "inlines": [
+            {
+              "text": "兩個日常微練習"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "h-429ebb8ac8",
+          "inlines": [
+            {
+              "text": "寫下等待清單"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "列出目前反覆出現的「等……就……」，辨別開始所需的真正條件。例如，完整的運動計畫可以需要安排，但在安全且身體狀況允許時，短時間散步未必需要等到工作告一段落。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "h-429ebb8ac8",
+          "inlines": [
+            {
+              "text": "從年長的自己回看今天"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "想像年長後的自己重視哪些事情，將其中一項轉成目前能執行的小行動。這是一種價值整理練習，不是預測未來。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "如果反思涉及創傷或造成持續困擾，不必強迫自己獨自面對，可以尋求可信任的人或心理健康專業支持。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-429ebb8ac8",
+          "inlines": [
+            {
+              "text": "結論"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "追求長期目標不必以暫停當下的生活為代價。辨別必要的等待與可以開始的行動，讓重要的關係、休息與責任在現在就有位置。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-429ebb8ac8",
+          "inlines": [
+            {
+              "text": "參考來源"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            {
+              "inlines": [
+                {
+                  "text": "The Diary of a CEO：Chris Williamson — 2025 年 12 月 29 日訪談",
+                  "href": "https://podcasts.apple.com/tw/podcast/chris-williamson-if-you-dont-fix-this-now-2026-is-already/id1291423644?i=1000743018029"
+                }
+              ]
+            },
+            {
+              "inlines": [
+                {
+                  "text": "訪談逐字稿（第三方轉錄）",
+                  "href": "https://podcasts.happyscribe.com/the-diary-of-a-ceo-with-steven-bartlett/chris-williamson-if-you-don-t-fix-this-now-2026-is-already-over"
+                }
+              ]
+            },
+            {
+              "inlines": [
+                {
+                  "text": "Amazon：2020 年度股東信",
+                  "href": "https://www.aboutamazon.com/news/company-news/2020-letter-to-shareholders"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "source": "notion"
+    },
+    {
+      "id": "428ebb8a-c86a-8126-bdbf-ed57adaf8730",
+      "title": "記憶不是錄影機：比記得更多更重要的是記得更好",
+      "slug": "memory-reconstruction-remember-what-matters-428ebb8a",
+      "date": "2026-12-01",
+      "topic": "body",
+      "status": "Published",
+      "publishedAt": "2026-12-01",
+      "updatedAt": "2026-12-01T12:47:00.000Z",
+      "excerpt": "從 Charan Ranganath 的研究觀點認識記憶重建、專注與睡眠的重要性，建立日常學習習慣。",
+      "episode": {
+        "url": "https://www.youtube.com/watch?v=zzIsNmAwJr4"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "忘記昨天吃過什麼，或一時想不起新同事的名字，不代表大腦一定出了問題。神經科學家 Charan Ranganath 在 Talks at Google 介紹著作《Why We Remember》，提醒我們：記憶並非完整錄影，而是支持理解、學習與未來行動的能力。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-428ebb8ac8",
+          "inlines": [
+            {
+              "text": "記憶是一幅畫，而非一張照片"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "回憶會受到既有知識、注意力與當前情境影響。我們對同一事件的記憶可能不同，因此不能只因自己記得很清楚，就認定所有細節完全正確。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-428ebb8ac8",
+          "inlines": [
+            {
+              "text": "感官線索與注意力"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "熟悉的氣味、旋律或場所可能喚起過去的經驗。在學習時刻意注意重點、理解脈絡，並將新資訊與已有知識連結，能讓日後回想更有依據。這不是保證記住每個細節的方法。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-428ebb8ac8",
+          "inlines": [
+            {
+              "text": "年齡、疲勞與睡眠"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "Ranganath 在 UC Davis 的訪談中談及年齡、注意力與睡眠對記憶的影響。健康老化的記憶表現存在個體差異，部分已累積的知識仍可維持。睡眠亦與記憶鞏固有關，但不能據此宣稱某種睡眠方法可以預防阿茲海默症。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "如果記憶變化持續影響日常生活，應由合格醫療專業人員評估，而非自行診斷。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-428ebb8ac8",
+          "inlines": [
+            {
+              "text": "今天的兩個記憶練習"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "h-428ebb8ac8",
+          "inlines": [
+            {
+              "text": "主動回想"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "讀完一段資料後，合上書本，用自己的話說出重點，再翻回去核對。Karpicke 與 Roediger 的外語單字研究支持提取練習對長期學習的價值。這比刻意在睡眠中播放聲音更適合一般日常練習。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "h-428ebb8ac8",
+          "inlines": [
+            {
+              "text": "留意重要時刻"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "與家人吃飯或和朋友交談時，暫時放下手機，留意當下的內容與感官細節。事後簡短記錄對自己重要的事情，不必追求完整重現。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-428ebb8ac8",
+          "inlines": [
+            {
+              "text": "結論"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "記憶的價值不只在於保存資訊，更在於如何運用經驗。把注意力放在重要內容、練習主動回想，並維持適當休息，是比追求記住所有細節更實際的方向。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-428ebb8ac8",
+          "inlines": [
+            {
+              "text": "參考來源"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            {
+              "inlines": [
+                {
+                  "text": "Talks at Google：Charan Ranganath — Why We Remember",
+                  "href": "https://www.youtube.com/watch?v=zzIsNmAwJr4"
+                }
+              ]
+            },
+            {
+              "inlines": [
+                {
+                  "text": "UC Davis：The Nuances of Memory with Charan Ranganath",
+                  "href": "https://www.ucdavis.edu/blog/nuances-memory-charan-ranganath"
+                }
+              ]
+            },
+            {
+              "inlines": [
+                {
+                  "text": "Karpicke & Roediger：The critical importance of retrieval for learning",
+                  "href": "https://pubmed.ncbi.nlm.nih.gov/18276894/"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "source": "notion"
+    },
+    {
+      "id": "426ebb8a-c86a-813e-931c-cf00410b2b42",
+      "title": "青少年網路安全：從 764 暴力網絡看見親子信任的重要性",
+      "slug": "youth-online-safety-764-parental-trust-426ebb8a",
+      "date": "2026-12-01",
+      "topic": "society",
+      "status": "Published",
+      "publishedAt": "2026-12-01",
+      "updatedAt": "2026-12-01T12:47:00.000Z",
+      "excerpt": "從 FBI 與美國司法部公開資料認識青少年網路操控威脅，透過親子信任與帳號安全建立求助防線。",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "一講到網路安全，我們常想到密碼、釣魚簡訊與金錢詐騙。然而，青少年面對的風險不只如此：有些網路暴力團體透過威脅、情緒操控與孤立感，侵害未成年人及其他脆弱族群。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-426ebb8ac8",
+          "inlines": [
+            {
+              "text": "764 網絡提醒我們什麼？"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "FBI 公告指出，764 等暴力網絡在不同國家與線上平台活動，部分成員追求圈內的惡名與地位。這些案件未必以金錢為主要目的，但也不能把所有成員的動機概括為同一種。美國司法部曾公告相關起訴，後續亦公布一名領導者就共謀性剝削未成年人認罪。其餘未經判決的指控仍須區別看待。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-426ebb8ac8",
+          "inlines": [
+            {
+              "text": "家長可以辨識的警訊"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "孩子突然害怕某位網友、收到威脅、對網路活動表現出異常恐懼，或明顯退縮，都是值得關心的情況。這些現象不是單獨判定受害的證據，而是適合進一步了解的訊號。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "公開個資與帳號外洩也可能增加風險。檢查家庭成員的社群公開設定，避免使用重複密碼，並開啟多因素驗證。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-426ebb8ac8",
+          "inlines": [
+            {
+              "text": "關係優先，安全措施同步"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "FBI 建議家長持續與孩子談論線上活動。當孩子遇到威脅，先確認人身安全與即時需求，再共同處理帳號、平台通報及求助。適當的裝置限制可以是防護措施，但不應讓孩子以為坦白就必然遭到處罰。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "若有威脅，避免自行與加害者交涉，保留非私密的必要通訊紀錄與帳號資訊，不轉傳兒少私密影像；向平台及警方求助。若有人身危險，應立即聯絡當地緊急救援服務。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-426ebb8ac8",
+          "inlines": [
+            {
+              "text": "今天的家庭微練習"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            {
+              "inlines": [
+                {
+                  "text": "建立求助約定：讓孩子知道遇到威脅時可以先告訴可信任的大人，家人會優先處理安全，而非責罵。"
+                }
+              ]
+            },
+            {
+              "inlines": [
+                {
+                  "text": "一起檢查帳號安全：設定不同密碼、多因素驗證及合適的隱私設定，並討論陌生人聯絡與通報方式。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-426ebb8ac8",
+          "inlines": [
+            {
+              "text": "結論"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "家庭數位安全不只依賴工具，也依賴孩子能否及早求助。讓安全措施與親子信任互相支持，比單靠限制裝置更完整。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-428ebb8ac8",
+          "inlines": [
+            {
+              "text": "參考來源"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            {
+              "inlines": [
+                {
+                  "text": "FBI：暴力網路組織對未成年人及脆弱族群的威脅",
+                  "href": "https://www.fbi.gov/investigate/cyber/alerts/2025/violent-online-networks-target-vulnerable-and-underage-populations-across-the-united-states-and-around-the-globe"
+                }
+              ]
+            },
+            {
+              "inlines": [
+                {
+                  "text": "美國司法部：764 相關起訴公告",
+                  "href": "https://www.justice.gov/opa/pr/leaders-764-arrested-and-charged-operating-global-child-exploitation-enterprise"
+                }
+              ]
+            },
+            {
+              "inlines": [
+                {
+                  "text": "美國司法部：764 領導者認罪公告",
+                  "href": "https://www.justice.gov/opa/pr/leader-global-violent-extremist-network-764-pleads-guilty-conspiracy-sexually-exploit-minors"
+                }
+              ]
+            },
+            {
+              "inlines": [
+                {
+                  "text": "FBI：致家長與教師的公開信",
+                  "href": "https://www.fbi.gov/contact-us/field-offices/dallas/news/fbi-dallas-open-letter-to-parents-guardians-and-teachers"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "source": "notion"
+    },
     {
       "id": "425ebb8a-c86a-8151-b40c-db7f680629ab",
       "title": "低薪、卡債、伴侶避談錢怎麼辦？《自動千萬富翁》作者給 4 大族群的 5 個「自動駕駛」理財法則",

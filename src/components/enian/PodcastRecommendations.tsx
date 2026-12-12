@@ -230,7 +230,7 @@ export default function PodcastRecommendations() {
             <SectionHeader
               eyebrow="E 人 I 碎念"
               title="找到喜歡的節目後，也歡迎回來這裡。"
-              lead="《E 人 I 碎念》每週一到週六更新，用白話又有梗的方式聊科技、資安、家庭、信仰與社會觀察。如果你從這份推薦清單找到共鳴，這裡大概也會是你的頻率。"
+              lead="《E 人 I 碎念》每週更新一集，用白話又有梗的方式聊科技、資安、家庭、信仰與社會觀察。如果你從這份推薦清單找到共鳴，這裡大概也會是你的頻率。"
             />
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <a href="/#tune-in" data-event="click_cta_rec_page" className={BTN_PRIMARY}>

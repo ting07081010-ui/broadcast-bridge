@@ -200,7 +200,7 @@ export default function BlogHome({ index }: { index: BlogIndex }) {
           每日碎念
         </h1>
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground lg:text-[17px]">
-          週一到週六，一天一個主題，從身體、心情、靈命寫到家庭、事業、社會。聽完節目，回來把想法寫慢一點。
+          從身體、心情、靈命寫到家庭、事業與社會。聽完節目，回來把想法寫慢一點。
         </p>
       </header>
 

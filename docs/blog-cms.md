@@ -27,10 +27,21 @@ NOTION_TOKEN=... NOTION_BLOG_DATABASE_ID=... node scripts/sync-blog.ts
 - 仍在 Notion 的既有文章會預留原網址；若舊快照已有重複網址，整批同步會停止以避免資料不一致。
 - 任何網路或權限錯誤都會整批中止，既有快照不變。 Notion 分頁回應格式不完整或游標重複時也會中止，避免寫入截斷的快照。 Notion 請求每次最多等待 15 秒；限流、伺服器錯誤和網路失敗最多重試至共 3 次。
 - 圖片下載（含讀取內容）最多等待 15 秒；網路錯誤或逾時會中止整批並保留原快照。圖片若回傳 HTTP 錯誤、格式不支援或尺寸無法讀取，會標記該篇並列出區塊 ID；來源網址不會寫入錯誤訊息。
-- 正文包含 `FINAL_CONTENT_BUNDLE.md`、`[web:數字]`／`[file:數字]` 引用標記或「【內部註記】」時，會在同步紀錄及內容 PR 提醒編輯者確認；原文保留，需人工判斷是否公開。
+- 同步會印出污染命中總數及逐篇 JSON 報告（`slug`、`path`、`contaminated`、`reasons`）。強特徵另印成 `提醒【污染】`，沿用既有 workflow 的 Editorial review 區塊帶進同步 PR。污染提醒本身不影響同步退出碼。
 - 單篇含未支援內容時只阻擋那一篇，並印出標題、頁面 ID 與 block ID；結束碼為 2。成功轉換的文章仍寫進快照。
 - 新快照與現有同步 PR 的文章和圖片完全相同時，不重複建立 PR；不同內容仍另開 PR，既有審核分支不會被改寫。
 - 排程同步若結束碼為 2，仍會為已轉換的內容開 PR，並在內文列出被阻擋的文章；工作最後標成失敗，讓阻擋維持可見。結束碼 1（整批失敗）不開 PR，也不覆寫快照。
+
+## 污染判定與索引
+
+`src/lib/blog/contamination.ts` 由同步、單篇頁、sitemap 與 `/blog` 結構化資料共用。標題、摘要或正文命中以下任一強特徵即標記：
+
+- `FINAL_CONTENT_BUNDLE`、`[web:數字]` 或 `[file:數字]`。
+- `【草稿待查核】`、`編輯與搬運紀錄（非正文）`、`【待大E補`、`【內部註記】`。
+- `VIDEO_SCRIPTS.md`、`THREADS_SERIES.md`、`BLOG_MASTER.md`、`IG_CAROUSEL_PLAN.md` 等程式列明的製作檔名。
+- 同段有「縮圖」或 Thumbnail 及 Variant A／B／C、獨立的「發布計畫」標題，或 Image Prompt／Midjourney Prompt。
+
+`draft-` 開頭的 slug 只列為輔助訊號。單獨的 prompt 或 hashtag 不觸發。命中的公開文章保留原文、HTTP 200 與站內列表，單篇頁加上 `noindex, nofollow`，並自 sitemap 的文章網址及 `/blog` 的最新文章 ItemList 排除。可依同步 PR 警示回到 Notion 修正文案。修正後若已無強特徵，快照更新後就會恢復索引。
 
 ## Notion 資料庫欄位（提案，尚未建立）
 
@@ -82,8 +93,20 @@ NOTION_TOKEN=... NOTION_BLOG_DATABASE_ID=... node scripts/sync-blog.ts
 ## 測試
 
 ```bash
-node --test src/lib/blog/blog.test.ts
+node --test src/lib/blog/blog.test.ts src/lib/enian/feed.test.ts src/lib/blog/contamination.test.ts src/lib/analytics/analytics.test.ts
 ```
+
+## PostHog 追蹤設定
+
+在 Cloudflare Workers Builds 的 **Settings → Build → Build variables and secrets** 設定建置期變數，再重新建置。Vite 會把 `VITE_` 變數放進瀏覽器 bundle，只能填瀏覽器端可公開的資料。
+
+- `VITE_POSTHOG_KEY` 填 PostHog 的 Project API key。空值時瀏覽器不載入 SDK 或發追蹤請求。
+- `VITE_POSTHOG_HOST` 填事件接收網址。預設為 `https://us.i.posthog.com`，其他地區或自架站填相應網址。
+- 啟用後，瀏覽器會延後載入由 `posthog-js` npm 套件打包的 SDK，並停用 SDK 的外部指令碼載入。SDK 載入失敗時，網站仍可閱讀與切換頁面。
+- 追蹤初次載入和路徑切換的 `$pageview`、影音平台連結的 `platform_clicked`，以及在同一次閱讀停留達 30 秒且正文捲動達 50% 的 `article_engaged`。首次帶有 `utm_*` 的入口參數會在同一個瀏覽器保留。
+- 內部人員從帶 `?_int=1` 的網址進站。該瀏覽器的事件會帶 `is_internal: true`，在 PostHog 報表設定事件屬性篩選，排除 `is_internal = true`。也可等 SDK 初始化後，在瀏覽器 console 呼叫 `window.posthog.setInternalOrTestUser()`，再使用 PostHog 的內部與測試使用者篩選。
+
+參考 [Cloudflare Workers Builds 設定](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)及 [PostHog JavaScript Web SDK](https://posthog.com/docs/libraries/js)。
 
 ## 2026-11-27 同步阻擋排查
 

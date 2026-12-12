@@ -17,7 +17,7 @@ import {
   SECONDARY_CTA,
   WHO_FOR,
   TOPICS,
-  SCHEDULE,
+  EPISODE_THEMES,
   MISSION,
   SOCIAL_LINKS,
   type PlatformKey,
@@ -116,8 +116,7 @@ function TunerDial() {
 
 function Hero() {
   const proofItems = [
-    "週一到週六固定更新",
-    "Spotify、Apple Podcasts、YouTube 同步上架",
+    "Spotify、Apple Podcasts、YouTube 都找得到",
     "科技、資安、家庭、信仰一次收聽",
   ];
 
@@ -136,12 +135,12 @@ function Hero() {
               {PODCAST.frequency}
             </span>
             <span aria-hidden="true" className="h-3 w-px bg-border" />
-            <span>中文 Podcast・週一到週六更新</span>
+            <span>中文 Podcast・每週更新一集</span>
           </p>
           <h1 className="text-balance text-[34px] font-semibold leading-[1.2] tracking-[-0.02em] text-foreground sm:text-[44px] xl:text-[52px]">
             把科技、信仰與家庭，
             <br className="hidden sm:block" />
-            聊成你每天都想打開的一集。
+            聊成你每週都想打開的一集。
           </h1>
           <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-foreground sm:text-lg sm:leading-relaxed">
             《{PODCAST.name}》由 {PODCAST.hostName} 主持，
@@ -270,23 +269,18 @@ function Schedule() {
   return (
     <section id="schedule" className="border-b border-border">
       <div className={cn(CONTAINER, SECTION_Y)}>
-        <SectionHeader
-          eyebrow="節目單"
-          title="每週節目頻道"
-          lead="一週六天、每天一個固定單元，固定時段陪你度過。"
-        />
+        <SectionHeader eyebrow="節目單" title="節目聊什麼？" />
         {/* 單一外框＋髮線分隔的節目表，取代六張獨立卡片 */}
-        <ol className="mt-8 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-          {SCHEDULE.map((s) => (
-            <li key={s.day} className="flex items-baseline gap-4 bg-background p-5 sm:p-6">
-              <span className="w-9 shrink-0 text-sm font-semibold text-accent">{s.day}</span>
+        <ul className="mt-8 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+          {EPISODE_THEMES.map(({ name, topic }) => (
+            <li key={name} className="bg-background p-5 sm:p-6">
               <div>
-                <h3 className="text-[17px] font-semibold leading-snug text-foreground">{s.unit}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{s.topic}</p>
+                <h3 className="text-[17px] font-semibold leading-snug text-foreground">{name}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{topic}</p>
               </div>
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
     </section>
   );

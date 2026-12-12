@@ -6,7 +6,7 @@ import { PODCAST, PLATFORMS } from "@/lib/enian/constants";
 
 const SEO_TITLE = "E 人 I 碎念｜科技、信仰、家庭與生活觀察 Podcast";
 const SEO_DESC =
-  "《E 人 I 碎念》是一個結合科技宅文化、資安觀察、基督信仰、家庭生活與社會時事的輕鬆 Podcast。週一到週六，用專業中帶點詼諧的方式，陪你一起思考生活大小事。";
+  "《E 人 I 碎念》每週更新一集，聊科技宅文化、資安、基督信仰、家庭與社會時事，用專業中帶點詼諧的方式，陪你一起思考生活大小事。";
 const SITE_URL = "https://emting.life/";
 
 export const Route = createFileRoute("/")({

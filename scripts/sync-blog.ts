@@ -32,7 +32,8 @@ import type {
   ResolvedImage,
 } from "../src/lib/blog/notion.ts";
 import { fetchNotionJson } from "./notion-http.ts";
-import { validatePost } from "../src/lib/blog/posts.ts";
+import { detectInternalContamination } from "../src/lib/blog/contamination.ts";
+import { postPath, validatePost } from "../src/lib/blog/posts.ts";
 import type { BlogSnapshot, Post } from "../src/lib/blog/types.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -267,6 +268,23 @@ export async function resolveImages(blocks: NotionBlock[]): Promise<Map<string, 
   return images;
 }
 
+export function reportContamination(
+  posts: Post[],
+  log: (line: string) => void = console.log,
+): void {
+  const report = posts.map((post) => ({
+    slug: post.slug,
+    path: postPath(post),
+    ...detectInternalContamination(post),
+  }));
+  const contaminated = report.filter((entry) => entry.contaminated);
+  log(`污染檢查：${contaminated.length}/${report.length} 篇命中強特徵`);
+  for (const entry of contaminated) {
+    log(`提醒【污染】${entry.path}：${entry.reasons.join("、")}`);
+  }
+  for (const entry of report) log(`污染報告 ${JSON.stringify(entry)}`);
+}
+
 async function main(): Promise<void> {
   if (!token || !databaseId) {
     throw new Error("請設定環境變數 NOTION_TOKEN 與 NOTION_BLOG_DATABASE_ID");
@@ -337,6 +355,7 @@ async function main(): Promise<void> {
   console.log(
     `同步完成：${posts.length} 篇寫入快照，${removed.length} 篇移除，${blocked.length} 篇被阻擋`,
   );
+  reportContamination(posts);
   for (const line of blocked) console.error(`阻擋 ${line}`);
   if (blocked.length > 0) process.exitCode = 2;
 }

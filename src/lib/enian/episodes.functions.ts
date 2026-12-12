@@ -1,4 +1,4 @@
-import { fetchFeed } from "./feed";
+import { cachedFeed, fetchFeed } from "./feed";
 import { createServerFn } from "@tanstack/react-start";
 import { setResponseHeaders } from "@tanstack/react-start/server";
 import { XMLParser } from "fast-xml-parser";
@@ -78,51 +78,45 @@ function getGuidValue(guid: unknown): string | undefined {
   return undefined;
 }
 
-export const getEpisodes = createServerFn({ method: "GET" }).handler(
-  async (): Promise<{ episodes: Episode[]; source: "rss" | "fallback"; error?: string }> => {
-    const url = PODCAST.rssFeedUrl;
-    if (!url) {
-      return { episodes: [], source: "fallback" };
-    }
+const readFeed = cachedFeed(async () => {
+  const xml = await fetchFeed(PODCAST.rssFeedUrl);
+  const parser = new XMLParser({
+    ignoreAttributes: false,
+    attributeNamePrefix: "@_",
+  });
+  const data = parser.parse(xml);
+  const items = data?.rss?.channel?.item;
+  if (!items) {
+    return [];
+  }
+  const list = Array.isArray(items) ? items : [items];
 
-    try {
-      setResponseHeaders(new Headers({ "Cache-Control": "public, max-age=300, s-maxage=300" }));
+  const episodes: Episode[] = list.slice(0, 8).map((item: ParsedEpisodeItem, idx: number) => {
+    const audioUrl = getEnclosureUrl(item.enclosure);
+    const rawDesc = item["itunes:summary"] ?? item.description ?? item["content:encoded"] ?? "";
+    return {
+      id: getGuidValue(item.guid) ?? String(item.link ?? `ep-${idx}`),
+      title: String(item.title ?? "").trim(),
+      description: stripHtml(String(rawDesc)).slice(0, 160),
+      pubDate: String(item.pubDate ?? ""),
+      link: String(item.link ?? audioUrl ?? "#"),
+      audioUrl,
+      durationSec: parseDuration(item["itunes:duration"]),
+      episodeNumber: item["itunes:episode"] ? Number(item["itunes:episode"]) : undefined,
+    };
+  });
 
-      const xml = await fetchFeed(url);
-      const parser = new XMLParser({
-        ignoreAttributes: false,
-        attributeNamePrefix: "@_",
-      });
-      const data = parser.parse(xml);
-      const items = data?.rss?.channel?.item;
-      if (!items) {
-        return { episodes: [], source: "fallback", error: "no items" };
-      }
-      const list = Array.isArray(items) ? items : [items];
-
-      const episodes: Episode[] = list.slice(0, 8).map((item: ParsedEpisodeItem, idx: number) => {
-        const audioUrl = getEnclosureUrl(item.enclosure);
-        const rawDesc = item["itunes:summary"] ?? item.description ?? item["content:encoded"] ?? "";
-        return {
-          id: getGuidValue(item.guid) ?? String(item.link ?? `ep-${idx}`),
-          title: String(item.title ?? "").trim(),
-          description: stripHtml(String(rawDesc)).slice(0, 160),
-          pubDate: String(item.pubDate ?? ""),
-          link: String(item.link ?? audioUrl ?? "#"),
-          audioUrl,
-          durationSec: parseDuration(item["itunes:duration"]),
-          episodeNumber: item["itunes:episode"] ? Number(item["itunes:episode"]) : undefined,
-        };
-      });
-
-      return { episodes, source: "rss" };
-    } catch (err) {
-      console.error("RSS parse error:", err);
-      return {
-        episodes: [],
-        source: "fallback",
-        error: err instanceof Error ? err.message : "unknown",
-      };
-    }
-  },
-);
+  return episodes.filter((item) => item.title.trim());
+});
+export const getEpisodes = createServerFn({ method: "GET" }).handler(async () => {
+  try {
+    const { items, stale } = await readFeed();
+    setResponseHeaders(
+      new Headers({ "Cache-Control": stale ? "no-store" : "public, max-age=60, s-maxage=300" }),
+    );
+    return { episodes: items, source: "rss" as const, stale };
+  } catch {
+    setResponseHeaders(new Headers({ "Cache-Control": "no-store" }));
+    return { episodes: [], source: "fallback" as const, stale: false };
+  }
+});

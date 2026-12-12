@@ -22,7 +22,7 @@ export const Route = createFileRoute("/")({
           .filter((p) => p.source === "notion")
           .slice(0, 4)
       : [];
-    return { ...episodes, posts, videos: youtube.videos };
+    return { ...episodes, posts, videoStale: youtube.stale, videos: youtube.videos };
   },
   head: () => ({
     meta: [
@@ -61,6 +61,15 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const { episodes, source, videos, posts } = Route.useLoaderData();
-  return <EnianLanding episodes={episodes} source={source} videos={videos} posts={posts} />;
+  const { episodes, source, videos, posts, stale, videoStale } = Route.useLoaderData();
+  return (
+    <EnianLanding
+      stale={stale}
+      videoStale={videoStale}
+      episodes={episodes}
+      source={source}
+      videos={videos}
+      posts={posts}
+    />
+  );
 }

@@ -42,23 +42,24 @@ function formatDuration(sec?: number): string {
 
 function Schedule() {
   return (
-    <section id="schedule" className="border-b border-border">
-      <div className={cn(CONTAINER, SECTION_Y)}>
-        <SectionHeader
-          eyebrow="節目單"
-          title="每週節目頻道"
-          lead="點開節目名稱，看看每天聊什麼。"
-        />
-        {/* 單一外框＋髮線分隔的節目表，取代六張獨立卡片 */}
-        <ol className="mt-8 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-          {SCHEDULE.map((s) => (
-            <li key={s.day} className="bg-background p-5">
+    <section id="schedule" className="channels">
+      <div className={CONTAINER}>
+        <p className="signal">WEEKLY PROGRAM</p>
+        <h2>每週節目單</h2>
+        <ol>
+          {SCHEDULE.map(({ day, unit, topic }, i) => (
+            <li key={day}>
+              <div
+                className="still"
+                aria-hidden="true"
+                style={{ backgroundPosition: (i % 3) * 50 + "% " + (i < 3 ? 0 : 100) + "%" }}
+              />
               <details>
-                <summary className="cursor-pointer min-h-11 py-2">
-                  <span className="mr-4 shrink-0 text-sm font-semibold text-accent">{s.day}</span>
-                  <strong>{s.unit}</strong>
+                <summary>
+                  <span className="signal">{day}</span>
+                  <strong>{unit}</strong>
                 </summary>
-                <p className="mt-1 text-sm text-muted-foreground">{s.topic}</p>
+                <p>{topic}</p>
               </details>
             </li>
           ))}
@@ -130,28 +131,28 @@ function Episodes({ episodes }: { episodes: Episode[] }) {
 // ─────────── ABOUT HOST ───────────
 function AboutHost() {
   return (
-    <section id="about-host" className="border-b border-border">
-      <div
-        className={cn(
-          CONTAINER,
-          SECTION_Y,
-          "grid gap-8 md:grid-cols-[auto_minmax(0,1fr)] md:items-center md:gap-14",
-        )}
-      >
-        <div id="who-for" className="studio-sign" aria-hidden="true">
-          大 E<span>EMMANUEL</span>
+    <section id="about-host" className="host">
+      <div className={CONTAINER}>
+        <div id="who-for" aria-hidden="true" className="sleeve">
+          <div className="vinyl">
+            <img width="58" height="58" src="/mark.svg" loading="lazy" alt="" />
+          </div>
+          <span>MIDNIGHT RADIO · 92.1</span>
         </div>
-        <div className="max-w-2xl">
-          <Eyebrow>主持人</Eyebrow>
-          <h2 className="text-[26px] font-semibold leading-[1.25] tracking-tight text-foreground sm:text-[32px]">
-            有點宅，很愛講，也認真生活。
+        <div>
+          <p className="signal">主持人 / {PODCAST.hostName}</p>
+          <h2>
+            有點宅，很愛講，
+            <br />
+            也很認真地生活。
           </h2>
-          <p className="mt-2 text-lg font-medium text-foreground">{PODCAST.hostName}</p>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-[17px]">
-            雖然外表看起來有點宅宅的，但內心充滿了 E
-            人能量。喜歡碎碎念，是因為腦袋運轉太快——如果不說出來會過熱。「I 碎念」是為了釋放 E
-            能量。日常涉獵資安、AI、家庭、信仰與社會時事，把生活中的小事拆成值得思考的大事。
+          <p>
+            白天站在講台上，我常想著怎麼把資訊課講得更好懂。比方說，如果家人傳來一則可疑訊息，我該怎麼回，才能讓對方下次還願意問我？
           </p>
+          <p>這些課堂上沒聊完的問題，就留到麥克風前，和你一起慢慢想。</p>
+          <a className={TEXT_LINK} href="#contact">
+            跟我聊聊 <ArrowRight size={16} />
+          </a>
         </div>
       </div>
     </section>
@@ -193,7 +194,6 @@ function TuneIn() {
                   rel={isExternal ? "noreferrer" : undefined}
                   data-event="click_platform"
                   data-platform={p.key}
-                  aria-label={`${p.description}（${p.name}）`}
                   className="group flex items-center gap-4 rounded-xl border border-border bg-background p-4 transition-colors duration-200 hover:border-accent sm:p-5"
                 >
                   <PlatformIcon platform={p.key} />
@@ -245,7 +245,6 @@ function Footer() {
                   rel="noreferrer"
                   data-event="click_social"
                   data-platform={s.key}
-                  aria-label={`在 ${s.name} 追蹤 ${s.handle}`}
                   className="group flex items-center gap-3 py-3"
                 >
                   <PlatformIcon platform={s.key} className="h-9 w-9" />
@@ -289,7 +288,7 @@ function Footer() {
 }
 
 // ─────────── YOUTUBE LATEST ───────────
-function YouTubeLatest({ videos }: { videos: YouTubeVideo[] }) {
+function YouTubeLatest({ videos, stale }: { stale: boolean; videos: YouTubeVideo[] }) {
   // 同一集的雙影片只留一支，最多 3 支
   const picks = dedupeVideos(videos ?? [], 3);
   if (picks.length === 0) return null;
@@ -300,7 +299,7 @@ function YouTubeLatest({ videos }: { videos: YouTubeVideo[] }) {
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
           <SectionHeader
             eyebrow="影片版"
-            title="YouTube 最新影片"
+            title={stale ? "YouTube 近期影片（暫存）" : "YouTube 最新影片"}
             lead="想看影片版？最新幾集都在這。"
           />
           <a
@@ -365,11 +364,15 @@ function YouTubeLatest({ videos }: { videos: YouTubeVideo[] }) {
 export default function EnianLanding({
   episodes,
   source,
+  stale,
+  videoStale,
   videos,
   posts,
 }: {
   episodes: Episode[];
   source: string;
+  stale: boolean;
+  videoStale: boolean;
   videos: YouTubeVideo[];
   posts: PostSummary[];
 }) {
@@ -377,13 +380,13 @@ export default function EnianLanding({
     <>
       <TopNav />
       <main id="main" className="midnight min-h-screen bg-background text-foreground">
-        <Studio episode={source === "rss" ? episodes[0] : undefined} />
-        <Journal posts={posts} />
-        <Episodes episodes={source === "rss" ? episodes.slice(1) : []} />
+        <Studio stale={stale} episode={source === "rss" ? episodes[0] : undefined} />
         <Schedule />
+        <Episodes episodes={source === "rss" ? episodes.slice(1) : []} />
+        <Journal posts={posts} />
         <AboutHost />
         <TuneIn />
-        <YouTubeLatest videos={videos} />
+        <YouTubeLatest stale={videoStale} videos={videos} />
         <Faq />
         <Contact />
       </main>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { Menu, Radio, X, Headphones } from "lucide-react";
+import { Menu, X, Headphones } from "lucide-react";
 import { useLocation } from "@tanstack/react-router";
 import { NAV_LINKS, PODCAST } from "@/lib/enian/constants";
 import { BTN_PRIMARY, BTN_SM, CONTAINER } from "@/lib/enian/ui";
@@ -58,8 +58,8 @@ export default function TopNav() {
           data-event="click_nav"
           data-target="logo"
         >
-          <Radio className="h-4 w-4 text-accent" aria-hidden="true" />
-          <span className="text-[15px] font-semibold tracking-tight">{PODCAST.name}</span>
+          <img src="/mark.svg" width="32" height="32" alt="" />
+          <span className="text-lg font-semibold tracking-tight">{PODCAST.name}</span>
           <span
             className="hidden font-mono text-xs tracking-wider text-muted-foreground lg:inline"
             aria-hidden="true"
@@ -113,8 +113,8 @@ export default function TopNav() {
                 className="fixed inset-x-0 top-0 z-50 max-h-dvh overflow-y-auto border-b border-border bg-background text-foreground md:hidden"
               >
                 <div className={cn(CONTAINER, "flex h-14 items-center justify-between gap-3")}>
-                  <Dialog.Title className="flex items-center gap-2.5 text-[15px] font-semibold tracking-tight">
-                    <Radio className="h-4 w-4 text-accent" aria-hidden="true" />
+                  <Dialog.Title className="flex items-center gap-2.5 text-lg font-semibold tracking-tight">
+                    <img src="/mark.svg" width="32" height="32" alt="" />
                     {PODCAST.name}
                     <span className="sr-only">選單</span>
                   </Dialog.Title>

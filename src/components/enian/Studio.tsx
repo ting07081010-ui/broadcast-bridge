@@ -1,5 +1,5 @@
-import { useState, useRef } from "react";
-import { Play, Pause, ArrowUpRight } from "lucide-react";
+import Player from "./Player";
+import { ArrowUpRight } from "lucide-react";
 import type { Episode } from "@/lib/enian/episodes.functions";
 import { PODCAST } from "@/lib/enian/constants";
 import { CONTAINER } from "@/lib/enian/ui";
@@ -57,13 +57,22 @@ function TunerDial() {
   );
 }
 
-export default function Studio({ episode }: { episode?: Episode }) {
+export default function Studio({ episode, stale }: { stale: boolean; episode?: Episode }) {
   return (
     <section id="top" className="studio">
-      <img src="/studio.webp" alt="" fetchPriority="high" className="studio-photo" />
+      <img
+        src="/studio.webp"
+        srcSet="/studio-860.webp 860w, /studio.webp 1672w"
+        sizes="(max-width: 640px) 100vw, (max-width: 1080px) 1150px, 100vw"
+        width={1672}
+        height={941}
+        alt=""
+        fetchPriority="high"
+        className="studio-photo"
+      />
       <div className={CONTAINER}>
         <div className="intro">
-          <div className="signal">MIDNIGHT RADIO / 大 E 主持</div>
+          <div className="signal">中文 PODCAST / 大 E 主持</div>
           <h1>
             世界很吵，
             <br />
@@ -75,74 +84,32 @@ export default function Studio({ episode }: { episode?: Episode }) {
             陪你聊科技、信仰和家裡的大小事。
           </p>
         </div>
-        <OnDemand key={episode?.id} episode={episode} />
+        <div className="broadcast" id="first-listen">
+          {episode?.audioUrl?.startsWith("https://") ? (
+            <Player key={episode.audioUrl} episode={episode} stale={stale} />
+          ) : (
+            <>
+              <a href="#tune-in" aria-label="選擇收聽平台">
+                <ArrowUpRight />
+              </a>
+              <div>
+                <p className="signal">收聽節目</p>
+                <h2>{episode?.title || "在你喜歡的平台，聽大 E 碎念。"}</h2>
+                <a
+                  className="text-accent inline-flex items-center min-h-11"
+                  href={episode?.link.startsWith("https://") ? episode.link : "#tune-in"}
+                >
+                  {episode?.link.startsWith("https://") ? "前往單集" : "選擇收聽平台"} ↗
+                </a>
+              </div>
+            </>
+          )}
+          <div className="dial" aria-hidden="true">
+            {PODCAST.frequency}
+            <TunerDial />
+          </div>
+        </div>
       </div>
     </section>
-  );
-}
-function OnDemand({ episode }: { episode?: Episode }) {
-  const ref = useRef<HTMLAudioElement>(null);
-  const [playing, setPlaying] = useState(false);
-  const [failed, setFailed] = useState(false);
-  const playable = episode?.audioUrl?.startsWith("https://") && !failed;
-  const href =
-    !failed && episode?.link.startsWith("https://") && episode.link !== episode.audioUrl
-      ? episode.link
-      : "#tune-in";
-  return (
-    <div id="first-listen" className="broadcast">
-      {playable ? (
-        <button
-          type="button"
-          data-event="click_cta_primary"
-          aria-label={playing ? "暫停最新一集" : "播放最新一集"}
-          onClick={() => {
-            const audio = ref.current;
-            if (!audio) return;
-            if (audio.paused)
-              void audio.play().catch((error) => {
-                if (error.name !== "AbortError") setFailed(true);
-              });
-            else audio.pause();
-          }}
-        >
-          {playing ? <Pause fill="currentColor" /> : <Play fill="currentColor" />}
-        </button>
-      ) : (
-        <a href={href} aria-label={href === "#tune-in" ? "選擇收聽平台" : "前往單集"}>
-          <ArrowUpRight />
-        </a>
-      )}
-      <div className="min-w-0">
-        <div className="signal">
-          {episode ? "最新一集" : "收聽節目"}{" "}
-          {episode?.episodeNumber ? " · EP " + episode.episodeNumber : ""}
-        </div>
-        <h2>{episode?.title || "在 Spotify、Apple Podcasts 或 YouTube 收聽"}</h2>
-        {playable && (
-          <audio
-            ref={ref}
-            aria-label="最新單集"
-            controls
-            preload="none"
-            src={episode?.audioUrl}
-            onPlaying={() => setPlaying(true)}
-            onPause={() => setPlaying(false)}
-            onEnded={() => setPlaying(false)}
-            onError={() => setFailed(true)}
-          />
-        )}
-        {failed && <p role="status">音訊暫時無法播放，請改用收聽平台。</p>}
-        {!playable && (
-          <a href={href} className="text-accent inline-flex items-center min-h-11">
-            {href === "#tune-in" ? "選擇平台" : "前往單集"} ↗
-          </a>
-        )}
-      </div>
-      <div className="dial" aria-hidden="true">
-        {PODCAST.frequency}
-        <TunerDial />
-      </div>
-    </div>
   );
 }

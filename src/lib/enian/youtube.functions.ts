@@ -1,4 +1,4 @@
-import { fetchFeed } from "./feed";
+import { cachedFeed, fetchFeed } from "./feed";
 import { createServerFn } from "@tanstack/react-start";
 import { setResponseHeaders } from "@tanstack/react-start/server";
 import { XMLParser } from "fast-xml-parser";
@@ -20,43 +20,42 @@ type ParsedYouTubeEntry = {
   published?: unknown;
 };
 
-export const getYouTubeVideos = createServerFn({ method: "GET" }).handler(
-  async (): Promise<{ videos: YouTubeVideo[]; source: "rss" | "fallback"; error?: string }> => {
-    try {
-      setResponseHeaders(new Headers({ "Cache-Control": "public, max-age=300, s-maxage=300" }));
+const readFeed = cachedFeed(async () => {
+  const xml = await fetchFeed(FEED_URL, 2600);
+  const parser = new XMLParser({
+    ignoreAttributes: false,
+    attributeNamePrefix: "@_",
+  });
+  const data = parser.parse(xml);
+  const entries = data?.feed?.entry;
+  if (!entries) return [];
+  const list = Array.isArray(entries) ? entries : [entries];
 
-      const xml = await fetchFeed(FEED_URL);
-      const parser = new XMLParser({
-        ignoreAttributes: false,
-        attributeNamePrefix: "@_",
-      });
-      const data = parser.parse(xml);
-      const entries = data?.feed?.entry;
-      if (!entries) return { videos: [], source: "fallback", error: "no entries" };
-      const list = Array.isArray(entries) ? entries : [entries];
-
-      const videos: YouTubeVideo[] = list
-        .slice(0, 6)
-        .map((e: ParsedYouTubeEntry) => {
-          const videoId = String(e["yt:videoId"] ?? "");
-          return {
-            id: videoId,
-            title: String(e.title ?? "").trim(),
-            url: `https://www.youtube.com/watch?v=${videoId}`,
-            publishedAt: String(e.published ?? ""),
-            thumbnail: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
-          };
-        })
-        .filter((v) => v.id);
-
-      return { videos, source: "rss" };
-    } catch (err) {
-      console.error("YouTube RSS error:", err);
+  const videos: YouTubeVideo[] = list
+    .slice(0, 6)
+    .map((e: ParsedYouTubeEntry) => {
+      const videoId = String(e["yt:videoId"] ?? "");
       return {
-        videos: [],
-        source: "fallback",
-        error: err instanceof Error ? err.message : "unknown",
+        id: videoId,
+        title: String(e.title ?? "").trim(),
+        url: `https://www.youtube.com/watch?v=${videoId}`,
+        publishedAt: String(e.published ?? ""),
+        thumbnail: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
       };
-    }
-  },
-);
+    })
+    .filter((v) => v.id);
+
+  return videos.filter((item) => item.title.trim());
+});
+export const getYouTubeVideos = createServerFn({ method: "GET" }).handler(async () => {
+  try {
+    const { items, stale } = await readFeed();
+    setResponseHeaders(
+      new Headers({ "Cache-Control": stale ? "no-store" : "public, max-age=60, s-maxage=300" }),
+    );
+    return { videos: items, source: "rss" as const, stale };
+  } catch {
+    setResponseHeaders(new Headers({ "Cache-Control": "no-store" }));
+    return { videos: [], source: "fallback" as const, stale: false };
+  }
+});

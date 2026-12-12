@@ -30,3 +30,12 @@ public/studio.webp 是本次以 AI 生成的無人物錄音室情境圖，轉為
 依 .github/workflows/ci.yml 執行 Node 24 測試、型別、Lint 與 build。使用 npm run dev 開首頁，測試 360、390、430、768、1024、1440、1920px。比對 H1 換行、頁面溢出、選單收合、節目表、文章連結、RSS 失效、音訊播放與中斷。檢查無自動播放及鍵盤焦點。正式發布前另以 iOS Safari、Android Chrome 驗證 SoundOn 真實串流。
 
 回滾可撤銷本次單一提交。無資料庫或 CMS 遷移。
+
+## Sprint 1.1｜方案 A
+
+[桌面](docs/midnight/s1.1/studio1440.webp) · [手機](docs/midnight/s1.1/studio390.webp) · [節目單](docs/midnight/s1.1/schedule390.webp) · [主持人](docs/midnight/s1.1/host1440.webp) · [驗收紀錄](docs/midnight/s1.1/README.md)
+
+- mark.svg 以 E 的橫筆銜接訊號柱，用於導覽、頁籤與主持人黑膠唱片。主持人區採第一人稱文案，待本人確認。
+- studio-860.webp 為原錄音室圖的較小版本。channels.webp 為 AI 原創六格情境圖，採三欄兩列，依週一至週六排列。新增頻道時需同步調整 SCHEDULE 與圖片位置。
+- 播放進度由音訊時間控制，刻度高度為裝飾動畫。開啟減少動態效果時停止動畫。僅按下播放後載入音訊。切換文章頁會離開播放器。
+- 單集與影片各自快取有效的公開資料。每個執行個體保留五分鐘，更新失敗可使用未滿一天的舊資料，並顯示暫存標記。冷啟動沒有舊資料時提供平台連結，沒有影片時隱藏影片區。

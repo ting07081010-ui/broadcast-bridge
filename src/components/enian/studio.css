@@ -1,0 +1,179 @@
+.midnight {
+  --accent: #e6a15c;
+  --paper: #f4efe6;
+  --ink: #241e18;
+  --display: "Songti TC", "Noto Serif CJK TC", "PMingLiU", serif;
+}
+.midnight > section:not(.studio, .journal) > div:first-child {
+  padding-block: clamp(36px, 4vw, 60px);
+}
+.studio {
+  position: relative;
+  isolation: isolate;
+  background: #090909;
+  padding-bottom: 2rem;
+}
+.studio-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 48%;
+  z-index: -2;
+}
+.studio:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #090909eb, transparent 73%),
+    linear-gradient(0deg, #101113, transparent 47%);
+  z-index: -1;
+}
+.intro {
+  padding-block: clamp(64px, 7vw, 112px);
+}
+.signal,
+.dial,
+.studio-sign span {
+  font:
+    600 13px/1.6 ui-monospace,
+    monospace;
+  letter-spacing: 0.13em;
+  color: var(--accent);
+}
+.intro .signal:before {
+  content: "";
+  display: inline-block;
+  background: currentColor;
+  width: 30px;
+  height: 1px;
+  vertical-align: middle;
+  margin-right: 14px;
+}
+.intro h1,
+.journal h3,
+.studio-sign {
+  font-family: var(--display);
+  font-weight: 700;
+}
+.intro h1 {
+  font-size: clamp(44px, 5.2vw, 76px);
+  line-height: 1.25;
+  margin: 26px 0;
+}
+.intro em {
+  font-style: normal;
+  color: #f4c594;
+}
+.intro p {
+  font-size: 18px;
+  line-height: 1.9;
+  color: #eee4d8;
+  max-width: 48%;
+}
+.broadcast {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 220px;
+  align-items: center;
+  gap: 28px;
+  padding: 24px 32px;
+  border: 1px solid #f9c39438;
+  border-radius: 18px;
+  background: #1c1917ed;
+}
+.broadcast > :first-child {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--ink);
+  cursor: pointer;
+}
+.broadcast > :first-child:hover {
+  background: #ffd8a8;
+}
+.broadcast h2 {
+  font-size: 20px;
+  line-height: 1.5;
+  font-weight: 600;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.broadcast audio {
+  width: 100%;
+  height: 38px;
+  margin-top: 12px;
+  color-scheme: dark;
+}
+.dial {
+  text-align: center;
+}
+.journal {
+  background: var(--paper);
+  color: var(--ink);
+  --accent: #844722;
+  padding-block: clamp(40px, 5vw, 72px);
+}
+.journal a:focus-visible {
+  outline: 3px solid #844722;
+}
+.studio-sign {
+  font-size: 70px;
+  color: var(--accent);
+}
+.studio-sign span {
+  display: block;
+}
+@media (max-width: 900px) {
+  .dial {
+    display: none;
+  }
+  .broadcast {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 16px;
+    padding: 20px;
+  }
+}
+@media (max-width: 640px) {
+  .studio-photo {
+    height: 340px;
+    object-position: 70% center;
+  }
+  .studio:before {
+    background:
+      linear-gradient(0deg, #090909 calc(100% - 340px), transparent 90%),
+      linear-gradient(90deg, #090909d9, transparent 95%);
+  }
+  .intro {
+    padding: 48px 0 28px;
+  }
+  .intro h1 {
+    font-size: clamp(36px, 9vw, 46px);
+    margin: 52px 0 24px;
+    text-shadow: 0 2px 10px #000;
+  }
+  .intro p {
+    font-size: 16px;
+    max-width: none;
+  }
+  .broadcast {
+    padding: 16px;
+    gap: 12px;
+    align-items: start;
+  }
+  .broadcast > :first-child {
+    width: 44px;
+    height: 44px;
+  }
+  .broadcast h2 {
+    font-size: 17px;
+  }
+  .broadcast audio {
+    width: calc(100% + 56px);
+    margin-left: -56px;
+  }
+}

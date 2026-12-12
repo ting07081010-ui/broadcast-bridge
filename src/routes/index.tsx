@@ -1,3 +1,4 @@
+import { getBlogIndex } from "@/lib/blog/posts.functions";
 import { createFileRoute } from "@tanstack/react-router";
 import EnianLanding from "@/components/enian/EnianLanding";
 import { getEpisodes } from "@/lib/enian/episodes.functions";
@@ -11,8 +12,17 @@ const SITE_URL = "https://emting.life/";
 
 export const Route = createFileRoute("/")({
   loader: async () => {
-    const [episodes, youtube] = await Promise.all([getEpisodes(), getYouTubeVideos()]);
-    return { ...episodes, videos: youtube.videos };
+    const [episodes, youtube, journal] = await Promise.all([
+      getEpisodes(),
+      getYouTubeVideos(),
+      getBlogIndex().catch(() => null),
+    ]);
+    const posts = journal
+      ? [...(journal.feature ? [journal.feature.post] : []), ...journal.latest]
+          .filter((p) => p.source === "notion")
+          .slice(0, 4)
+      : [];
+    return { ...episodes, posts, videos: youtube.videos };
   },
   head: () => ({
     meta: [
@@ -51,6 +61,6 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const { episodes, source, videos } = Route.useLoaderData();
-  return <EnianLanding episodes={episodes} source={source} videos={videos} />;
+  const { episodes, source, videos, posts } = Route.useLoaderData();
+  return <EnianLanding episodes={episodes} source={source} videos={videos} posts={posts} />;
 }

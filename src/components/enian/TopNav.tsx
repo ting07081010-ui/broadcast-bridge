@@ -61,10 +61,10 @@ export default function TopNav() {
           <Radio className="h-4 w-4 text-accent" aria-hidden="true" />
           <span className="text-[15px] font-semibold tracking-tight">{PODCAST.name}</span>
           <span
-            className="hidden font-mono text-xs tracking-wider text-muted-foreground sm:inline"
+            className="hidden font-mono text-xs tracking-wider text-muted-foreground lg:inline"
             aria-hidden="true"
           >
-            {PODCAST.frequency}
+            MIDNIGHT RADIO
           </span>
         </a>
 

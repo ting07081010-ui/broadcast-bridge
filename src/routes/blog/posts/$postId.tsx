@@ -30,6 +30,11 @@ export const Route = createFileRoute("/blog/posts/$postId")({
     const topic = TOPICS[post.topic];
     const firstImage = post.blocks.find((b) => b.type === "image");
     const imageUrl = new URL(firstImage ? firstImage.src : PODCAST.avatarUrl, SITE_URL).href;
+    const robots = loaderData.contaminated
+      ? "noindex, nofollow"
+      : post.source === "fixture"
+        ? "noindex"
+        : null;
     return {
       meta: [
         { title },
@@ -46,8 +51,7 @@ export const Route = createFileRoute("/blog/posts/$postId")({
         { name: "twitter:title", content: post.title },
         { name: "twitter:description", content: post.excerpt },
         { name: "twitter:image", content: imageUrl },
-        // 測試稿只存在於開發模式，仍明確標示不可收錄
-        ...(post.source === "fixture" ? [{ name: "robots", content: "noindex" }] : []),
+        ...(robots ? [{ name: "robots", content: robots }] : []),
       ],
       links: [{ rel: "canonical", href: url }],
       scripts: [

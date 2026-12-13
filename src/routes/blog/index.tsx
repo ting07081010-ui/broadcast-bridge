@@ -4,10 +4,10 @@ import { getBlogIndex } from "@/lib/blog/posts.functions";
 import { PODCAST } from "@/lib/enian/constants";
 
 const SEO_TITLE = "每日碎念｜E 人 I 碎念";
-const SEO_DESC =
-  "《E 人 I 碎念》的文字版。週一到週六，一天一個主題，從身體、心情、靈命寫到家庭、事業、社會。";
-const PAGE_URL = "https://emting.life/blog";
-const OG_IMAGE = new URL(PODCAST.avatarUrl, "https://emting.life").href;
+const SEO_DESC = "《E 人 I 碎念》的文字版，從身體、心情、靈命寫到家庭、事業與社會。";
+const SITE_URL = "https://emting.life";
+const PAGE_URL = `${SITE_URL}/blog`;
+const OG_IMAGE = new URL(PODCAST.avatarUrl, SITE_URL).href;
 
 export const Route = createFileRoute("/blog/")({
   loader: () => getBlogIndex(),
@@ -28,6 +28,34 @@ export const Route = createFileRoute("/blog/")({
       ...(loaderData?.feature ? [] : [{ name: "robots", content: "noindex" }]),
     ],
     links: [{ rel: "canonical", href: PAGE_URL }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: SEO_TITLE,
+          url: PAGE_URL,
+          inLanguage: "zh-TW",
+          mainEntity: {
+            "@type": "ItemList",
+            itemListElement: (loaderData?.indexableLatest ?? []).map((post, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              name: post.title,
+              url: `${SITE_URL}/blog/posts/${post.path}`,
+            })),
+          },
+          breadcrumb: {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: PODCAST.name, item: `${SITE_URL}/` },
+              { "@type": "ListItem", position: 2, name: "每日碎念", item: PAGE_URL },
+            ],
+          },
+        }).replaceAll("<", "\\u003c"),
+      },
+    ],
   }),
   component: BlogIndexPage,
 });

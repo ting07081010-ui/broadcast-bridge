@@ -1,6 +1,7 @@
 import { latestUpdatesBy } from "./sitemap";
 import { createServerFn } from "@tanstack/react-start";
 import snapshotJson from "@/content/blog/snapshot.json";
+import { detectInternalContamination } from "./contamination";
 import {
   adjacentPosts,
   groupByMonth,
@@ -44,12 +45,14 @@ export type BlogIndex = {
   feature: Feature | null;
   week: WeekDay[];
   latest: PostSummary[];
+  indexableLatest: Pick<PostSummary, "title" | "path">[];
 };
 
 export const getBlogIndex = createServerFn({ method: "GET" }).handler(
   async (): Promise<BlogIndex> => {
     const now = new Date();
-    const summaries = (await loadPublicPosts(now)).map(toSummary);
+    const posts = await loadPublicPosts(now);
+    const summaries = posts.map(toSummary);
     const feature = pickFeature(summaries, now);
     return {
       today: taipeiDate(now),
@@ -58,12 +61,19 @@ export const getBlogIndex = createServerFn({ method: "GET" }).handler(
       week: weekDays(summaries, now),
       // 已在精選出現的那一篇不重複列出
       latest: summaries.filter((post) => post.id !== feature?.post.id).slice(0, LATEST_LIMIT),
+      indexableLatest: posts
+        .filter(
+          (post) => post.source !== "fixture" && !detectInternalContamination(post).contaminated,
+        )
+        .slice(0, LATEST_LIMIT)
+        .map((post) => ({ title: post.title, path: postPath(post) })),
     };
   },
 );
 
 export type PostPage = {
   post: Post;
+  contaminated: boolean;
   summary: PostSummary;
   toc: { id: string; text: string }[];
   newer?: PostSummary;
@@ -79,6 +89,7 @@ export const getPostPage = createServerFn({ method: "GET" })
     if (!post) return null;
     return {
       post,
+      contaminated: detectInternalContamination(post).contaminated,
       summary: toSummary(post),
       toc: tableOfContents(post.blocks),
       ...adjacentPosts(posts.map(toSummary), path),
@@ -162,6 +173,8 @@ export async function listSitemapPaths(): Promise<{ path: string; updatedAt: str
       path: `/blog/week/${week}`,
       updatedAt,
     })),
-    ...posts.map((post) => ({ path: `/blog/posts/${postPath(post)}`, updatedAt: post.updatedAt })),
+    ...posts
+      .filter((post) => !detectInternalContamination(post).contaminated)
+      .map((post) => ({ path: `/blog/posts/${postPath(post)}`, updatedAt: post.updatedAt })),
   ];
 }

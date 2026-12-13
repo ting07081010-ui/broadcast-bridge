@@ -122,7 +122,7 @@ export default function PostPage({
             </details>
           )}
 
-          <div ref={bodyRef} className="mt-8">
+          <div ref={bodyRef} data-analytics-article={post.slug} className="mt-8">
             <PostBody blocks={post.blocks} />
           </div>
 

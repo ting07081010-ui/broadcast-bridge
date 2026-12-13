@@ -13,7 +13,7 @@ const WEEK_NAV_LINK =
 export default function WeekPage({ data }: { data: WeekPageData }) {
   const { days, weekKey, isCurrentWeek, previousKey, nextKey } = data;
   const total = days.reduce((sum, day) => sum + day.posts.length, 0);
-  // 週一到週六是六個主題日；週日只有當天真的有文章才列出
+  // 固定列出六個主題日；週日只有當天真的有文章才列出
   const listed = days.filter((day, i) => i < 6 || day.posts.length > 0);
 
   return (

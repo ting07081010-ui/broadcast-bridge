@@ -18,7 +18,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: node --test src/lib/blog/blog.test.ts src/lib/enian/feed.test.ts
+      - run: node --test src/lib/blog/blog.test.ts src/lib/enian/feed.test.ts src/lib/blog/contamination.test.ts src/lib/analytics/analytics.test.ts
       - run: npx tsc --noEmit
       - run: npm run lint
       - run: npm run build

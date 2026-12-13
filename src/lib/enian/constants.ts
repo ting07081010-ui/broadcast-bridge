@@ -144,7 +144,7 @@ export const MISSION = {
 
 // 「訂閱」不放在文字連結裡：頂欄只保留一顆訂閱按鈕（見 TopNav）。
 export const NAV_LINKS: Array<{ href: string; label: string }> = [
-  { href: "#first-listen", label: "收聽節目" },
+  { href: "/episodes", label: "收聽節目" },
   { href: "/blog", label: "每日碎念" },
   { href: "#schedule", label: "節目單" },
   { href: "#about-host", label: "關於大 E" },

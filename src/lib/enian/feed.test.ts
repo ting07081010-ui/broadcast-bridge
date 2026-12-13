@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { cachedFeed, fetchFeed } from "./feed.ts";
+import { cachedFeed, fetchFeed, episodeExcerpt } from "./feed.ts";
 
 test("外部來源逾時時中斷請求", async () => {
   const stalledFetch: typeof fetch = async (_input, init) =>
@@ -34,4 +34,50 @@ test("第一次失敗不快取空結果，恢復後立即提供新內容", async
   });
   await assert.rejects(read());
   assert.deepEqual(await read(), { items: [2], stale: false });
+});
+
+import { matches, parseShelf, resumePosition, tagsFor } from "./listening.ts";
+const sample = {
+  id: "one",
+  title: "AI 家庭",
+  episodeNumber: 3,
+  season: 4,
+  pubDate: "",
+  keywords: "教養",
+  description: "科技與孩子",
+  link: "",
+};
+test("跨季搜尋、全形字母與複合字詞", () => {
+  assert.ok(matches(sample, "s4 EP003 ＡＩ 教養 孩子"));
+  assert.ok(!matches(sample, "S3 EP003"));
+});
+test("主題交集可同時導向家庭與社會，未分類不虛構標籤", () => {
+  assert.deepEqual(tagsFor(sample.title), ["family", "society"]);
+  assert.deepEqual(tagsFor("隨筆"), []);
+});
+test("進度只採用有效秒數，播畢後不跳到片尾", () => {
+  assert.equal(resumePosition(35, 90), 35);
+  for (const n of [0, -1, NaN, Infinity, "3", 89, 92]) assert.equal(resumePosition(n, 90), 0);
+});
+test("同集號依 GUID 分離，損毀的本機資料可復原", () => {
+  assert.deepEqual(parseShelf("broken"), {});
+  const shelf = parseShelf(
+    '{"one":{"seconds":24,"favorite":true},"two":{"seconds":38,"later":true}}',
+  );
+  assert.equal(shelf.one.seconds, 24);
+  assert.equal(shelf.two.seconds, 38);
+  assert.equal(shelf.two.favorite, false);
+  assert.ok(shelf.two.later);
+});
+
+test("單集介紹保留原分段，省略重複頁尾", () => {
+  assert.equal(
+    episodeExcerpt("早安   大家<br />第二段 &amp; 筆記 \r\n  \n#podcast #家庭\nFB: ..."),
+    "早安 大家\n第二段 & 筆記",
+  );
+  assert.equal(
+    episodeExcerpt("<p>你好</p><p>分享</p>\n--\nHosting provided by <a>SoundOn</a>"),
+    "你好\n分享",
+  );
+  assert.equal(episodeExcerpt("聲".repeat(849) + "🎧！"), "聲".repeat(849) + "🎧…");
 });

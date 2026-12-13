@@ -34,3 +34,22 @@ export function cachedFeed<T>(load: () => Promise<T[]>, now = Date.now) {
     }
   };
 }
+
+// Keep editorial line breaks and omit the repeated SoundOn and social footer.
+export function episodeExcerpt(input: string): string {
+  const text = input
+    .replace(/<br\s*\/?>|<\/(?:p|li|div)>/gi, "\n")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/\r\n?/g, "\n")
+    .replace(/[^\S\n]+/g, " ")
+    .replace(/ *\n[ \n]*/g, "\n")
+    .split(/\n(?:#podcast\b|FB[:：]|--\nHosting provided by SoundOn)/i, 1)[0]
+    .trim();
+  const chars = Array.from(text);
+  return chars.length > 850 ? chars.slice(0, 850).join("") + "…" : text;
+}

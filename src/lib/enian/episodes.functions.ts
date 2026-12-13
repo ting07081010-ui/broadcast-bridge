@@ -1,4 +1,4 @@
-import { cachedFeed, fetchFeed } from "./feed";
+import { cachedFeed, fetchFeed, episodeExcerpt } from "./feed";
 import { createServerFn } from "@tanstack/react-start";
 import { setResponseHeaders } from "@tanstack/react-start/server";
 import { XMLParser } from "fast-xml-parser";
@@ -13,6 +13,8 @@ export type Episode = {
   audioUrl?: string;
   durationSec?: number;
   episodeNumber?: number;
+  season?: number;
+  keywords?: string;
 };
 
 type ParsedEpisodeItem = {
@@ -26,19 +28,9 @@ type ParsedEpisodeItem = {
   "content:encoded"?: unknown;
   "itunes:duration"?: unknown;
   "itunes:episode"?: unknown;
+  "itunes:season"?: unknown;
+  "itunes:keywords"?: unknown;
 };
-
-function stripHtml(input: string): string {
-  return input
-    .replace(/<[^>]+>/g, "")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/\s+/g, " ")
-    .trim();
-}
 
 function parseDuration(value: unknown): number | undefined {
   if (typeof value === "number") return value;
@@ -91,24 +83,31 @@ const readFeed = cachedFeed(async () => {
   }
   const list = Array.isArray(items) ? items : [items];
 
-  const episodes: Episode[] = list.slice(0, 8).map((item: ParsedEpisodeItem, idx: number) => {
+  const episodes: Episode[] = list.map((item: ParsedEpisodeItem) => {
     const audioUrl = getEnclosureUrl(item.enclosure);
     const rawDesc = item["itunes:summary"] ?? item.description ?? item["content:encoded"] ?? "";
     return {
-      id: getGuidValue(item.guid) ?? String(item.link ?? `ep-${idx}`),
+      id: getGuidValue(item.guid) ?? String(item.link ?? audioUrl ?? ""),
       title: String(item.title ?? "").trim(),
-      description: stripHtml(String(rawDesc)).slice(0, 160),
+      description: episodeExcerpt(String(rawDesc)),
       pubDate: String(item.pubDate ?? ""),
       link: String(item.link ?? audioUrl ?? "#"),
       audioUrl,
       durationSec: parseDuration(item["itunes:duration"]),
+      season: Number(item["itunes:season"]) || undefined,
+      keywords: String(item["itunes:keywords"] ?? ""),
       episodeNumber: item["itunes:episode"] ? Number(item["itunes:episode"]) : undefined,
     };
   });
 
-  return episodes.filter((item) => item.title.trim());
+  const seen = new Set<string>();
+  return episodes.filter((item) => {
+    if (!item.title || !item.id || seen.has(item.id)) return false;
+    seen.add(item.id);
+    return true;
+  });
 });
-export const getEpisodes = createServerFn({ method: "GET" }).handler(async () => {
+async function catalogue() {
   try {
     const { items, stale } = await readFeed();
     setResponseHeaders(
@@ -119,4 +118,26 @@ export const getEpisodes = createServerFn({ method: "GET" }).handler(async () =>
     setResponseHeaders(new Headers({ "Cache-Control": "no-store" }));
     return { episodes: [], source: "fallback" as const, stale: false };
   }
+}
+export const getEpisodes = createServerFn({ method: "GET" }).handler(async () => {
+  const feed = await catalogue();
+  return {
+    ...feed,
+    episodes: feed.episodes
+      .slice(0, 8)
+      .map((e) => ({ ...e, description: e.description.slice(0, 160) })),
+  };
 });
+export const getArchive = createServerFn({ method: "GET" }).handler(async () => {
+  const feed = await catalogue();
+  return {
+    ...feed,
+    episodes: feed.episodes.map((e) => ({ ...e, description: e.description.slice(0, 160) })),
+  };
+});
+export const getEpisode = createServerFn({ method: "GET" })
+  .inputValidator((id: string) => id)
+  .handler(async ({ data }) => {
+    const { episodes, source, stale } = await catalogue();
+    return { episode: episodes.find((e) => e.id === data), source, stale };
+  });

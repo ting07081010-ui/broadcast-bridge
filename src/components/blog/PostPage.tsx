@@ -128,6 +128,9 @@ export default function PostPage({
 
           {/* 文末：相關集數 → 前後篇 → 訂閱，依層級排開；沒有資料的區塊直接不出現 */}
           <footer className="mt-14">
+            <Link className={QUIET_LINK} to="/episodes" search={{ topic: post.topic }}>
+              <Headphones size={18} /> 聽聽「{TOPICS[post.topic].name}」主題的節目 →
+            </Link>
             {post.episode && (
               <a
                 href={post.episode.url}
@@ -191,14 +194,15 @@ export default function PostPage({
             )}
 
             <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <a
-                href="/#tune-in"
+              <Link
+                to="/"
+                hash="tune-in"
                 data-event="click_blog_subscribe"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-reader-primary px-5 text-[15px] font-semibold text-reader-primary-text transition-[filter] duration-200 hover:brightness-110"
               >
                 <Headphones className="h-4 w-4" aria-hidden="true" />
                 選平台訂閱
-              </a>
+              </Link>
               <Link to="/blog/week/$weekKey" params={{ weekKey }} className={QUIET_LINK}>
                 這一週的索引
               </Link>

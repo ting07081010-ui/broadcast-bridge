@@ -1,3 +1,4 @@
+import { PlaybackProvider } from "@/components/enian/Playback";
 import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { setResponseHeaders } from "@tanstack/react-start/server";
@@ -134,5 +135,9 @@ function RootShell({ children }: { children: React.ReactNode }) {
 }
 
 function RootComponent() {
-  return <Outlet />;
+  return (
+    <PlaybackProvider>
+      <Outlet />
+    </PlaybackProvider>
+  );
 }

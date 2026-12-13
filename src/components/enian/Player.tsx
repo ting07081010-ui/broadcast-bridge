@@ -1,4 +1,7 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import { usePlayback, usePlayhead } from "./usePlayback";
+import { Link } from "@tanstack/react-router";
+import { clock } from "@/lib/enian/listening";
 import { Play, Pause, RotateCcw, RotateCw } from "lucide-react";
 import type { Episode } from "@/lib/enian/episodes.functions";
 
@@ -6,50 +9,50 @@ import type { Episode } from "@/lib/enian/episodes.functions";
 const bars = Array.from({ length: 108 }, (_, i) =>
   Math.round(12 + 76 * Math.abs(Math.sin(i * 1.9) * Math.cos(i * 0.24))),
 );
-function clock(value: number) {
-  const seconds = Math.floor(value);
-  return Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
-}
 export default function Player({ episode, stale }: { episode: Episode; stale: boolean }) {
-  const ref = useRef<HTMLAudioElement>(null);
-  const [state, setState] = useState<"idle" | "loading" | "playing" | "error">("idle");
-  const [time, setTime] = useState(0);
-  const [duration, setDuration] = useState(0);
-  const [speed, setSpeed] = useState(1);
-  const active = state === "playing" || state === "loading";
-  const failed = state === "error";
-  const seek = (seconds: number) => {
-    if (!ref.current || !duration) return;
-    const target = Math.min(duration, Math.max(0, seconds));
-    setTime(target);
-    ref.current.currentTime = target;
-  };
-  function toggle() {
-    const audio = ref.current;
-    if (!audio) return;
-    if (active) {
-      audio.pause();
-      setState("idle");
-      return;
-    }
-    if (failed) {
-      setTime(0);
-      setDuration(0);
-      audio.load();
-    }
-    audio.playbackRate = speed;
-    setState("loading");
-    void audio.play().catch((e) => {
-      if (e.name !== "AbortError") setState("error");
-    });
-  }
+  const {
+    current,
+    active: running,
+    state: status,
+    duration: length,
+    speed,
+    cycle,
+    toggle,
+    ref,
+    shelf,
+    ready,
+    setVisibleHero,
+  } = usePlayback();
+  const { time: position, seek } = usePlayhead();
+  // Attach after the home controls actually mount, even on a delayed route transition.
+  const playButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const button = playButton.current;
+    if (!button || !window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(([entry]) =>
+      setVisibleHero(entry.isIntersecting ? episode.id : null),
+    );
+    observer.observe(button);
+    return () => {
+      observer.disconnect();
+      setVisibleHero(null);
+    };
+  }, [episode.id, setVisibleHero]);
+  const same = current?.id === episode.id;
+  const active = same && running,
+    state = same ? status : "idle",
+    failed = state === "error";
+  const time = same ? position : shelf[episode.id]?.seconds || 0,
+    duration = same ? length : 0;
   return (
     <>
       <button
         type="button"
         aria-label={active ? "暫停最新一集" : failed ? "重試播放" : "播放最新一集"}
+        disabled={!ready}
+        ref={playButton}
         data-event="click_cta_primary"
-        onClick={toggle}
+        onClick={() => toggle(episode)}
       >
         {active ? (
           <Pause fill="currentColor" />
@@ -64,26 +67,15 @@ export default function Player({ episode, stale }: { episode: Episode; stale: bo
           {stale ? "近期單集 · 暫存" : "最新一集"}
           {episode.episodeNumber ? " / EP " + String(episode.episodeNumber).padStart(3, "0") : ""}
         </div>
-        <h2>{episode.title}</h2>
-        <audio
-          ref={ref}
-          preload="none"
-          src={episode.audioUrl}
-          onPlaying={() => setState("playing")}
-          onWaiting={(e) => {
-            if (!e.currentTarget.paused) setState("loading");
-          }}
-          onPause={(e) => {
-            if (!e.currentTarget.error) setState("idle");
-          }}
-          onEnded={() => setState("idle")}
-          onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
-          onDurationChange={(e) => {
-            const d = e.currentTarget.duration;
-            setDuration(Number.isFinite(d) && d > 0 ? d : 0);
-          }}
-          onError={() => setState("error")}
-        />
+        <h2>
+          <Link
+            to="/episodes/$episodeId"
+            params={{ episodeId: episode.id }}
+            className="hover:underline"
+          >
+            {episode.title}
+          </Link>
+        </h2>
         <div className="deck">
           <div className="timeline">
             <span>{clock(time)}</span>
@@ -106,7 +98,7 @@ export default function Player({ episode, stale }: { episode: Episode; stale: bo
                 aria-label="播放進度"
                 aria-valuetext={clock(time)}
                 min="0"
-                max={duration}
+                max={duration || episode.durationSec || time}
                 disabled={!duration || failed}
                 step="1"
                 value={time}
@@ -141,15 +133,11 @@ export default function Player({ episode, stale }: { episode: Episode; stale: bo
             <button
               type="button"
               aria-label={"播放速度 " + speed + " 倍，按下切換"}
-              onClick={() => {
-                const next = speed >= 2 ? 1 : speed + 0.25;
-                setSpeed(next);
-                if (ref.current) ref.current.playbackRate = next;
-              }}
+              onClick={cycle}
             >
               {speed}×
             </button>
-            <a href="#tune-in">收聽平台 ↗</a>
+            <Link to="/episodes">所有單集 →</Link>
           </div>
           <div role="status">
             {failed

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Menu, X, Headphones } from "lucide-react";
-import { useLocation } from "@tanstack/react-router";
+import { useLocation, useRouter } from "@tanstack/react-router";
 import { NAV_LINKS, PODCAST } from "@/lib/enian/constants";
 import { BTN_PRIMARY, BTN_SM, CONTAINER } from "@/lib/enian/ui";
 import { cn } from "@/lib/utils";
@@ -10,6 +10,7 @@ export default function TopNav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const router = useRouter();
   const isHome = location.pathname === "/";
   const logoHref = isHome ? "#top" : "/";
   const navHref = (href: string) => (href.startsWith("/") || isHome ? href : `/${href}`);
@@ -39,11 +40,29 @@ export default function TopNav() {
     if (!href) return; // 用 Escape 或關閉鈕收合：讓焦點照常回到觸發鈕
     pendingHref.current = null;
     event.preventDefault();
-    window.location.assign(href);
+    const url = new URL(href);
+    void router.navigate({ to: url.pathname, hash: url.hash.slice(1) });
   };
+
+  function route(event: React.MouseEvent<HTMLElement>) {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.altKey ||
+      event.shiftKey
+    )
+      return;
+    const a = (event.target as Element).closest("a");
+    if (!a || a.origin !== window.location.origin) return;
+    event.preventDefault();
+    void router.navigate({ to: a.pathname, hash: a.hash.slice(1) });
+  }
 
   return (
     <header
+      onClick={route}
       className={cn(
         "sticky top-0 z-50 border-b transition-colors duration-200",
         scrolled

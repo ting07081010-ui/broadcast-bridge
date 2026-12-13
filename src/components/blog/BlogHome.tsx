@@ -215,10 +215,10 @@ export default function BlogHome({ index }: { index: BlogIndex }) {
         <EmptyState
           title="還沒有公開的碎念"
           action={
-            <a href="/#first-listen" className={BTN_SECONDARY}>
+            <Link to="/" hash="first-listen" className={BTN_SECONDARY}>
               先聽一集
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+            </Link>
           }
         >
           第一篇文章發布後會出現在這裡。現在可以先回首頁聽最近的集數。

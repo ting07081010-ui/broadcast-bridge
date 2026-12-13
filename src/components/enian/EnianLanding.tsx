@@ -83,19 +83,20 @@ function Episodes({ episodes }: { episodes: Episode[] }) {
       <div className={cn(CONTAINER, SECTION_Y)}>
         <div className="flex flex-wrap items-end justify-between gap-3">
           <SectionHeader eyebrow="集數" title="更多集數" />
+          <Link className={TEXT_LINK} to="/episodes">
+            瀏覽所有單集 →
+          </Link>
         </div>
 
         {/* 重列表、輕卡片：左 EP＋日期，中標題，右時長／箭頭 */}
         <ol className="mt-8 divide-y divide-border border-y border-border">
           {episodes.map((ep) => {
-            const isExternal = ep.link?.startsWith("http");
             const duration = formatDuration(ep.durationSec);
             return (
               <li key={ep.id}>
-                <a
-                  href={isExternal ? ep.link : "#tune-in"}
-                  target={isExternal ? "_blank" : undefined}
-                  rel={isExternal ? "noreferrer" : undefined}
+                <Link
+                  to="/episodes/$episodeId"
+                  params={{ episodeId: ep.id }}
                   data-event="click_episode_card"
                   className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1.5 py-4 sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:gap-x-6 sm:py-5"
                 >
@@ -118,7 +119,7 @@ function Episodes({ episodes }: { episodes: Episode[] }) {
                       aria-hidden="true"
                     />
                   </span>
-                </a>
+                </Link>
               </li>
             );
           })}

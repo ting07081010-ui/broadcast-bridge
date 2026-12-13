@@ -1,3 +1,13 @@
+import peaks from "./peaks.json" with { type: "json" };
+import {
+  picks,
+  choosePicks,
+  coverTopic,
+  waveformFor,
+  chapters,
+  guideFor,
+  splitTitle,
+} from "./editions.ts";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { cachedFeed, fetchFeed, episodeExcerpt } from "./feed.ts";
@@ -80,4 +90,58 @@ test("單集介紹保留原分段，省略重複頁尾", () => {
     "你好\n分享",
   );
   assert.equal(episodeExcerpt("聲".repeat(849) + "🎧！"), "聲".repeat(849) + "🎧…");
+});
+
+test("選播依 GUID 綁定，同號或下架不會錯配，最新集不重複", () => {
+  const a = { ...sample, id: picks[0].id },
+    b = { ...sample, id: picks[1].id };
+  assert.deepEqual(
+    choosePicks([a, b, sample]).map((x) => x.topic),
+    [picks[1].topic],
+  );
+  assert.deepEqual(
+    choosePicks([sample, b, a]).map((x) => x.episode.id),
+    [a.id, b.id],
+  );
+  assert.deepEqual(choosePicks([]), []);
+  assert.equal(new Set(picks.map((x) => x.topic)).size, 6);
+});
+test("封面優先採用選播或系列主題，未分類使用通用圖", () => {
+  assert.equal(coverTopic({ ...sample, title: "社會關懷說書會：心理健康" }), "society");
+  assert.equal(coverTopic({ ...sample, title: "家庭和樂系列談焦慮" }), "family");
+  assert.equal(coverTopic({ ...sample, title: "隨筆", keywords: "" }), undefined);
+});
+test("波形比對 GUID 和長度，避免改版音訊套到舊資料", () => {
+  for (const pick of picks) {
+    const bars = waveformFor({
+      ...sample,
+      id: pick.id,
+      durationSec: peaks[pick.id as keyof typeof peaks].seconds + 1,
+    });
+    assert.equal(bars?.length, 108);
+    assert.ok(bars?.every((v) => Number.isInteger(v) && v >= 0 && v <= 100));
+    assert.equal(waveformFor({ ...sample, id: pick.id, durationSec: 5 }), undefined);
+  }
+  assert.equal(waveformFor(sample), undefined);
+});
+
+test("每集導聽從零開始，時間遞增且在音檔範圍內", () => {
+  for (const [id, items] of Object.entries(chapters)) {
+    const seconds = peaks[id as keyof typeof peaks].seconds;
+    assert.equal(items[0][0], 0);
+    assert.ok(
+      items.every(([n, label], i) => label && n < seconds && (i === 0 || items[i - 1][0] < n)),
+    );
+    const e = { ...sample, id, durationSec: seconds, audioUrl: "https://example.org/test.mp3" };
+    assert.equal(guideFor(e), items);
+    assert.equal(guideFor({ ...e, durationSec: seconds + 10 }), undefined);
+    assert.equal(guideFor({ ...e, audioUrl: undefined }), undefined);
+  }
+});
+test("系列名分行顯示，保留其餘標題中的分隔符號", () => {
+  assert.deepEqual(splitTitle("家庭說書會 - 一起聊聊：晚餐"), {
+    series: "家庭說書會",
+    title: "一起聊聊：晚餐",
+  });
+  assert.deepEqual(splitTitle("人生：下一步"), { series: "", title: "人生：下一步" });
 });

@@ -9,6 +9,9 @@ import { CONTAINER, TEXT_LINK } from "@/lib/enian/ui";
 import { MarksButtons } from "./Playback";
 import { usePlayback } from "./usePlayback";
 import { FooterBar } from "./primitives";
+import { coverTopic, waveformFor, splitTitle } from "@/lib/enian/editions";
+import Timeline from "./Timeline";
+import Guide from "./Guide";
 import TopNav from "./TopNav";
 
 const views = [
@@ -32,12 +35,12 @@ function Shell({ children }: { children: ReactNode }) {
     </>
   );
 }
-function meta(e: Episode) {
+function meta(e: Episode, detail = false) {
   const date = new Date(e.pubDate);
   return [
-    numberLabel(e),
+    detail ? "" : numberLabel(e),
     Number.isFinite(+date) ? date.toISOString().slice(0, 10).replaceAll("-", ".") : "",
-    e.durationSec ? clock(e.durationSec) : "",
+    e.durationSec && !(detail && waveformFor(e)) ? clock(e.durationSec) : "",
   ]
     .filter(Boolean)
     .join(" / ");
@@ -141,6 +144,7 @@ export function Archive({
             aria-pressed={topic === k}
             onClick={() => change({ ...filters, topic: k })}
           >
+            <img src={"/editions/thumb/" + k + ".webp"} width="36" height="36" alt="" />
             {TOPICS[k].name}
           </button>
         ))}
@@ -185,6 +189,8 @@ export function Archive({
 }
 export function EpisodePage({ episode: e, stale }: { episode?: Episode; stale: boolean }) {
   if (!e) return <Shell>{problem()}</Shell>;
+  const { series, title } = splitTitle(e.title);
+  const topic = coverTopic(e);
   const tags = tagsFor(e.title + " " + (e.keywords || ""));
   return (
     <Shell>
@@ -193,15 +199,34 @@ export function EpisodePage({ episode: e, stale }: { episode?: Episode; stale: b
         所有單集
       </Link>
       <article className="liner">
-        <p className="edition">
-          {meta(e)}
-          {stale ? " · 暫存" : ""}
-        </p>
-        <h1>{e.title}</h1>
-        <div className="record-actions">
-          <Listen item={e} full />
-          <MarksButtons id={e.id} />
+        <div className="album-head">
+          <div className="artwork">
+            <img
+              alt=""
+              src={topic ? "/editions/" + topic + ".webp" : "/studio-860.webp"}
+              width="508"
+              height="508"
+            />
+            <div>
+              <span>{topic ? TOPICS[topic].name : "碎念"}</span>
+              {numberLabel(e) || "MIDNIGHT RADIO"}
+            </div>
+          </div>
+          <div>
+            <p className="edition">
+              {series && series + "　/　"}
+              {meta(e, true)}
+              {stale ? " · 暫存" : ""}
+            </p>
+            <h1>{title}</h1>
+            <div className="record-actions">
+              <Listen item={e} full />
+              <MarksButtons id={e.id} />
+            </div>
+          </div>
         </div>
+        {waveformFor(e) && e.audioUrl?.startsWith("https://") && <Timeline episode={e} />}
+        <Guide episode={e} />
         {e.description && (
           <>
             <h2>單集介紹</h2>

@@ -2,12 +2,12 @@ import type { Episode } from "./episodes.functions.ts";
 import type { TopicSlug } from "../blog/types.ts";
 
 export const channels: Record<TopicSlug, RegExp> = {
-  body: /身體|健康|睡眠|飲食|運動|呼吸|長壽/,
-  mood: /心情|心理|焦慮|情緒|快樂|壓力|憂鬱|幸福/,
-  spirit: /靈命|教會|信仰|聖經|上帝|耶穌|基督|禱告/,
+  body: /身體|健康|睡眠|飲食|失眠|好好休息|運動|呼吸|長壽/,
+  mood: /心情|心理|焦慮|情緒|快樂|壓力|憂鬱|幸福|果決溝通|心智成長|自我探索/,
+  spirit: /靈命|靈性|教會|遇見神|與神互動|信仰|聖經|上帝|耶穌|基督|禱告/,
   family: /家庭|夫妻|婚姻|親子|父母|孩子|童年|兒童|教養/,
-  work: /事業|職場|工作|領導|管理|商業|創業|效率/,
-  society: /社會|科技|資安|資訊安全|人工智慧|AI|詐騙|網路|手機/i,
+  work: /事業|職場|工作|領導|管理|商業|創業|效率|生涯規劃|人生設計|知識資本|超男進化論/,
+  society: /社會|科技|資安|資訊安全|人工智慧|AI|詐騙|文化資本|慣習|網路|手機/i,
 };
 export function tagsFor(text: string) {
   return (Object.keys(channels) as TopicSlug[]).filter((k) => channels[k].test(text));

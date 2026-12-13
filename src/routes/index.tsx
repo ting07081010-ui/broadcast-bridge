@@ -61,11 +61,12 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const { episodes, source, videos, posts, stale, videoStale } = Route.useLoaderData();
+  const { choices, episodes, source, videos, posts, stale, videoStale } = Route.useLoaderData();
   return (
     <EnianLanding
       stale={stale}
       videoStale={videoStale}
+      choices={choices}
       episodes={episodes}
       source={source}
       videos={videos}

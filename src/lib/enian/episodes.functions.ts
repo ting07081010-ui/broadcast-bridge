@@ -1,6 +1,7 @@
 import { cachedFeed, fetchFeed, episodeExcerpt } from "./feed";
 import { createServerFn } from "@tanstack/react-start";
 import { setResponseHeaders } from "@tanstack/react-start/server";
+import { choosePicks } from "./editions";
 import { XMLParser } from "fast-xml-parser";
 import { PODCAST } from "@/lib/enian/constants";
 
@@ -123,6 +124,10 @@ export const getEpisodes = createServerFn({ method: "GET" }).handler(async () =>
   const feed = await catalogue();
   return {
     ...feed,
+    choices: choosePicks(feed.episodes).map((p) => ({
+      ...p,
+      episode: { ...p.episode, description: "", keywords: "" },
+    })),
     episodes: feed.episodes
       .slice(0, 8)
       .map((e) => ({ ...e, description: e.description.slice(0, 160) })),

@@ -8,7 +8,7 @@ import { usePlayback, Playback, useDeck, usePlayhead } from "./usePlayback";
 
 export function PlaybackProvider({ children }: { children: ReactNode }) {
   const deck = useDeck();
-  const { ref, selected, stored, save, setState, setDuration } = deck;
+  const { ref, selected, pendingStart, stored, save, setState, setDuration } = deck;
   return (
     <Playback.Provider value={deck}>
       <audio
@@ -18,7 +18,11 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
           const a = e.currentTarget,
             ep = selected.current;
           if (!ep || !Number.isFinite(a.duration)) return;
-          const at = resumePosition(stored.current[ep.id]?.seconds, a.duration);
+          const at = resumePosition(
+            pendingStart.current ?? stored.current[ep.id]?.seconds,
+            a.duration,
+          );
+          pendingStart.current = undefined;
           if (at) a.currentTime = at;
           setDuration(a.duration);
         }}

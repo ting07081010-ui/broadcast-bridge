@@ -1,14 +1,10 @@
 import { useEffect, useRef } from "react";
-import { usePlayback, usePlayhead } from "./usePlayback";
+import { usePlayback } from "./usePlayback";
 import { Link } from "@tanstack/react-router";
-import { clock } from "@/lib/enian/listening";
+import Timeline from "./Timeline";
 import { Play, Pause, RotateCcw, RotateCw } from "lucide-react";
 import type { Episode } from "@/lib/enian/episodes.functions";
 
-// Decorative tape pattern. Progress uses the media clock, not audio samples.
-const bars = Array.from({ length: 108 }, (_, i) =>
-  Math.round(12 + 76 * Math.abs(Math.sin(i * 1.9) * Math.cos(i * 0.24))),
-);
 export default function Player({ episode, stale }: { episode: Episode; stale: boolean }) {
   const {
     current,
@@ -19,11 +15,10 @@ export default function Player({ episode, stale }: { episode: Episode; stale: bo
     cycle,
     toggle,
     ref,
-    shelf,
+    seek,
     ready,
     setVisibleHero,
   } = usePlayback();
-  const { time: position, seek } = usePlayhead();
   // Attach after the home controls actually mount, even on a delayed route transition.
   const playButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -42,8 +37,7 @@ export default function Player({ episode, stale }: { episode: Episode; stale: bo
   const active = same && running,
     state = same ? status : "idle",
     failed = state === "error";
-  const time = same ? position : shelf[episode.id]?.seconds || 0,
-    duration = same ? length : 0;
+  const duration = same ? length : 0;
   return (
     <>
       <button
@@ -77,46 +71,13 @@ export default function Player({ episode, stale }: { episode: Episode; stale: bo
           </Link>
         </h2>
         <div className="deck">
-          <div className="timeline">
-            <span>{clock(time)}</span>
-            <div className="tape" data-playing={state === "playing"}>
-              <div aria-hidden="true">
-                {bars.map((h, i) => (
-                  <i
-                    key={i}
-                    style={{
-                      height: h + "%",
-                      animationDelay: -(i % 13) * 0.12 + "s",
-                      backgroundColor:
-                        duration && i / bars.length < time / duration ? "var(--accent)" : undefined,
-                    }}
-                  />
-                ))}
-              </div>
-              <input
-                type="range"
-                aria-label="播放進度"
-                aria-valuetext={clock(time)}
-                min="0"
-                max={duration || episode.durationSec || time}
-                disabled={!duration || failed}
-                step="1"
-                value={time}
-                onChange={(e) => seek(e.target.valueAsNumber)}
-              />
-            </div>
-            <span>
-              {duration || episode.durationSec
-                ? clock(duration || episode.durationSec || 0)
-                : "--:--"}
-            </span>
-          </div>
+          <Timeline episode={episode} />
           <div className="transport">
             <button
               type="button"
               disabled={!duration || failed}
               aria-label="後退 15 秒"
-              onClick={() => seek((ref.current?.currentTime ?? time) - 15)}
+              onClick={() => seek((ref.current?.currentTime ?? 0) - 15)}
             >
               <RotateCcw size={17} />
               15
@@ -125,7 +86,7 @@ export default function Player({ episode, stale }: { episode: Episode; stale: bo
               type="button"
               disabled={!duration || failed}
               aria-label="前進 15 秒"
-              onClick={() => seek((ref.current?.currentTime ?? time) + 15)}
+              onClick={() => seek((ref.current?.currentTime ?? 0) + 15)}
             >
               15
               <RotateCw size={17} />

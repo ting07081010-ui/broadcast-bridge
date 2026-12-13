@@ -4,6 +4,7 @@ import { parseShelf, resumePosition, type Marks, type Shelf } from "@/lib/enian/
 const key = "enian.listening.v1";
 export function useDeck() {
   const ref = useRef<HTMLAudioElement>(null);
+  const pendingStart = useRef<number | undefined>(undefined);
   const selected = useRef<Episode | null>(null);
   const [current, setCurrent] = useState<Episode | null>(null);
   const [state, setState] = useState<"idle" | "loading" | "playing" | "error">("idle");
@@ -52,11 +53,11 @@ export function useDeck() {
       document.removeEventListener("visibilitychange", hide);
     };
   }, [save]);
-  function toggle(ep: Episode) {
+  function toggle(ep: Episode, start?: number) {
     const a = ref.current;
     if (!a || !ep.audioUrl?.startsWith("https://")) return;
     const same = selected.current?.id === ep.id;
-    if (same && !a.paused) {
+    if (same && start === undefined && !a.paused) {
       a.pause();
       save();
       setState("idle");
@@ -67,7 +68,13 @@ export function useDeck() {
       selected.current = ep;
       setCurrent(ep);
       setDuration(0);
+      pendingStart.current = start;
       a.src = ep.audioUrl;
+    } else if (start !== undefined) {
+      if (a.readyState && Number.isFinite(a.duration)) {
+        a.currentTime = Math.min(start, a.duration);
+      } else pendingStart.current = start;
+      if (!a.paused) return;
     }
     a.playbackRate = speed;
     setState("loading");
@@ -77,6 +84,7 @@ export function useDeck() {
   }
   function stop() {
     save();
+    pendingStart.current = undefined;
     selected.current = null;
     setCurrent(null);
     setState("idle");
@@ -100,6 +108,7 @@ export function useDeck() {
   }
   return {
     ref,
+    pendingStart,
     selected,
     state,
     setState,

@@ -1,3 +1,5 @@
+import FirstListen from "./FirstListen";
+import type { Selection } from "@/lib/enian/editions";
 import Studio from "./Studio";
 import Journal from "./Journal";
 import type { PostSummary } from "@/lib/blog/types";
@@ -363,6 +365,7 @@ function YouTubeLatest({ videos, stale }: { stale: boolean; videos: YouTubeVideo
 
 // ─────────── PAGE ───────────
 export default function EnianLanding({
+  choices,
   episodes,
   source,
   stale,
@@ -370,6 +373,7 @@ export default function EnianLanding({
   videos,
   posts,
 }: {
+  choices: Selection[];
   episodes: Episode[];
   source: string;
   stale: boolean;
@@ -382,9 +386,10 @@ export default function EnianLanding({
       <TopNav />
       <main id="main" className="midnight min-h-screen bg-background text-foreground">
         <Studio stale={stale} episode={source === "rss" ? episodes[0] : undefined} />
-        <Schedule />
+        <FirstListen choices={choices} />
         <Episodes episodes={source === "rss" ? episodes.slice(1) : []} />
         <Journal posts={posts} />
+        <Schedule />
         <AboutHost />
         <TuneIn />
         <YouTubeLatest stale={videoStale} videos={videos} />

@@ -1,7 +1,15 @@
 import { ReadingActions } from "./ReadingShelf";
 import { useRef } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Headphones } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUp,
+  ArrowUpRight,
+  ChevronDown,
+  Headphones,
+  ListMusic,
+} from "lucide-react";
 import TopNav from "@/components/enian/TopNav";
 import { FooterBar } from "@/components/enian/primitives";
 import type { PostPage as PostPageData } from "@/lib/blog/posts.functions";
@@ -118,18 +126,26 @@ export default function PostPage({
             </div>
           </header>
 
+          {data.notice && (
+            <aside className="mt-6 border-l-2 border-ink-accent bg-paper-surface px-5 py-4 text-base leading-relaxed text-ink">
+              <strong className="mr-3 text-ink-accent">編輯註</strong>
+              {data.notice}
+            </aside>
+          )}
+
           {toc.length > 0 && (
-            <details className="mt-6 rounded-xl bg-paper-surface">
-              <summary className="flex min-h-12 cursor-pointer items-center px-5 text-[15px] font-medium text-ink">
-                本文目錄（{toc.length} 節）
+            <details className="story-contents" key={post.id}>
+              <summary id="story-contents">
+                <ListMusic size={20} aria-hidden="true" />
+                本文目錄
+                <span>共 {toc.length} 節</span>
+                <ChevronDown size={18} aria-hidden="true" />
               </summary>
-              <ol className="list-decimal pb-3 pl-10 pr-5 text-[15px] leading-normal marker:text-ink-muted">
-                {toc.map((item) => (
+              <ol role="list">
+                {toc.map((item, index) => (
                   <li key={item.id}>
-                    <a
-                      href={`#${item.id}`}
-                      className="flex min-h-11 items-center text-ink-accent underline underline-offset-4"
-                    >
+                    <a href={`#${item.id}`}>
+                      <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                       {item.text}
                     </a>
                   </li>
@@ -141,6 +157,13 @@ export default function PostPage({
           <div ref={bodyRef} data-analytics-article={post.slug} className="mt-8">
             <PostBody blocks={post.blocks} />
           </div>
+
+          {toc.length > 0 && (
+            <a href="#story-contents" className={cn(QUIET_LINK, "mt-4")}>
+              <ArrowUp className="h-4 w-4" aria-hidden="true" />
+              回到目錄
+            </a>
+          )}
 
           {/* 文末：相關集數 → 前後篇 → 訂閱，依層級排開；沒有資料的區塊直接不出現 */}
           <footer className="mt-14">

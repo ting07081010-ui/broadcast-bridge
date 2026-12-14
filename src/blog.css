@@ -595,6 +595,54 @@
   font: 700 17px var(--editorial);
   letter-spacing: 0.12em;
 }
+.story-contents {
+  margin-top: 24px;
+  border-block: 1px solid var(--paper-border);
+}
+.story-contents summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  font: 700 18px var(--editorial);
+  cursor: pointer;
+  list-style: none;
+  scroll-margin-top: 5.5rem;
+}
+.story-contents summary::-webkit-details-marker {
+  display: none;
+}
+.story-contents summary span {
+  margin-left: auto;
+  font: 500 14px var(--font-mono);
+  color: var(--paper-muted);
+}
+.story-contents svg,
+.story-contents a span {
+  color: var(--paper-accent);
+}
+.story-contents[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.story-contents a {
+  display: grid;
+  grid-template-columns: 2em minmax(0, 1fr);
+  align-items: baseline;
+  border-top: 1px solid var(--paper-border);
+  padding-block: 12px;
+  min-height: 48px;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.story-contents a span {
+  font: 500 14px var(--font-mono);
+}
+.story-contents :is(summary, a):is(:hover, :focus-visible) {
+  color: var(--paper-accent);
+  background: var(--paper-surface);
+}
 .blog-reader article footer .listen-along {
   padding: 24px 0 12px;
   border-block: 1px solid var(--paper-border);

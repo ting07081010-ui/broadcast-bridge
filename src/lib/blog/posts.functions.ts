@@ -1,4 +1,5 @@
 import { detectInternalContamination } from "./contamination";
+import { readingCopy } from "./reading-copy.server";
 import { companion, readerBlocks } from "./editorial";
 import { latestUpdatesBy } from "./sitemap";
 import { createServerFn } from "@tanstack/react-start";
@@ -24,6 +25,15 @@ import { TOPIC_SLUGS } from "./types";
 import type { BlogSnapshot, Post, PostSummary, TopicSlug } from "./types";
 
 const LATEST_LIMIT = 10;
+// Snapshot objects are immutable and reused across requests.
+const copies = new WeakMap<Post, ReturnType<typeof readingCopy>>();
+function copyFor(post: Post) {
+  if (!copies.has(post)) copies.set(post, readingCopy(post));
+  return copies.get(post)!;
+}
+function readerSummary(post: Post) {
+  return toSummary(copyFor(post).post);
+}
 const reviewed = new WeakMap<Post, boolean>();
 function indexable(p: Post) {
   if (p.source === "fixture") return false;
@@ -91,6 +101,7 @@ export const getBlogIndex = createServerFn({ method: "GET" }).handler(
 
 export type PostPage = {
   anchor?: string;
+  notice?: string;
   contaminated: boolean;
   post: Post;
   summary: PostSummary;
@@ -106,11 +117,13 @@ export const getPostPage = createServerFn({ method: "GET" })
     const posts = await loadPublicPosts(new Date());
     const post = posts.find((candidate) => postPath(candidate) === path);
     if (!post) return null;
-    const { anchor, blocks } = readerBlocks(post);
-    const summary = toSummary(post);
+    const copy = copyFor(post);
+    const { anchor, blocks } = readerBlocks(copy.post);
+    const summary = toSummary(copy.post);
     const navigation = posts.filter((p) => p === post || indexable(p)).map(toSummary);
     return {
       post: { ...post, blocks },
+      notice: copy.notice,
       anchor,
       contaminated: post.source === "notion" && !indexable(post),
       summary,
@@ -141,7 +154,7 @@ export type ArchivePage = { groups: MonthGroup[] };
 export const getArchivePage = createServerFn({ method: "GET" }).handler(
   async (): Promise<ArchivePage> => {
     const posts = await loadPublicPosts(new Date());
-    return { groups: groupByMonth(posts.map(toSummary)) };
+    return { groups: groupByMonth(posts.map(readerSummary)) };
   },
 );
 
@@ -165,7 +178,7 @@ export const getWeekPage = createServerFn({ method: "GET" })
     const currentMonday = weekStart(taipeiDate(now));
     // 未來的週還不存在
     if (monday > currentMonday) return null;
-    const summaries = (await loadPublicPosts(now)).map(toSummary);
+    const summaries = (await loadPublicPosts(now)).map(readerSummary);
     return {
       weekKey,
       monday,

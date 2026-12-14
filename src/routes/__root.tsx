@@ -7,6 +7,7 @@ import TopNav from "@/components/enian/TopNav";
 import { FooterBar } from "@/components/enian/primitives";
 import { BTN_PRIMARY, BTN_SECONDARY, CONTAINER } from "@/lib/enian/ui";
 import { cn } from "@/lib/utils";
+import AnalyticsMount from "@/lib/analytics/AnalyticsMount";
 
 import appCss from "../styles.css?url";
 
@@ -127,6 +128,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
           跳到主要內容
         </a>
         {children}
+        <AnalyticsMount />
         <script dangerouslySetInnerHTML={{ __html: TRACKING_SCRIPT }} />
         <Scripts />
       </body>

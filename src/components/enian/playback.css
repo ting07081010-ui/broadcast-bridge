@@ -8,11 +8,7 @@
   max-width: 1056px;
 }
 .records h1 {
-  font:
-    700 clamp(36px, 4.5vw, 62px)/1.3 "Songti TC",
-    "Noto Serif CJK TC",
-    "PMingLiU",
-    serif;
+  font: 700 clamp(36px, 4.5vw, 62px)/1.3 var(--editorial);
   margin-top: 12px;
   text-wrap: balance;
 }
@@ -226,7 +222,7 @@ html:has(.dock) {
   display: grid;
   align-items: center;
   gap: 18px;
-  grid-template-columns: auto minmax(0, 1fr) minmax(160px, 28%) auto auto;
+  grid-template-columns: auto minmax(0, 1fr) auto minmax(130px, 25%) auto auto auto;
   padding: 16px 24px;
 }
 .dock-title strong,
@@ -283,11 +279,11 @@ html:has(.dock) {
   .dock-inner {
     grid-template-columns: auto minmax(0, 1fr) auto auto;
     gap: 0 6px;
-    padding: 10px 12px 0;
+    padding: 8px 12px 0;
   }
   .dock input {
     grid-row: 2;
-    grid-column: 1/-1;
+    grid-column: 2/4;
   }
   .dock-title strong {
     font-size: 14px;
@@ -410,10 +406,7 @@ html:has(.dock) {
   color: #ffebcb;
 }
 .artwork span {
-  font:
-    700 24px/1.2 "Songti TC",
-    "Noto Serif CJK TC",
-    serif;
+  font: 700 24px/1.2 var(--editorial);
   letter-spacing: 0.1em;
 }
 .album-head h1 {
@@ -541,5 +534,28 @@ html:has(.dock) {
   }
   .episode-reading strong {
     font-size: 16px;
+  }
+}
+.dock .skip {
+  position: relative;
+  color: #f4cb9e;
+}
+.skip span {
+  position: absolute;
+  font: 600 10px var(--font-mono);
+  margin-top: 3px;
+}
+.skip:disabled {
+  opacity: 0.55;
+}
+@media (max-width: 700px) {
+  .dock .skip {
+    grid-row: 2;
+  }
+  .dock .back {
+    grid-column: 1;
+  }
+  .dock .forward {
+    grid-column: 4;
   }
 }

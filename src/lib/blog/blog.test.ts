@@ -1,6 +1,7 @@
 /// <reference types="node" />
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { readShelf, updateEntry, progressAt } from "./shelf.ts";
 import { editorial, companion, readerBlocks, repeatsIntro } from "./editorial.ts";
 
 import { BlockError, convertBlocks, pageToPost } from "./notion.ts";
@@ -998,4 +999,32 @@ test("摘要與第一段文字相同才略過，允許圖片與分段標記", ()
   assert.ok(!repeatsIntro({ ...p, excerpt: "一盞" }));
   assert.ok(!repeatsIntro({ ...p, blocks: [] }));
   assert.equal(p.excerpt, "一盞燈");
+});
+
+test("閱讀清單只取有效的記錄，不信任儲存的標題或連結", () => {
+  assert.deepEqual(readShelf("oops"), []);
+  assert.deepEqual(
+    readShelf(
+      '[null, {}, {"id":"a","progress":3},{"id":"b","progress":0.4,"saved":true,"url":"x"}]',
+    ),
+    [{ id: "b", progress: 0.4, saved: true }],
+  );
+});
+test("重開頁首不覆寫進度，讀完後保留收藏，取消收藏不丟失續讀", () => {
+  const saved = updateEntry([], "a", { saved: true });
+  const halfway = updateEntry(saved, "a", { progress: 0.45 });
+  assert.deepEqual(updateEntry(halfway, "a", { progress: 0 }), halfway);
+  assert.deepEqual(updateEntry(halfway, "a", { saved: false }), [
+    { id: "a", progress: 0.45, saved: false },
+  ]);
+  const done = updateEntry(halfway, "a", { progress: 1 });
+  assert.deepEqual(done, [{ id: "a", progress: 1, saved: true }]);
+  assert.deepEqual(updateEntry(done, "a", { saved: false }), []);
+  assert.deepEqual(updateEntry(halfway, "a", { remove: true }), []);
+});
+test("閱讀百分比按正文與可視區計算，忽略短文和頁首", () => {
+  assert.equal(progressAt(300, 3200, 800), 0);
+  assert.equal(progressAt(-1200, 3200, 800), 0.5);
+  assert.equal(progressAt(-2500, 3200, 800), 1);
+  assert.equal(progressAt(-300, 1100, 800), 0);
 });

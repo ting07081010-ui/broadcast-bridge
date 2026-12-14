@@ -1,3 +1,4 @@
+import { coverUrl } from "@/lib/enian/share";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import PostNotFound from "@/components/blog/PostNotFound";
 import PostPage from "@/components/blog/PostPage";
@@ -29,7 +30,12 @@ export const Route = createFileRoute("/blog/posts/$postId")({
     const title = `${post.title}｜${PODCAST.name}`;
     const topic = TOPICS[post.topic];
     const firstImage = post.blocks.find((b) => b.type === "image");
-    const imageUrl = new URL(firstImage ? firstImage.src : PODCAST.avatarUrl, SITE_URL).href;
+    const imageUrl = firstImage ? new URL(firstImage.src, SITE_URL).href : coverUrl(post.topic);
+    const robots = loaderData.contaminated
+      ? "noindex, nofollow"
+      : post.source === "fixture"
+        ? "noindex"
+        : null;
     return {
       meta: [
         { title },
@@ -42,12 +48,11 @@ export const Route = createFileRoute("/blog/posts/$postId")({
         { property: "article:published_time", content: post.publishedAt },
         { property: "article:modified_time", content: post.updatedAt },
         { property: "article:section", content: topic.name },
-        { name: "twitter:card", content: firstImage ? "summary_large_image" : "summary" },
+        { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: post.title },
         { name: "twitter:description", content: post.excerpt },
         { name: "twitter:image", content: imageUrl },
-        // 測試稿只存在於開發模式，仍明確標示不可收錄
-        ...(post.source === "fixture" ? [{ name: "robots", content: "noindex" }] : []),
+        ...(robots ? [{ name: "robots", content: robots }] : []),
       ],
       links: [{ rel: "canonical", href: url }],
       scripts: [
@@ -65,7 +70,7 @@ export const Route = createFileRoute("/blog/posts/$postId")({
             articleSection: topic.name,
             mainEntityOfPage: url,
             author: { "@type": "Person", name: PODCAST.hostName },
-          }),
+          }).replaceAll("<", "\\u003c"),
         },
         {
           type: "application/ld+json",
@@ -77,7 +82,7 @@ export const Route = createFileRoute("/blog/posts/$postId")({
               { "@type": "ListItem", position: 2, name: "每日碎念", item: `${SITE_URL}/blog` },
               { "@type": "ListItem", position: 3, name: post.title, item: url },
             ],
-          }),
+          }).replaceAll("<", "\\u003c"),
         },
       ],
     };

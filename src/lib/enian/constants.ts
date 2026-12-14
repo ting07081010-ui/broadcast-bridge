@@ -13,6 +13,8 @@ export const PODCAST = {
 };
 
 export type PlatformKey = "spotify" | "apple" | "youtube" | "facebook" | "instagram" | "threads";
+const YOUTUBE_HANDLE = "@Emmanuelovesharing";
+const YOUTUBE_URL = `https://www.youtube.com/${YOUTUBE_HANDLE}`;
 
 export type SocialLink = {
   key: Extract<PlatformKey, "threads" | "instagram" | "facebook" | "youtube">;
@@ -48,8 +50,8 @@ export const SOCIAL_LINKS: SocialLink[] = [
   {
     key: "youtube",
     name: "YouTube",
-    handle: "@EmingLife",
-    url: "https://www.youtube.com/channel/UC59PKXHHazdIDsLn-9EJ6jQ/",
+    handle: YOUTUBE_HANDLE,
+    url: YOUTUBE_URL,
     description: "完整影片版節目",
   },
 ];
@@ -75,7 +77,7 @@ export const PLATFORMS: Array<{
   {
     key: "youtube",
     name: "YouTube",
-    url: "https://www.youtube.com/channel/UC59PKXHHazdIDsLn-9EJ6jQ/",
+    url: YOUTUBE_URL,
     description: "在 YouTube 觀看 / 訂閱",
   },
   {
@@ -122,18 +124,16 @@ export const TOPICS: Array<{
   { code: "SOCIAL", title: "社會時事", desc: "科技、文化、社會新聞，多一個視角看世界。" },
 ];
 
-export const SCHEDULE: Array<{
-  day: string;
-  unit: string;
-  topic: string;
-}> = [
-  { day: "週一", unit: "職場開播日", topic: "職場 / 專業分享" },
-  { day: "週二", unit: "生活亂入中", topic: "生活 / 家庭 / 趣事" },
-  { day: "週三", unit: "信仰對頻時間", topic: "信仰 / 心靈對話" },
-  { day: "週四", unit: "宅宅科技局", topic: "科技 / AI / 宅文化" },
-  { day: "週五", unit: "來賓亂入時段", topic: "來賓 / 訪談特輯" },
-  { day: "週六", unit: "週末碎念包", topic: "一週總結 / 輕鬆收尾" },
+export const EPISODE_THEMES = [
+  { name: "職場開播日", topic: "職場 / 專業分享" },
+  { name: "生活亂入中", topic: "生活 / 家庭 / 趣事" },
+  { name: "信仰對頻時間", topic: "信仰 / 心靈對話" },
+  { name: "宅宅科技局", topic: "科技 / AI / 宅文化" },
+  { name: "來賓亂入時段", topic: "來賓 / 訪談特輯" },
+  { name: "週末碎念包", topic: "一週總結 / 輕鬆收尾" },
 ];
+
+// (FIRST_LISTEN 已移除：第一次來推薦集數現在直接從 RSS 取最新 3 集，避免 hard-coded 文案。)
 
 export const MISSION = {
   // 顯示文案；數字進度條已移除，避免冷啟動時呈現 0/500 的負面觀感
@@ -151,7 +151,7 @@ export const NAV_LINKS: Array<{ href: string; label: string }> = [
 export const FAQ: Array<{ q: string; a: string }> = [
   {
     q: "節目多久更新一次？",
-    a: "每週一到週六、每天一個固定單元；週日休息充電。實際更新時間以各平台 RSS 為準。",
+    a: "Podcast 每週更新一集，實際上架時間以各收聽平台為準。",
   },
   {
     q: "在哪些平台可以聽？",

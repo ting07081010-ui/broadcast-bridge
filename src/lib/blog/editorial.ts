@@ -1,10 +1,11 @@
+import { detectInternalContamination } from "./contamination.ts";
 import type { Post, TopicSlug } from "./types.ts";
 import { isPublic, toSummary } from "./posts.ts";
 
 export const editorial: Record<TopicSlug, { postId: string; intro: string }> = {
   body: {
-    postId: "2df42c11-e997-4587-aa6a-de7359f216ec",
-    intro: "昨晚睡足了，早上還是想再躺五分鐘？從一杯咖啡的時間，讀懂自己的生活節奏。",
+    postId: "e3301eb7-6585-4d93-b491-5f21545d3dc5",
+    intro: "昨晚睡足了，早上還是想再躺五分鐘？從起床到入睡，看看生物時鐘怎麼影響一天的節奏。",
   },
   mood: {
     postId: "738e1391-7032-4e21-8d50-9174e5358481",
@@ -37,7 +38,7 @@ export function companion(posts: Post[], topic: TopicSlug, now: Date) {
       p.source === "notion" &&
       isPublic(p, now),
   );
-  return post ? toSummary(post) : undefined;
+  return post && !detectInternalContamination(post).contaminated ? toSummary(post) : undefined;
 }
 export function readerBlocks(post: Post) {
   const [first] = post.blocks;

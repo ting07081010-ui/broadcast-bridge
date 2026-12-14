@@ -8,12 +8,13 @@ import { ArrowRight, ArrowUpRight, Play } from "lucide-react";
 import {
   PODCAST,
   PLATFORMS,
-  SCHEDULE,
+  EPISODE_THEMES,
   SOCIAL_LINKS,
   type PlatformKey,
 } from "@/lib/enian/constants";
 import type { Episode } from "@/lib/enian/episodes.functions";
-import type { YouTubeVideo } from "@/lib/enian/youtube.functions";
+import { useState, useEffect } from "react";
+import { getYouTubeVideos, type YouTubeVideo } from "@/lib/enian/youtube.functions";
 import { dedupeVideos, stripHashtags } from "@/lib/enian/videos";
 import {
   BTN_SECONDARY,
@@ -46,11 +47,11 @@ function Schedule() {
   return (
     <section id="schedule" className="channels">
       <div className={CONTAINER}>
-        <p className="signal">WEEKLY PROGRAM</p>
-        <h2>每週節目單</h2>
+        <p className="signal">PROGRAM GUIDE</p>
+        <h2>每週一集，六種話題</h2>
         <ol>
-          {SCHEDULE.map(({ day, unit, topic }, i) => (
-            <li key={day}>
+          {EPISODE_THEMES.map(({ name, topic }, i) => (
+            <li key={name}>
               <div
                 className="still"
                 aria-hidden="true"
@@ -58,8 +59,8 @@ function Schedule() {
               />
               <details>
                 <summary>
-                  <span className="signal">{day}</span>
-                  <strong>{unit}</strong>
+                  <span className="signal">VOL. 0{i + 1}</span>
+                  <strong>{name}</strong>
                 </summary>
                 <p>{topic}</p>
               </details>
@@ -295,6 +296,23 @@ function Footer() {
 }
 
 // ─────────── YOUTUBE LATEST ───────────
+function VideoFeed() {
+  const [feed, setFeed] = useState<{ videos: YouTubeVideo[]; stale: boolean }>();
+  useEffect(() => {
+    let alive = true;
+    getYouTubeVideos()
+      .then((f) => {
+        if (alive) setFeed(f);
+      })
+      .catch(() => {
+        /* The channel is also linked in TuneIn. */
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return feed ? <YouTubeLatest {...feed} /> : null;
+}
 function YouTubeLatest({ videos, stale }: { stale: boolean; videos: YouTubeVideo[] }) {
   // 同一集的雙影片只留一支，最多 3 支
   const picks = dedupeVideos(videos ?? [], 3);
@@ -373,16 +391,14 @@ export default function EnianLanding({
   episodes,
   source,
   stale,
-  videoStale,
-  videos,
+
   posts,
 }: {
   choices: Selection[];
   episodes: Episode[];
   source: string;
   stale: boolean;
-  videoStale: boolean;
-  videos: YouTubeVideo[];
+
   posts: PostSummary[];
 }) {
   return (
@@ -396,7 +412,7 @@ export default function EnianLanding({
         <Schedule />
         <AboutHost />
         <TuneIn />
-        <YouTubeLatest stale={videoStale} videos={videos} />
+        <VideoFeed />
         <Faq />
         <Contact />
       </main>

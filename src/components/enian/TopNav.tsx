@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { Menu, X, Headphones } from "lucide-react";
+import { Menu, X, Headphones, ArrowUpRight, BookOpen } from "lucide-react";
 import { useLocation, useRouter } from "@tanstack/react-router";
 import { NAV_LINKS, PODCAST } from "@/lib/enian/constants";
 import { BTN_PRIMARY, BTN_SM, CONTAINER } from "@/lib/enian/ui";
@@ -73,16 +73,13 @@ export default function TopNav() {
       <div className={cn(CONTAINER, "flex h-14 items-center justify-between gap-3 md:h-16")}>
         <a
           href={logoHref}
-          className="flex items-center gap-2.5 text-foreground"
+          className="station-brand flex items-center gap-2.5 text-foreground"
           data-event="click_nav"
           data-target="logo"
         >
           <img src="/mark.svg" width="32" height="32" alt="" />
-          <span className="text-lg font-semibold tracking-tight">{PODCAST.name}</span>
-          <span
-            className="hidden font-mono text-xs tracking-wider text-muted-foreground lg:inline"
-            aria-hidden="true"
-          >
+          <span className="brand-name">{PODCAST.name}</span>
+          <span className="station-caption hidden lg:inline" aria-hidden="true">
             MIDNIGHT RADIO
           </span>
         </a>
@@ -93,6 +90,12 @@ export default function TopNav() {
               <a
                 key={l.href}
                 href={navHref(l.href)}
+                aria-current={
+                  l.href.startsWith("/") &&
+                  (location.pathname === l.href || location.pathname.startsWith(l.href + "/"))
+                    ? "page"
+                    : undefined
+                }
                 data-event="click_nav"
                 data-target={l.href.replace("#", "")}
                 className="text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground"
@@ -132,7 +135,7 @@ export default function TopNav() {
                 className="fixed inset-x-0 top-0 z-50 max-h-dvh overflow-y-auto border-b border-border bg-background text-foreground md:hidden"
               >
                 <div className={cn(CONTAINER, "flex h-14 items-center justify-between gap-3")}>
-                  <Dialog.Title className="flex items-center gap-2.5 text-lg font-semibold tracking-tight">
+                  <Dialog.Title className="brand-name flex items-center gap-2.5">
                     <img src="/mark.svg" width="32" height="32" alt="" />
                     {PODCAST.name}
                     <span className="sr-only">選單</span>
@@ -145,8 +148,8 @@ export default function TopNav() {
                   </Dialog.Close>
                 </div>
                 <nav aria-label="行動裝置主導覽" className={cn(CONTAINER, "pb-5")}>
-                  <ul className="border-t border-border">
-                    {NAV_LINKS.map((l) => (
+                  <ul className="mobile-guide border-t border-border">
+                    {NAV_LINKS.map((l, i) => (
                       <li key={l.href} className="border-b border-border">
                         <a
                           href={navHref(l.href)}
@@ -155,11 +158,21 @@ export default function TopNav() {
                           data-target={l.href.replace("#", "")}
                           className="flex min-h-12 items-center text-base text-foreground"
                         >
+                          <small aria-hidden="true">0{i + 1}</small>
                           {l.label}
+                          <ArrowUpRight size={18} aria-hidden="true" />
                         </a>
                       </li>
                     ))}
                   </ul>
+                  <a
+                    href="/blog#reading-list"
+                    onClick={goAfterClose}
+                    className="flex min-h-14 gap-3 text-accent items-center"
+                  >
+                    <BookOpen size={17} />
+                    我的閱讀
+                  </a>
                   <a
                     href={navHref("#tune-in")}
                     onClick={goAfterClose}

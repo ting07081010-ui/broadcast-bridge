@@ -1,5 +1,6 @@
 import Player from "./Player";
-import { ArrowUpRight } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Episode } from "@/lib/enian/episodes.functions";
 import { PODCAST } from "@/lib/enian/constants";
 import { CONTAINER } from "@/lib/enian/ui";
@@ -72,7 +73,7 @@ export default function Studio({ episode, stale }: { stale: boolean; episode?: E
       />
       <div className={CONTAINER}>
         <div className="intro">
-          <div className="signal">中文 PODCAST / 大 E 主持</div>
+          <div className="signal">MIDNIGHT RADIO / 大 E 主持</div>
           <h1>
             世界很吵，
             <br />
@@ -83,6 +84,14 @@ export default function Studio({ episode, stale }: { stale: boolean; episode?: E
             <br />
             陪你聊科技、信仰和家裡的大小事。
           </p>
+          <div className="studio-links">
+            <a href="#picks-title">
+              挑一集聽 <ArrowDown size={15} />
+            </a>
+            <Link to="/blog">
+              讀一篇碎念 <ArrowRight size={15} />
+            </Link>
+          </div>
         </div>
         <div className="broadcast" id="first-listen">
           {episode?.audioUrl?.startsWith("https://") ? (

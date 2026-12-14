@@ -1,43 +1,25 @@
-import { getBlogIndex } from "@/lib/blog/posts.functions";
+import { useState, useEffect } from "react";
+import { podcastMeta } from "@/lib/enian/share";
+import { getLandingPosts } from "@/lib/blog/posts.functions";
 import { createFileRoute } from "@tanstack/react-router";
 import EnianLanding from "@/components/enian/EnianLanding";
-import { getEpisodes } from "@/lib/enian/episodes.functions";
-import { getYouTubeVideos } from "@/lib/enian/youtube.functions";
+import { getEpisodes, retryEpisodes } from "@/lib/enian/episodes.functions";
+
 import { PODCAST, PLATFORMS } from "@/lib/enian/constants";
 
 const SEO_TITLE = "E 人 I 碎念｜科技、信仰、家庭與生活觀察 Podcast";
 const SEO_DESC =
-  "《E 人 I 碎念》是一個結合科技宅文化、資安觀察、基督信仰、家庭生活與社會時事的輕鬆 Podcast。週一到週六，用專業中帶點詼諧的方式，陪你一起思考生活大小事。";
+  "《E 人 I 碎念》每週更新一集，聊科技宅文化、資安、基督信仰、家庭與社會時事，用專業中帶點詼諧的方式，陪你一起思考生活大小事。";
 const SITE_URL = "https://emting.life/";
 
 export const Route = createFileRoute("/")({
   loader: async () => {
-    const [episodes, youtube, journal] = await Promise.all([
-      getEpisodes(),
-      getYouTubeVideos(),
-      getBlogIndex().catch(() => null),
-    ]);
-    const posts = journal
-      ? [...(journal.feature ? [journal.feature.post] : []), ...journal.latest]
-          .filter((p) => p.source === "notion")
-          .slice(0, 4)
-      : [];
-    return { ...episodes, posts, videoStale: youtube.stale, videos: youtube.videos };
+    const [episodes, posts] = await Promise.all([getEpisodes(), getLandingPosts().catch(() => [])]);
+
+    return { ...episodes, posts };
   },
   head: () => ({
-    meta: [
-      { title: SEO_TITLE },
-      { name: "description", content: SEO_DESC },
-      { property: "og:title", content: SEO_TITLE },
-      { property: "og:description", content: SEO_DESC },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: SITE_URL },
-      { property: "og:image", content: new URL(PODCAST.avatarUrl, SITE_URL).href },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: SEO_TITLE },
-      { name: "twitter:description", content: SEO_DESC },
-      { name: "twitter:image", content: new URL(PODCAST.avatarUrl, SITE_URL).href },
-    ],
+    meta: podcastMeta(SEO_TITLE, SEO_DESC, SITE_URL),
     links: [{ rel: "canonical", href: SITE_URL }],
     scripts: [
       {
@@ -61,15 +43,31 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const { choices, episodes, source, videos, posts, stale, videoStale } = Route.useLoaderData();
+  const initial = Route.useLoaderData();
+  const [recovered, setRecovered] = useState<Awaited<ReturnType<typeof retryEpisodes>>>();
+  useEffect(() => {
+    if (initial.source === "rss") return;
+    let active = true;
+    retryEpisodes()
+      .then((feed) => {
+        if (active && feed.source === "rss") setRecovered(feed);
+      })
+      .catch(() => {
+        /* Keep the listening platforms available. */
+      });
+    return () => {
+      active = false;
+    };
+  }, [initial.source]);
+  const { choices, episodes, source, stale } =
+    initial.source === "rss" ? initial : (recovered ?? initial);
+  const posts = initial.posts;
   return (
     <EnianLanding
       stale={stale}
-      videoStale={videoStale}
       choices={choices}
       episodes={episodes}
       source={source}
-      videos={videos}
       posts={posts}
     />
   );

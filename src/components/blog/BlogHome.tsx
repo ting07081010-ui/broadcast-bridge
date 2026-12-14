@@ -1,3 +1,4 @@
+import ReadingShelf from "./ReadingShelf";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
@@ -194,6 +195,7 @@ export default function BlogHome({ index }: { index: BlogIndex }) {
         </p>
       </header>
 
+      <ReadingShelf />
       {feature ? (
         <>
           <FeatureSection feature={feature} />

@@ -71,8 +71,8 @@ function getGuidValue(guid: unknown): string | undefined {
   return undefined;
 }
 
-const readFeed = cachedFeed(async () => {
-  const xml = await fetchFeed(PODCAST.rssFeedUrl);
+const readFeed = cachedFeed(async (timeoutMs = 9000) => {
+  const xml = await fetchFeed(PODCAST.rssFeedUrl, timeoutMs);
   const parser = new XMLParser({
     ignoreAttributes: false,
     attributeNamePrefix: "@_",
@@ -108,9 +108,9 @@ const readFeed = cachedFeed(async () => {
     return true;
   });
 });
-async function catalogue() {
+async function catalogue(timeoutMs?: number) {
   try {
-    const { items, stale } = await readFeed();
+    const { items, stale } = await readFeed(timeoutMs);
     setResponseHeaders(
       new Headers({ "Cache-Control": stale ? "no-store" : "public, max-age=60, s-maxage=300" }),
     );
@@ -120,8 +120,8 @@ async function catalogue() {
     return { episodes: [], source: "fallback" as const, stale: false };
   }
 }
-export const getEpisodes = createServerFn({ method: "GET" }).handler(async () => {
-  const feed = await catalogue();
+async function homeFeed(timeoutMs: number) {
+  const feed = await catalogue(timeoutMs);
   return {
     ...feed,
     choices: choosePicks(feed.episodes).map((p) => ({
@@ -132,7 +132,10 @@ export const getEpisodes = createServerFn({ method: "GET" }).handler(async () =>
       .slice(0, 8)
       .map((e) => ({ ...e, description: e.description.slice(0, 160) })),
   };
-});
+}
+// Bound cold homepage waits. Only retry on the client if no usable cached feed exists.
+export const getEpisodes = createServerFn({ method: "GET" }).handler(() => homeFeed(2200));
+export const retryEpisodes = createServerFn({ method: "GET" }).handler(() => homeFeed(12000));
 export const getArchive = createServerFn({ method: "GET" }).handler(async () => {
   const feed = await catalogue();
   return {

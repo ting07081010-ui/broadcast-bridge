@@ -1,5 +1,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
+@source not "../src/**/*.test.ts";
+@source not "../src/content/blog/snapshot.json";
 @import "tw-animate-css";
 @import "./blog.css";
 
@@ -63,6 +65,7 @@
 }
 
 :root {
+  --editorial: "Songti TC", "Noto Serif TC", "Noto Serif CJK TC", "PMingLiU", serif;
   color-scheme: dark;
 
   /* ───── E 人 I 碎念 — Night Radio Human（夜間電台・紙感人情）─────
@@ -120,7 +123,9 @@
 
 @theme {
   /* Inter 負責英數，繁中交給系統字；Mono 僅用於頻率／Live 狀態 */
-  --font-sans: "Inter", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-sans:
+    "Inter", "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", system-ui,
+    sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
@@ -232,5 +237,42 @@ footer [id] {
   ::selection {
     background: color-mix(in oklab, var(--accent) 40%, transparent);
     color: var(--text);
+  }
+}
+
+.brand-name {
+  font: 700 20px/1.2 var(--editorial);
+  letter-spacing: 0.025em;
+}
+.station-caption {
+  padding-left: 14px;
+  margin-left: 4px;
+  border-left: 1px solid #65513d;
+  font: 600 11px/1.35 var(--font-mono);
+  letter-spacing: 0.14em;
+  color: #e5bb91;
+}
+header nav[aria-label="主導覽"] a[aria-current] {
+  color: #f4c797;
+}
+.mobile-guide a {
+  font: 700 22px/1.4 var(--editorial);
+  padding: 15px 0;
+  gap: 18px;
+}
+.mobile-guide small {
+  font: 500 12px var(--font-mono);
+  color: #eab67f;
+}
+.mobile-guide svg {
+  margin-left: auto;
+  color: #baa795;
+}
+@media (max-width: 359px) {
+  .brand-name {
+    font-size: 17px;
+  }
+  .station-brand {
+    gap: 6px;
   }
 }

@@ -11,7 +11,14 @@ export default function FirstListen({ choices }: { choices: Selection[] }) {
   const [id, select] = useState<string>();
   const { current, active, toggle, ready, shelf } = usePlayback();
   const pick = choices.find((p) => p.id === id) ?? choices[0];
-  if (!pick) return null;
+  if (!pick)
+    return (
+      <div id="picks-title" className={CONTAINER}>
+        <Link className="text-accent inline-flex items-center min-h-12" to="/episodes">
+          瀏覽所有單集 →
+        </Link>
+      </div>
+    );
   const { episode, topic } = pick;
   const on = current?.id === episode.id && active;
   const saved = shelf[episode.id]?.seconds;

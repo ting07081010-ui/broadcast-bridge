@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { Pause, Play, X, RotateCcw, Heart, Clock3 } from "lucide-react";
+import { Pause, Play, X, RotateCcw, RotateCw, Heart, Clock3 } from "lucide-react";
 import type { Episode } from "@/lib/enian/episodes.functions";
 import { clock, resumePosition } from "@/lib/enian/listening";
 import "./playback.css";
@@ -87,6 +87,15 @@ function Mini({ episode }: { episode: Episode }) {
             </small>
             <strong>{episode.title}</strong>
           </Link>
+          <button
+            className="skip back"
+            disabled={!duration}
+            aria-label="隨身播放器後退 15 秒"
+            onClick={() => seek(time - 15)}
+          >
+            <RotateCcw size={24} />
+            <span>15</span>
+          </button>
           <input
             type="range"
             min="0"
@@ -98,6 +107,15 @@ function Mini({ episode }: { episode: Episode }) {
             aria-valuetext={clock(time)}
             onChange={(e) => seek(e.target.valueAsNumber)}
           />
+          <button
+            className="skip forward"
+            disabled={!duration}
+            aria-label="隨身播放器前進 15 秒"
+            onClick={() => seek(time + 15)}
+          >
+            <RotateCw size={24} />
+            <span>15</span>
+          </button>
           <button aria-label={"播放速度 " + speed + " 倍，按下切換"} onClick={cycle}>
             {speed}×
           </button>

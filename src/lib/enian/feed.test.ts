@@ -145,3 +145,16 @@ test("系列名分行顯示，保留其餘標題中的分隔符號", () => {
   });
   assert.deepEqual(splitTitle("人生：下一步"), { series: "", title: "人生：下一步" });
 });
+
+test("首頁短等待失敗仍可用較長時間重試，成功後共用快取", async () => {
+  const attempts: number[] = [];
+  const load = cachedFeed(async (timeout = 5000) => {
+    attempts.push(timeout);
+    if (timeout < 5000) throw Error("timeout");
+    return ["episode"];
+  });
+  await assert.rejects(load(2200), /timeout/);
+  assert.deepEqual(await load(12000), { items: ["episode"], stale: false });
+  assert.deepEqual(await load(2200), { items: ["episode"], stale: false });
+  assert.deepEqual(attempts, [2200, 12000]);
+});

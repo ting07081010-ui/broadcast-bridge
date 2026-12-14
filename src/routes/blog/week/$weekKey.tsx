@@ -1,3 +1,4 @@
+import { coverUrl } from "@/lib/enian/share";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import WeekPage from "@/components/blog/WeekPage";
 import { getWeekPage } from "@/lib/blog/posts.functions";
@@ -5,7 +6,7 @@ import { formatDate, formatWeekKey } from "@/lib/blog/time";
 import { PODCAST } from "@/lib/enian/constants";
 
 const SITE_URL = "https://emting.life";
-const OG_IMAGE = new URL(PODCAST.avatarUrl, SITE_URL).href;
+const OG_IMAGE = coverUrl("journal");
 
 export const Route = createFileRoute("/blog/week/$weekKey")({
   loader: async ({ params }) => {
@@ -31,7 +32,7 @@ export const Route = createFileRoute("/blog/week/$weekKey")({
         { property: "og:type", content: "website" },
         { property: "og:url", content: url },
         { property: "og:image", content: OG_IMAGE },
-        { name: "twitter:card", content: "summary" },
+        { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: title },
         { name: "twitter:description", content: description },
         { name: "twitter:image", content: OG_IMAGE },

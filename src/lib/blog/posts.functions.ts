@@ -1,3 +1,4 @@
+import { detectInternalContamination } from "./contamination";
 import { companion, readerBlocks } from "./editorial";
 import { latestUpdatesBy } from "./sitemap";
 import { createServerFn } from "@tanstack/react-start";
@@ -23,6 +24,20 @@ import { TOPIC_SLUGS } from "./types";
 import type { BlogSnapshot, Post, PostSummary, TopicSlug } from "./types";
 
 const LATEST_LIMIT = 10;
+const reviewed = new WeakMap<Post, boolean>();
+function indexable(p: Post) {
+  if (p.source === "fixture") return false;
+  if (!reviewed.has(p)) reviewed.set(p, !detectInternalContamination(p).contaminated);
+  return reviewed.get(p)!;
+}
+function picksForIndex(posts: Post[], limit: number) {
+  const picks: Post[] = [];
+  for (const post of posts) {
+    if (indexable(post)) picks.push(post);
+    if (picks.length === limit) break;
+  }
+  return picks;
+}
 const snapshot = snapshotJson as unknown as BlogSnapshot;
 
 /**
@@ -50,17 +65,23 @@ export type BlogIndex = {
   feature: Feature | null;
   week: WeekDay[];
   latest: PostSummary[];
+  indexableLatest: Pick<PostSummary, "title" | "path">[];
 };
 
 export const getBlogIndex = createServerFn({ method: "GET" }).handler(
   async (): Promise<BlogIndex> => {
     const now = new Date();
-    const summaries = (await loadPublicPosts(now)).map(toSummary);
+    const posts = await loadPublicPosts(now);
+    const summaries = posts.filter((p) => p.source === "fixture" || indexable(p)).map(toSummary);
     const feature = pickFeature(summaries, now);
     return {
       today: taipeiDate(now),
       weekKey: isoWeekKey(taipeiDate(now)),
       feature,
+      indexableLatest: picksForIndex(posts, LATEST_LIMIT).map((p) => ({
+        title: p.title,
+        path: postPath(p),
+      })),
       week: weekDays(summaries, now),
       // 已在精選出現的那一篇不重複列出
       latest: summaries.filter((post) => post.id !== feature?.post.id).slice(0, LATEST_LIMIT),
@@ -70,6 +91,7 @@ export const getBlogIndex = createServerFn({ method: "GET" }).handler(
 
 export type PostPage = {
   anchor?: string;
+  contaminated: boolean;
   post: Post;
   summary: PostSummary;
   toc: { id: string; text: string }[];
@@ -85,13 +107,16 @@ export const getPostPage = createServerFn({ method: "GET" })
     const post = posts.find((candidate) => postPath(candidate) === path);
     if (!post) return null;
     const { anchor, blocks } = readerBlocks(post);
+    const summary = toSummary(post);
+    const navigation = posts.filter((p) => p === post || indexable(p)).map(toSummary);
     return {
       post: { ...post, blocks },
       anchor,
-      summary: toSummary(post),
+      contaminated: post.source === "notion" && !indexable(post),
+      summary,
       toc: tableOfContents(blocks),
-      ...adjacentPosts(posts.map(toSummary), path),
-      related: relatedPosts(posts.map(toSummary), toSummary(post)),
+      ...adjacentPosts(navigation, path),
+      related: relatedPosts(navigation, summary),
     };
   });
 
@@ -105,7 +130,9 @@ export const getTopicPage = createServerFn({ method: "GET" })
     const posts = await loadPublicPosts(new Date());
     return {
       topic: topic as TopicSlug,
-      posts: posts.filter((post) => post.topic === topic).map(toSummary),
+      posts: posts
+        .filter((post) => post.topic === topic && (post.source === "fixture" || indexable(post)))
+        .map(toSummary),
     };
   });
 
@@ -171,6 +198,18 @@ export async function listSitemapPaths(): Promise<{ path: string; updatedAt: str
       path: `/blog/week/${week}`,
       updatedAt,
     })),
-    ...posts.map((post) => ({ path: `/blog/posts/${postPath(post)}`, updatedAt: post.updatedAt })),
+    ...posts
+      .filter(indexable)
+      .map((post) => ({ path: `/blog/posts/${postPath(post)}`, updatedAt: post.updatedAt })),
   ];
 }
+
+// No personal history in the request. Join with this public index in the browser.
+export const getReadingIndex = createServerFn({ method: "GET" }).handler(async () =>
+  (await loadPublicPosts(new Date()))
+    .filter((p) => p.source === "notion")
+    .map((p) => ({ id: p.id, title: p.title, topic: p.topic, path: postPath(p) })),
+);
+export const getLandingPosts = createServerFn({ method: "GET" }).handler(async () =>
+  picksForIndex(await loadPublicPosts(new Date()), 4).map(toSummary),
+);

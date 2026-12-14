@@ -18,6 +18,7 @@ async function buildSitemap(): Promise<string> {
   const blogPaths = await listSitemapPaths();
   const entries = [
     urlEntry(`${SITE}/`, today, "weekly", "1.0"),
+    urlEntry(`${SITE}/episodes`, today, "weekly", "0.9"),
     urlEntry(`${SITE}/podcast-recommendations`, today, "monthly", "0.7"),
     ...blogPaths.map(({ path, updatedAt }) =>
       urlEntry(

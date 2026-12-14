@@ -358,7 +358,6 @@
   --accent: var(--paper-accent);
 }
 .blog-reader {
-  --serif: "Songti TC", "Noto Serif CJK TC", "PMingLiU", serif;
   line-break: strict;
   overflow-wrap: anywhere;
 }
@@ -366,7 +365,7 @@
 .folio h2,
 .story-head h1,
 .prose :is(h2, h3) {
-  font-family: var(--serif);
+  font-family: var(--editorial);
   font-weight: 700;
 }
 .folio-bar,
@@ -437,7 +436,7 @@
 }
 .folio-mast > p {
   text-align: right;
-  font: 600 18px/1.75 var(--serif);
+  font: 600 18px/1.75 var(--editorial);
   letter-spacing: 0.04em;
   color: var(--paper-muted);
 }
@@ -487,7 +486,7 @@
   align-items: center;
   justify-content: center;
   min-height: 100px;
-  font: 700 18px var(--serif);
+  font: 700 18px var(--editorial);
 }
 .folio-index a:hover {
   background: var(--paper-surface);
@@ -509,7 +508,7 @@
   margin-bottom: 8px;
 }
 .column-intro h1 + p {
-  font: 600 clamp(21px, 2vw, 28px)/1.55 var(--serif);
+  font: 600 clamp(21px, 2vw, 28px)/1.55 var(--editorial);
 }
 .column-intro p + p {
   max-width: 31em;
@@ -562,7 +561,7 @@
   fill: currentColor;
 }
 .listen-row a {
-  font: 700 18px/1.55 var(--serif);
+  font: 700 18px/1.55 var(--editorial);
 }
 .listen-row small {
   display: block;
@@ -593,7 +592,7 @@
   padding: 8px 18px;
   background: var(--paper-bg);
   color: var(--paper-text);
-  font: 700 17px var(--serif);
+  font: 700 17px var(--editorial);
   letter-spacing: 0.12em;
 }
 .blog-reader article footer .listen-along {
@@ -698,5 +697,93 @@
 @media (max-width: 380px) {
   .folio-mast > p {
     display: none;
+  }
+}
+.reading-action,
+.shelf-toggle,
+.reading-shelf small {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.reading-action {
+  min-height: 44px;
+  font-size: 14px;
+  padding-inline: 12px;
+  color: var(--paper-accent);
+  cursor: pointer;
+}
+.reading-action:hover,
+.reading-action[aria-pressed="true"] {
+  background: var(--paper-surface);
+  border-radius: 8px;
+}
+.reading-shelf {
+  scroll-margin-top: 80px;
+  border-bottom: 1px solid var(--paper-border);
+}
+.reading-shelf button {
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--paper-accent);
+}
+.shelf-toggle {
+  width: 100%;
+  font-weight: 600;
+  font-size: 15px;
+}
+.shelf-toggle span {
+  margin-left: auto;
+  font-size: 14px;
+  color: var(--paper-muted);
+  font-weight: 400;
+}
+.shelf-toggle[aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+.reading-shelf p {
+  font-size: 14px;
+  color: var(--paper-muted);
+  margin: 4px 0 14px;
+}
+.reading-shelf ul {
+  max-height: 48vh;
+  overflow: auto;
+}
+.reading-shelf li {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  border-top: 1px solid var(--paper-border);
+  padding-block: 16px;
+}
+.reading-shelf li a {
+  flex: 1;
+  font: 700 18px/1.5 var(--editorial);
+}
+.reading-shelf li a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.reading-shelf small {
+  display: flex;
+  font: 500 14px/1.4 var(--font-sans);
+  color: var(--paper-accent);
+  margin-bottom: 6px;
+}
+.reading-shelf li button {
+  width: 44px;
+  display: grid;
+  place-items: center;
+}
+@media (max-width: 600px) {
+  .reading-shelf li {
+    gap: 10px;
+  }
+  .reading-shelf li a {
+    font-size: 16px;
+  }
+  .reading-shelf li img {
+    width: 40px;
   }
 }

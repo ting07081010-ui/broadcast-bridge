@@ -1,7 +1,7 @@
 import { cachedFeed, fetchFeed, episodeExcerpt } from "./feed";
 import { createServerFn } from "@tanstack/react-start";
 import { setResponseHeaders } from "@tanstack/react-start/server";
-import { choosePicks } from "./editions";
+import { choosePicks, coverTopic, picks } from "./editions";
 import { XMLParser } from "fast-xml-parser";
 import { PODCAST } from "@/lib/enian/constants";
 
@@ -140,9 +140,25 @@ export const getArchive = createServerFn({ method: "GET" }).handler(async () => 
     episodes: feed.episodes.map((e) => ({ ...e, description: e.description.slice(0, 160) })),
   };
 });
+export const getListeningPicks = createServerFn({ method: "GET" }).handler(async () => {
+  const feed = await catalogue();
+  return Object.fromEntries(
+    picks.flatMap(({ id, topic }) => {
+      const e = feed.episodes.find((item) => item.id === id);
+      return e ? [[topic, { ...e, description: "", keywords: "" }]] : [];
+    }),
+  );
+});
 export const getEpisode = createServerFn({ method: "GET" })
   .inputValidator((id: string) => id)
   .handler(async ({ data }) => {
     const { episodes, source, stale } = await catalogue();
-    return { episode: episodes.find((e) => e.id === data), source, stale };
+    const episode = episodes.find((e) => e.id === data);
+    const topic = episode && coverTopic(episode);
+    const reading = topic
+      ? await import("../blog/posts.functions")
+          .then((m) => m.companionFor(topic))
+          .catch(() => undefined)
+      : undefined;
+    return { episode, source, stale, reading };
   });

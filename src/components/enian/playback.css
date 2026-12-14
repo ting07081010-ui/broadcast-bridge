@@ -502,3 +502,44 @@ html:has(.dock) {
     width: 30px;
   }
 }
+
+.episode-reading {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  border-block: 1px solid #564436;
+  padding-block: 20px;
+  margin: 0 0 16px;
+}
+.episode-reading img {
+  width: 80px;
+  height: 80px;
+  border-radius: 5px;
+}
+.episode-reading small {
+  display: block;
+  font-size: 14px;
+  color: #efb577;
+  margin-bottom: 6px;
+}
+.episode-reading strong {
+  font-size: 18px;
+  line-height: 1.65;
+  font-weight: 600;
+}
+.episode-reading svg {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+@media (max-width: 600px) {
+  .episode-reading img {
+    width: 54px;
+    height: 54px;
+  }
+  .episode-reading {
+    gap: 12px;
+  }
+  .episode-reading strong {
+    font-size: 16px;
+  }
+}

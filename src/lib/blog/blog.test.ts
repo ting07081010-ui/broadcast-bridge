@@ -1,6 +1,7 @@
 /// <reference types="node" />
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { editorial, companion, readerBlocks, repeatsIntro } from "./editorial.ts";
 
 import { BlockError, convertBlocks, pageToPost } from "./notion.ts";
 import type { NotionBlock, NotionPage, NotionRichText } from "./notion.ts";
@@ -942,4 +943,59 @@ test("Notion 轉換：清單內未知區塊與缺失圖片仍阻擋文章", () =
     () => convertBlocks([image], new Map()),
     (err: unknown) => err instanceof BlockError && err.blockId === "missing-image",
   );
+});
+
+test("同主題選讀只採用通過發布限制的 Notion 文章，失效不回傳", () => {
+  const choice = { ...basePost, id: editorial.body.postId };
+  const now = new Date("2026-12-14T00:00:00Z");
+  assert.equal(companion([choice], "body", now)?.id, choice.id);
+  assert.equal(companion([choice], "family", now), undefined);
+  for (const change of [
+    { archived: true },
+    { status: "Draft" as const },
+    { source: "fixture" as const },
+    { publishedAt: "2030-12-14T00:00:00Z" },
+    { topic: "mood" as const },
+    { blocks: [] },
+  ]) {
+    assert.equal(companion([{ ...choice, ...change }], "body", now), undefined);
+  }
+});
+test("只略過與文章標題相同且不含連結的首行標題，保留原本錨點", () => {
+  const heading = {
+    type: "heading" as const,
+    id: "first",
+    level: 2 as const,
+    inlines: [{ text: basePost.title }],
+  };
+  const p = { ...basePost, blocks: [heading, ...basePost.blocks] };
+  assert.deepEqual(readerBlocks(p), { anchor: "first", blocks: basePost.blocks });
+  assert.equal(p.blocks.length, 2);
+  assert.equal(readerBlocks({ ...p, title: "別的標題" }).blocks.length, 2);
+  assert.equal(
+    readerBlocks({
+      ...p,
+      blocks: [
+        { ...heading, inlines: [{ text: p.title, href: "https://example.org" }] },
+        ...basePost.blocks,
+      ],
+    }).blocks.length,
+    2,
+  );
+  assert.equal(readerBlocks({ ...p, blocks: [heading] }).blocks.length, 1);
+});
+
+test("摘要與第一段文字相同才略過，允許圖片與分段標記", () => {
+  const p: Post = {
+    ...basePost,
+    excerpt: "一盞燈",
+    blocks: [
+      { type: "image", src: "/cover.jpg", width: 12, height: 12, alt: "燈" },
+      { type: "paragraph", inlines: [{ text: "一盞" }, { text: "燈 " }] },
+    ],
+  };
+  assert.ok(repeatsIntro(p));
+  assert.ok(!repeatsIntro({ ...p, excerpt: "一盞" }));
+  assert.ok(!repeatsIntro({ ...p, blocks: [] }));
+  assert.equal(p.excerpt, "一盞燈");
 });

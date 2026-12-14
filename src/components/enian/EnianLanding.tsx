@@ -136,26 +136,30 @@ function AboutHost() {
   return (
     <section id="about-host" className="host">
       <div className={CONTAINER}>
-        <div id="who-for" aria-hidden="true" className="sleeve">
-          <div className="vinyl">
-            <img width="58" height="58" src="/mark.svg" loading="lazy" alt="" />
-          </div>
-          <span>MIDNIGHT RADIO · 92.1</span>
+        <div id="who-for">
+          <img width="1050" height="700" src="/after-hours.webp" loading="lazy" alt="" />
         </div>
         <div>
-          <p className="signal">主持人 / {PODCAST.hostName}</p>
+          <p className="signal">主持人手記 / {PODCAST.hostName}</p>
           <h2>
-            有點宅，很愛講，
+            下了課，
             <br />
-            也很認真地生活。
+            還有話想跟你聊。
           </h2>
           <p>
-            白天站在講台上，我常想著怎麼把資訊課講得更好懂。比方說，如果家人傳來一則可疑訊息，我該怎麼回，才能讓對方下次還願意問我？
+            白天，我在講台上教資訊。講到怎麼辨認可疑訊息，總會想到另一個問題。要是傳訊息來的是家人，我怎麼回，才能讓他下次還願意問我？
           </p>
-          <p>這些課堂上沒聊完的問題，就留到麥克風前，和你一起慢慢想。</p>
-          <a className={TEXT_LINK} href="#contact">
-            跟我聊聊 <ArrowRight size={16} />
-          </a>
+          <p>
+            下了課，這些問題還跟著我。有時我把它寫成一篇碎念，有時就打開麥克風，和你一起慢慢想。
+          </p>
+          <div className="flex flex-wrap gap-x-8">
+            <Link className={TEXT_LINK} to="/blog">
+              讀我的碎念 <ArrowRight size={16} />
+            </Link>
+            <a className={TEXT_LINK} href="#contact">
+              跟我聊聊 <ArrowRight size={16} />
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -387,8 +391,8 @@ export default function EnianLanding({
       <main id="main" className="midnight min-h-screen bg-background text-foreground">
         <Studio stale={stale} episode={source === "rss" ? episodes[0] : undefined} />
         <FirstListen choices={choices} />
-        <Episodes episodes={source === "rss" ? episodes.slice(1) : []} />
         <Journal posts={posts} />
+        <Episodes episodes={source === "rss" ? episodes.slice(1) : []} />
         <Schedule />
         <AboutHost />
         <TuneIn />

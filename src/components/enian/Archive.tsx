@@ -11,6 +11,7 @@ import { usePlayback } from "./usePlayback";
 import { FooterBar } from "./primitives";
 import { coverTopic, waveformFor, splitTitle } from "@/lib/enian/editions";
 import Timeline from "./Timeline";
+import type { PostSummary } from "@/lib/blog/types";
 import Guide from "./Guide";
 import TopNav from "./TopNav";
 
@@ -187,7 +188,15 @@ export function Archive({
     </Shell>
   );
 }
-export function EpisodePage({ episode: e, stale }: { episode?: Episode; stale: boolean }) {
+export function EpisodePage({
+  episode: e,
+  stale,
+  reading,
+}: {
+  episode?: Episode;
+  stale: boolean;
+  reading?: PostSummary;
+}) {
   if (!e) return <Shell>{problem()}</Shell>;
   const { series, title } = splitTitle(e.title);
   const topic = coverTopic(e);
@@ -243,6 +252,28 @@ export function EpisodePage({ episode: e, stale }: { episode?: Episode; stale: b
           </a>
         )}
         <h2>延伸閱讀</h2>
+        {reading && (
+          <Link
+            className="episode-reading"
+            to="/blog/posts/$postId"
+            params={{ postId: reading.path }}
+          >
+            <img
+              src={"/editions/thumb/" + reading.topic + ".webp"}
+              width="84"
+              height="84"
+              loading="lazy"
+              alt=""
+            />
+            <div>
+              <small>
+                {TOPICS[reading.topic].name}選讀 · 約 {reading.readingMinutes} 分鐘
+              </small>
+              <strong>{reading.title}</strong>
+            </div>
+            <ArrowUpRight size={20} />
+          </Link>
+        )}
         <div className="reading-links">
           {tags.map((topic) => (
             <Link key={topic} to="/blog/topic/$topic" params={{ topic }}>

@@ -1,3 +1,4 @@
+import { companion, readerBlocks } from "./editorial";
 import { latestUpdatesBy } from "./sitemap";
 import { createServerFn } from "@tanstack/react-start";
 import snapshotJson from "@/content/blog/snapshot.json";
@@ -37,6 +38,11 @@ async function loadPublicPosts(now: Date): Promise<Post[]> {
   return sortNewestFirst(posts.filter((post) => isPublic(post, now)));
 }
 
+// Only called from a server handler, reuse the same publication rules as article routes.
+export function companionFor(topic: TopicSlug) {
+  return companion(snapshot.posts, topic, new Date());
+}
+
 export type BlogIndex = {
   today: string;
   /** 本週的 ISO 週碼，用來連到週索引。 */
@@ -63,6 +69,7 @@ export const getBlogIndex = createServerFn({ method: "GET" }).handler(
 );
 
 export type PostPage = {
+  anchor?: string;
   post: Post;
   summary: PostSummary;
   toc: { id: string; text: string }[];
@@ -77,10 +84,12 @@ export const getPostPage = createServerFn({ method: "GET" })
     const posts = await loadPublicPosts(new Date());
     const post = posts.find((candidate) => postPath(candidate) === path);
     if (!post) return null;
+    const { anchor, blocks } = readerBlocks(post);
     return {
-      post,
+      post: { ...post, blocks },
+      anchor,
       summary: toSummary(post),
-      toc: tableOfContents(post.blocks),
+      toc: tableOfContents(blocks),
       ...adjacentPosts(posts.map(toSummary), path),
       related: relatedPosts(posts.map(toSummary), toSummary(post)),
     };

@@ -5,7 +5,7 @@
   --display: "Songti TC", "Noto Serif CJK TC", "PMingLiU", serif;
 }
 .midnight > section:not(.studio, .journal) > div:first-child {
-  padding-block: clamp(36px, 4vw, 60px);
+  padding-block: clamp(42px, 5vw, 80px);
 }
 .studio {
   position: relative;
@@ -52,6 +52,7 @@
   margin-right: 14px;
 }
 .intro h1,
+.journal h2,
 .journal h3,
 .channels h2,
 .host h2 {
@@ -270,8 +271,8 @@
 }
 .host > div {
   display: grid;
-  grid-template-columns: 2fr 3fr;
-  gap: 8%;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 6%;
   align-items: center;
 }
 .host p:not(.signal) {
@@ -283,40 +284,18 @@
 .host a {
   min-height: 44px;
 }
-.sleeve {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1.18;
-  background: linear-gradient(135deg, #f7c58c, #a65425);
-  border-radius: 6px;
-  box-shadow: 0 12px 24px #0003;
+.host img {
+  display: block;
+  width: 100%;
+  border-radius: 4px;
+  box-shadow: 0 18px 36px #0003;
 }
-.sleeve span {
-  position: absolute;
-  inset: auto 0 0;
-  background: #221a16ed;
-  color: #f9c88f;
-  padding: 14px 20px;
-  letter-spacing: 0.2em;
-  font: 600 12px/1.4 var(--font-mono);
+.host p:not(.signal),
+.journal h3 {
+  text-wrap: pretty;
 }
-.vinyl {
-  width: 87%;
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background:
-    repeating-radial-gradient(#0003 1px, #ffffff0d 2px, transparent 3px),
-    conic-gradient(#171514, #50443b, #100f0e, #211f1d, #100f0e, #50443b, #100f0e, #171514);
-  box-shadow: 5px 12px 20px #34160480;
-}
-.vinyl img {
-  border-radius: 24%;
-  box-shadow: 0 0 0 10px #161310;
+.journal .signal {
+  letter-spacing: 0.045em;
 }
 @media (max-width: 960px) {
   .channels ol {
@@ -327,13 +306,6 @@
   .host > div {
     grid-template-columns: 1fr;
     gap: 30px;
-  }
-  .sleeve {
-    aspect-ratio: 1.85;
-  }
-  .vinyl {
-    width: 70%;
-    margin-top: -10%;
   }
 }
 @media (max-width: 640px) {

@@ -4,10 +4,12 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Headphones } from "lucide-react";
 import TopNav from "@/components/enian/TopNav";
 import { FooterBar } from "@/components/enian/primitives";
 import type { PostPage as PostPageData } from "@/lib/blog/posts.functions";
+import { repeatsIntro } from "@/lib/blog/editorial";
 import { formatDate, isoWeekKey, weekdayLabel } from "@/lib/blog/time";
 import { TOPICS } from "@/lib/blog/topics";
 import type { PostSummary } from "@/lib/blog/types";
 import { cn } from "@/lib/utils";
+import ListenAlong from "./ListenAlong";
 import PostBody from "./PostBody";
 import ReaderTools, { READER_THEME_SCRIPT, useReaderTheme } from "./ReaderTools";
 import ReadingProgress from "./ReadingProgress";
@@ -68,7 +70,11 @@ export default function PostPage({
             全部碎念
           </Link>
 
-          <header className="mt-4 border-b border-paper-border pb-4">
+          <header className="story-head mt-4 border-b border-paper-border pb-4">
+            <div className="story-strip">
+              <img src={"/editions/" + post.topic + ".webp"} width="508" height="508" alt="" />
+              <span>每日碎念</span>
+            </div>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-ink-muted">
               <TopicTag topic={post.topic} />
               <time dateTime={post.date} className="tabular-nums">
@@ -77,8 +83,10 @@ export default function PostPage({
               <span>約 {summary.readingMinutes} 分鐘</span>
               <FixtureBadge source={post.source} />
             </div>
-            <h1 className="article-title mt-5 text-ink">{post.title}</h1>
-            {post.excerpt && (
+            <h1 id={data.anchor} className="article-title mt-5 text-ink">
+              {post.title}
+            </h1>
+            {post.excerpt && !repeatsIntro(post) && (
               <p className="mt-5 text-[17px] leading-[1.7] text-ink-muted md:text-lg md:leading-[1.7]">
                 {post.excerpt}
               </p>
@@ -128,9 +136,7 @@ export default function PostPage({
 
           {/* 文末：相關集數 → 前後篇 → 訂閱，依層級排開；沒有資料的區塊直接不出現 */}
           <footer className="mt-14">
-            <Link className={QUIET_LINK} to="/episodes" search={{ topic: post.topic }}>
-              <Headphones size={18} /> 聽聽「{TOPICS[post.topic].name}」主題的節目 →
-            </Link>
+            {!post.episode && <ListenAlong topic={post.topic} />}
             {post.episode && (
               <a
                 href={post.episode.url}

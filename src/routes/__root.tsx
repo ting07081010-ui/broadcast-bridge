@@ -1,3 +1,4 @@
+import { PlaybackProvider } from "@/components/enian/Playback";
 import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { setResponseHeaders } from "@tanstack/react-start/server";
@@ -88,6 +89,7 @@ export const Route = createRootRoute({
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
+      { rel: "icon", type: "image/svg+xml", href: "/mark.svg" },
     ],
   }),
   shellComponent: RootShell,
@@ -135,5 +137,9 @@ function RootShell({ children }: { children: React.ReactNode }) {
 }
 
 function RootComponent() {
-  return <Outlet />;
+  return (
+    <PlaybackProvider>
+      <Outlet />
+    </PlaybackProvider>
+  );
 }

@@ -1,3 +1,4 @@
+import { READER_THEME_SCRIPT, ThemeButton, useReaderTheme } from "./ReaderTools";
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
@@ -21,7 +22,7 @@ const subNavClass = (active: boolean) =>
 const EXACT = { exact: true, includeSearch: false } as const;
 const current = (active: boolean) => (active ? ("page" as const) : undefined);
 
-/** 部落格深底頁面共用的外殼：全站頂欄＋頁內次導覽（全部／六主題／封存）＋頁尾。 */
+/** 部落格共用的外殼：全站頂欄＋頁內次導覽（全部／六主題／封存）＋頁尾。 */
 export default function BlogShell({
   section,
   children,
@@ -29,45 +30,51 @@ export default function BlogShell({
   section: BlogSection;
   children: ReactNode;
 }) {
+  const [theme, toggle] = useReaderTheme();
   return (
     <>
       <TopNav />
-      <main id="main" className="min-h-screen bg-background pb-16 text-foreground lg:pb-24">
+      <main
+        id="main"
+        className="folio blog-reader min-h-screen pb-16 lg:pb-24"
+        data-theme={theme}
+        suppressHydrationWarning
+      >
+        <script dangerouslySetInnerHTML={{ __html: READER_THEME_SCRIPT }} />
         <div className={CONTAINER}>
-          {/* 手機可橫滑；位置以底線＋字重表示，不靠顏色 */}
-          <nav
-            aria-label="碎念分類"
-            className="-mx-5 flex gap-5 overflow-x-auto border-b border-border px-5 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden"
-          >
-            <Link
-              to="/blog"
-              activeOptions={EXACT}
-              aria-current={current(section === "all")}
-              className={subNavClass(section === "all")}
-            >
-              全部
-            </Link>
-            {TOPIC_SLUGS.map((topic) => (
+          <div className="folio-bar">
+            <nav aria-label="碎念分類" className="folio-nav">
               <Link
-                key={topic}
-                to="/blog/topic/$topic"
-                params={{ topic }}
+                to="/blog"
                 activeOptions={EXACT}
-                aria-current={current(section === topic)}
-                className={subNavClass(section === topic)}
+                aria-current={current(section === "all")}
+                className={subNavClass(section === "all")}
               >
-                {TOPICS[topic].name}
+                全部
               </Link>
-            ))}
-            <Link
-              to="/blog/archive"
-              activeOptions={EXACT}
-              aria-current={current(section === "archive")}
-              className={subNavClass(section === "archive")}
-            >
-              封存
-            </Link>
-          </nav>
+              {TOPIC_SLUGS.map((topic) => (
+                <Link
+                  key={topic}
+                  to="/blog/topic/$topic"
+                  params={{ topic }}
+                  activeOptions={EXACT}
+                  aria-current={current(section === topic)}
+                  className={subNavClass(section === topic)}
+                >
+                  {TOPICS[topic].name}
+                </Link>
+              ))}
+              <Link
+                to="/blog/archive"
+                activeOptions={EXACT}
+                aria-current={current(section === "archive")}
+                className={subNavClass(section === "archive")}
+              >
+                封存
+              </Link>
+            </nav>
+            <ThemeButton theme={theme} onToggleTheme={toggle} />
+          </div>
           {children}
         </div>
       </main>

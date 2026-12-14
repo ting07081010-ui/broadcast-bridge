@@ -7,7 +7,7 @@ export const PODCAST = {
   name: "E 人 I 碎念",
   tagline: "一個有點宅、很愛講、但認真生活的 Podcast",
   hostName: "大E (Emmanuel)",
-  frequency: "FM 92.1 MHz",
+  frequency: "虛擬頻率 92.1",
   avatarUrl: avatarImg,
   rssFeedUrl: "https://feeds.soundon.fm/podcasts/58307692-4c89-43fa-b4e0-43f6e6fdc152.xml",
 };
@@ -142,11 +142,10 @@ export const MISSION = {
 
 // 「訂閱」不放在文字連結裡：頂欄只保留一顆訂閱按鈕（見 TopNav）。
 export const NAV_LINKS: Array<{ href: string; label: string }> = [
-  { href: "#who-for", label: "適合誰" },
-  { href: "#schedule", label: "節目單" },
-  { href: "#latest-episodes", label: "最新集數" },
-  { href: "#faq", label: "FAQ" },
+  { href: "/episodes", label: "收聽節目" },
   { href: "/blog", label: "每日碎念" },
+  { href: "#schedule", label: "節目單" },
+  { href: "#about-host", label: "關於大 E" },
 ];
 
 export const FAQ: Array<{ q: string; a: string }> = [

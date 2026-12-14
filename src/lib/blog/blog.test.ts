@@ -1,6 +1,8 @@
 /// <reference types="node" />
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { readShelf, updateEntry, progressAt } from "./shelf.ts";
+import { editorial, companion, readerBlocks, repeatsIntro } from "./editorial.ts";
 
 import { BlockError, convertBlocks, pageToPost } from "./notion.ts";
 import type { NotionBlock, NotionPage, NotionRichText } from "./notion.ts";
@@ -942,4 +944,87 @@ test("Notion 轉換：清單內未知區塊與缺失圖片仍阻擋文章", () =
     () => convertBlocks([image], new Map()),
     (err: unknown) => err instanceof BlockError && err.blockId === "missing-image",
   );
+});
+
+test("同主題選讀只採用通過發布限制的 Notion 文章，失效不回傳", () => {
+  const choice = { ...basePost, id: editorial.body.postId };
+  const now = new Date("2026-12-14T00:00:00Z");
+  assert.equal(companion([choice], "body", now)?.id, choice.id);
+  assert.equal(companion([choice], "family", now), undefined);
+  for (const change of [
+    { archived: true },
+    { status: "Draft" as const },
+    { source: "fixture" as const },
+    { publishedAt: "2030-12-14T00:00:00Z" },
+    { topic: "mood" as const },
+    { blocks: [] },
+  ]) {
+    assert.equal(companion([{ ...choice, ...change }], "body", now), undefined);
+  }
+});
+test("只略過與文章標題相同且不含連結的首行標題，保留原本錨點", () => {
+  const heading = {
+    type: "heading" as const,
+    id: "first",
+    level: 2 as const,
+    inlines: [{ text: basePost.title }],
+  };
+  const p = { ...basePost, blocks: [heading, ...basePost.blocks] };
+  assert.deepEqual(readerBlocks(p), { anchor: "first", blocks: basePost.blocks });
+  assert.equal(p.blocks.length, 2);
+  assert.equal(readerBlocks({ ...p, title: "別的標題" }).blocks.length, 2);
+  assert.equal(
+    readerBlocks({
+      ...p,
+      blocks: [
+        { ...heading, inlines: [{ text: p.title, href: "https://example.org" }] },
+        ...basePost.blocks,
+      ],
+    }).blocks.length,
+    2,
+  );
+  assert.equal(readerBlocks({ ...p, blocks: [heading] }).blocks.length, 1);
+});
+
+test("摘要與第一段文字相同才略過，允許圖片與分段標記", () => {
+  const p: Post = {
+    ...basePost,
+    excerpt: "一盞燈",
+    blocks: [
+      { type: "image", src: "/cover.jpg", width: 12, height: 12, alt: "燈" },
+      { type: "paragraph", inlines: [{ text: "一盞" }, { text: "燈 " }] },
+    ],
+  };
+  assert.ok(repeatsIntro(p));
+  assert.ok(!repeatsIntro({ ...p, excerpt: "一盞" }));
+  assert.ok(!repeatsIntro({ ...p, blocks: [] }));
+  assert.equal(p.excerpt, "一盞燈");
+});
+
+test("閱讀清單只取有效的記錄，不信任儲存的標題或連結", () => {
+  assert.deepEqual(readShelf("oops"), []);
+  assert.deepEqual(
+    readShelf(
+      '[null, {}, {"id":"a","progress":3},{"id":"b","progress":0.4,"saved":true,"url":"x"}]',
+    ),
+    [{ id: "b", progress: 0.4, saved: true }],
+  );
+});
+test("重開頁首不覆寫進度，讀完後保留收藏，取消收藏不丟失續讀", () => {
+  const saved = updateEntry([], "a", { saved: true });
+  const halfway = updateEntry(saved, "a", { progress: 0.45 });
+  assert.deepEqual(updateEntry(halfway, "a", { progress: 0 }), halfway);
+  assert.deepEqual(updateEntry(halfway, "a", { saved: false }), [
+    { id: "a", progress: 0.45, saved: false },
+  ]);
+  const done = updateEntry(halfway, "a", { progress: 1 });
+  assert.deepEqual(done, [{ id: "a", progress: 1, saved: true }]);
+  assert.deepEqual(updateEntry(done, "a", { saved: false }), []);
+  assert.deepEqual(updateEntry(halfway, "a", { remove: true }), []);
+});
+test("閱讀百分比按正文與可視區計算，忽略短文和頁首", () => {
+  assert.equal(progressAt(300, 3200, 800), 0);
+  assert.equal(progressAt(-1200, 3200, 800), 0.5);
+  assert.equal(progressAt(-2500, 3200, 800), 1);
+  assert.equal(progressAt(-300, 1100, 800), 0);
 });

@@ -41,7 +41,7 @@ NOTION_TOKEN=... NOTION_BLOG_DATABASE_ID=... node scripts/sync-blog.ts
 - `VIDEO_SCRIPTS.md`、`THREADS_SERIES.md`、`BLOG_MASTER.md`、`IG_CAROUSEL_PLAN.md` 等程式列明的製作檔名。
 - 同段有「縮圖」或 Thumbnail 及 Variant A／B／C、獨立的「發布計畫」標題，或 Image Prompt／Midjourney Prompt。
 
-`draft-` 開頭的 slug 只列為輔助訊號。單獨的 prompt 或 hashtag 不觸發。命中的公開文章保留原文、HTTP 200 與站內列表，單篇頁加上 `noindex, nofollow`，並自 sitemap 的文章網址及 `/blog` 的最新文章 ItemList 排除。可依同步 PR 警示回到 Notion 修正文案。修正後若已無強特徵，快照更新後就會恢復索引。
+`draft-` 開頭的 slug 只列為輔助訊號。單獨的 prompt 或 hashtag 不觸發。命中的公開文章保留原始快照、HTTP 200、封存搜尋及單獨週索引。已核對區塊範圍的文章會呈現[閱讀版](midnight/s6/README.md)，原文區塊變動時舊設定失效，需重查製作附錄。午夜廣播室分支的首頁、專欄及相關推薦會略過命中的文章，單篇頁加上 `noindex, nofollow`，並自 sitemap 的文章網址及 `/blog` 的最新文章 ItemList 排除。可依同步 PR 警示回到 Notion 修正文案。修正後若已無強特徵，快照更新後就會恢復索引。
 
 ## Notion 資料庫欄位（提案，尚未建立）
 

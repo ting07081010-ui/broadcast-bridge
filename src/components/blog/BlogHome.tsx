@@ -1,6 +1,7 @@
+import ReadingShelf from "./ReadingShelf";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { Eyebrow } from "@/components/enian/primitives";
+
 import type { BlogIndex } from "@/lib/blog/posts.functions";
 import type { Feature, WeekDay } from "@/lib/blog/posts";
 import { formatDate } from "@/lib/blog/time";
@@ -10,7 +11,7 @@ import { BTN_PRIMARY, BTN_SECONDARY, TEXT_LINK } from "@/lib/enian/ui";
 import { cn } from "@/lib/utils";
 import BlogShell, { EmptyState } from "./BlogShell";
 import { PostDate, PostRows } from "./PostList";
-import { FixtureBadge, TopicIcon, TopicTag } from "./TopicTag";
+import { FixtureBadge, TopicTag } from "./TopicTag";
 
 const SECTION_TITLE = "text-xl font-semibold text-foreground";
 const QUIET_LINK =
@@ -19,47 +20,52 @@ const QUIET_LINK =
 function FeatureSection({ feature }: { feature: Feature }) {
   const { post, kind } = feature;
   return (
-    <section
-      aria-labelledby="feature-title"
-      className="rounded-xl border border-border bg-surface p-6 lg:p-8"
-    >
-      <p className="text-sm font-medium text-accent">
-        {kind === "today" ? "今日一篇" : "最新碎念"}
-      </p>
-      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
-        <TopicTag topic={post.topic} />
-        <PostDate date={post.date} />
-        <span>約 {post.readingMinutes} 分鐘</span>
-        <FixtureBadge source={post.source} />
-      </div>
-      <h2
-        id="feature-title"
-        className="mt-4 max-w-4xl text-balance text-[23px] font-semibold leading-[1.4] text-foreground lg:text-[28px]"
-      >
-        {post.title}
-      </h2>
-      {post.excerpt && (
-        <p className="mt-3 line-clamp-2 max-w-3xl text-base leading-relaxed text-muted-foreground">
-          {post.excerpt}
+    <section aria-labelledby="feature-title" className="folio-lead">
+      <img
+        src={"/editions/" + post.topic + ".webp"}
+        width="508"
+        height="508"
+        alt=""
+        fetchPriority="high"
+      />
+      <div>
+        <p className="text-sm font-medium text-accent">
+          {kind === "today" ? "今日一篇" : "最新碎念"}
         </p>
-      )}
-      <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <Link to="/blog/posts/$postId" params={{ postId: post.path }} className={BTN_PRIMARY}>
-          閱讀全文
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
-        {post.episode && (
-          <a
-            href={post.episode.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-event="click_blog_episode"
-            className={QUIET_LINK}
-          >
-            聽這集
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </a>
+        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
+          <TopicTag topic={post.topic} />
+          <PostDate date={post.date} />
+          <span>約 {post.readingMinutes} 分鐘</span>
+          <FixtureBadge source={post.source} />
+        </div>
+        <h2 id="feature-title" className="folio-title">
+          <Link to="/blog/posts/$postId" params={{ postId: post.path }}>
+            {post.title}
+          </Link>
+        </h2>
+        {post.excerpt && (
+          <p className="mt-3 line-clamp-2 max-w-3xl text-base leading-relaxed text-muted-foreground">
+            {post.excerpt}
+          </p>
         )}
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Link to="/blog/posts/$postId" params={{ postId: post.path }} className={BTN_PRIMARY}>
+            閱讀全文
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          {post.episode && (
+            <a
+              href={post.episode.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-event="click_blog_episode"
+              className={QUIET_LINK}
+            >
+              聽這集
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          )}
+        </div>
       </div>
     </section>
   );
@@ -135,39 +141,22 @@ function WeekStrip({ week, today, weekKey }: { week: WeekDay[]; today: string; w
   );
 }
 
-/** 六主題入口：細分隔＋留白，不做六張胖卡。桌機三欄兩排、手機兩欄三排。 */
 function TopicEntrances() {
   return (
-    <section aria-labelledby="topics-title" className="mt-12 lg:mt-16">
-      <h2 id="topics-title" className={SECTION_TITLE}>
-        六個主題
-      </h2>
-      <ul className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border lg:grid-cols-3">
-        {TOPIC_SLUGS.map((slug) => {
-          const topic = TOPICS[slug];
-          return (
-            <li key={slug} className={cn(`topic-${slug}`, "bg-background")}>
-              <Link
-                to="/blog/topic/$topic"
-                params={{ topic: slug }}
-                className="group flex h-full min-h-[88px] items-start gap-3 p-4 transition-colors duration-200 hover:bg-surface sm:p-5"
-              >
-                <TopicIcon topic={slug} className="mt-0.5 shrink-0 text-muted-foreground" />
-                <span className="min-w-0">
-                  <span className="flex items-center gap-2 text-[17px] font-semibold text-foreground">
-                    {topic.name}
-                    <span aria-hidden="true" className="h-2 w-2 rounded-full bg-topic" />
-                  </span>
-                  <span className="mt-1 block text-sm leading-normal text-muted-foreground">
-                    {topic.spirit}
-                  </span>
-                </span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
+    <nav className="folio-index" aria-label="六個主題">
+      {TOPIC_SLUGS.map((slug) => (
+        <Link key={slug} to="/blog/topic/$topic" params={{ topic: slug }}>
+          <img
+            width="256"
+            height="256"
+            src={"/editions/thumb/" + slug + ".webp"}
+            alt=""
+            loading="lazy"
+          />
+          <span>{TOPICS[slug].name}</span>
+        </Link>
+      ))}
+    </nav>
   );
 }
 
@@ -194,31 +183,40 @@ export default function BlogHome({ index }: { index: BlogIndex }) {
   const { feature, week, latest, today, weekKey } = index;
   return (
     <BlogShell section="all">
-      <header className="pb-6 pt-8 lg:pb-8 lg:pt-12">
-        <Eyebrow>E 人 I 碎念・文字版</Eyebrow>
-        <h1 className="text-[30px] font-semibold leading-[1.25] tracking-tight text-foreground lg:text-[42px]">
-          每日碎念
-        </h1>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground lg:text-[17px]">
-          從身體、心情、靈命寫到家庭、事業與社會。聽完節目，回來把想法寫慢一點。
+      <header className="folio-mast">
+        <div>
+          <p className="folio-label">MIDNIGHT RADIO / JOURNAL</p>
+          <h1>每日碎念</h1>
+        </div>
+        <p>
+          聽完節目，
+          <br />
+          回來把想法寫慢一點。
         </p>
       </header>
 
+      <ReadingShelf />
       {feature ? (
         <>
           <FeatureSection feature={feature} />
-          <WeekStrip week={week} today={today} weekKey={weekKey} />
           <TopicEntrances />
           <LatestList posts={latest} />
+          {week.some((day) => day.posts.length) ? (
+            <WeekStrip week={week} today={today} weekKey={weekKey} />
+          ) : (
+            <Link className="folio-link mt-6" to="/blog/week/$weekKey" params={{ weekKey }}>
+              本週索引 <ArrowRight size={16} />
+            </Link>
+          )}
         </>
       ) : (
         <EmptyState
           title="還沒有公開的碎念"
           action={
-            <a href="/#first-listen" className={BTN_SECONDARY}>
+            <Link to="/" hash="first-listen" className={BTN_SECONDARY}>
               先聽一集
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+            </Link>
           }
         >
           第一篇文章發布後會出現在這裡。現在可以先回首頁聽最近的集數。

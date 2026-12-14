@@ -1,3 +1,4 @@
+import { coverUrl } from "@/lib/enian/share";
 import { createFileRoute } from "@tanstack/react-router";
 import BlogHome from "@/components/blog/BlogHome";
 import { getBlogIndex } from "@/lib/blog/posts.functions";
@@ -7,7 +8,7 @@ const SEO_TITLE = "每日碎念｜E 人 I 碎念";
 const SEO_DESC = "《E 人 I 碎念》的文字版，從身體、心情、靈命寫到家庭、事業與社會。";
 const SITE_URL = "https://emting.life";
 const PAGE_URL = `${SITE_URL}/blog`;
-const OG_IMAGE = new URL(PODCAST.avatarUrl, SITE_URL).href;
+const OG_IMAGE = coverUrl("journal");
 
 export const Route = createFileRoute("/blog/")({
   loader: () => getBlogIndex(),
@@ -20,7 +21,7 @@ export const Route = createFileRoute("/blog/")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: PAGE_URL },
       { property: "og:image", content: OG_IMAGE },
-      { name: "twitter:card", content: "summary" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: SEO_TITLE },
       { name: "twitter:description", content: SEO_DESC },
       { name: "twitter:image", content: OG_IMAGE },

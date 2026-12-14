@@ -1,0 +1,48 @@
+[
+  {
+    "version": "13.8.0",
+    "device": {
+      "mobile": true,
+      "width": 412,
+      "height": 823,
+      "deviceScaleFactor": 1.75,
+      "disabled": false
+    },
+    "asset": "/studio.webp",
+    "bytes": 85921,
+    "scores": {
+      "performance": 0.95,
+      "accessibility": 1,
+      "seo": 1
+    },
+    "metrics": {
+      "first-contentful-paint": 1804.766,
+      "largest-contentful-paint": 2779.766,
+      "total-blocking-time": 0,
+      "cumulative-layout-shift": 0
+    }
+  },
+  {
+    "version": "13.8.0",
+    "device": {
+      "mobile": true,
+      "width": 412,
+      "height": 823,
+      "deviceScaleFactor": 1.75,
+      "disabled": false
+    },
+    "asset": "/studio-860.webp",
+    "bytes": 27460,
+    "scores": {
+      "performance": 0.98,
+      "accessibility": 1,
+      "seo": 1
+    },
+    "metrics": {
+      "first-contentful-paint": 1807.3159999999998,
+      "largest-contentful-paint": 2032.3159999999998,
+      "total-blocking-time": 12,
+      "cumulative-layout-shift": 0
+    }
+  }
+]

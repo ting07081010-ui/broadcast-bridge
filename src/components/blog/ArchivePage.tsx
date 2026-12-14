@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import type { ArchivePage as ArchivePageData } from "@/lib/blog/posts.functions";
 import { matchesArchiveSearch, paginateArchive } from "@/lib/blog/archive-search";
@@ -35,6 +35,7 @@ export default function ArchivePage({
   requestedPage?: number;
   month?: string;
 }) {
+  const navigate = useNavigate({ from: "/blog/archive" });
   const hasAnyPost = data.groups.length > 0;
   const groups = data.groups
     .filter((group) => !month || group.month === month)
@@ -64,6 +65,17 @@ export default function ArchivePage({
           <form
             action="/blog/archive"
             method="get"
+            onSubmit={(event) => {
+              event.preventDefault();
+              const form = new FormData(event.currentTarget);
+              void navigate({
+                search: {
+                  topic,
+                  q: String(form.get("q") ?? "").trim() || undefined,
+                  month: String(form.get("month") ?? "") || undefined,
+                },
+              });
+            }}
             role="search"
             className="mb-6 flex flex-wrap items-end gap-3"
           >

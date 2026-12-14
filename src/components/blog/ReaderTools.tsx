@@ -41,6 +41,34 @@ export function useReaderTheme(): [ReaderTheme, () => void] {
 const TOOL_BUTTON =
   "inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm text-ink-muted transition-colors duration-200 hover:bg-paper-surface hover:text-ink";
 
+export function ThemeButton({
+  theme,
+  onToggleTheme,
+}: {
+  theme: ReaderTheme;
+  onToggleTheme: () => void;
+}) {
+  const isNight = theme === "night-read";
+  const [mounted, setMounted] = useState(false);
+  useIsomorphicLayoutEffect(() => setMounted(true), []);
+  return (
+    <button
+      type="button"
+      disabled={!mounted}
+      onClick={onToggleTheme}
+      aria-pressed={isNight}
+      aria-label={isNight ? "切換為紙感閱讀" : "切換為夜間閱讀"}
+      className={TOOL_BUTTON}
+    >
+      {isNight ? (
+        <Sun className="h-4 w-4" aria-hidden="true" />
+      ) : (
+        <Moon className="h-4 w-4" aria-hidden="true" />
+      )}
+      {isNight ? "紙感閱讀" : "夜間閱讀"}
+    </button>
+  );
+}
 export default function ReaderTools({
   theme,
   onToggleTheme,
@@ -67,23 +95,9 @@ export default function ReaderTools({
     resetTimer.current = setTimeout(() => setCopyState("idle"), 4000);
   };
 
-  const isNight = theme === "night-read";
   return (
     <div className="-mx-3 flex flex-wrap items-center gap-x-1 gap-y-1">
-      <button
-        type="button"
-        onClick={onToggleTheme}
-        aria-pressed={isNight}
-        aria-label={isNight ? "切換為紙感閱讀" : "切換為夜間閱讀"}
-        className={TOOL_BUTTON}
-      >
-        {isNight ? (
-          <Sun className="h-4 w-4" aria-hidden="true" />
-        ) : (
-          <Moon className="h-4 w-4" aria-hidden="true" />
-        )}
-        {isNight ? "紙感閱讀" : "夜間閱讀"}
-      </button>
+      <ThemeButton theme={theme} onToggleTheme={onToggleTheme} />
       <button type="button" onClick={copyLink} className={TOOL_BUTTON}>
         {copyState === "copied" ? (
           <Check className="h-4 w-4" aria-hidden="true" />

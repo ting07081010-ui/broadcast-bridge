@@ -1,3 +1,4 @@
+import { progressAt, writeEntry } from "@/lib/blog/shelf";
 import { useEffect, useRef, type RefObject } from "react";
 
 /**
@@ -6,7 +7,9 @@ import { useEffect, useRef, type RefObject } from "react";
  */
 export default function ReadingProgress({
   targetRef,
+  id,
 }: {
+  id?: string;
   targetRef: RefObject<HTMLElement | null>;
 }) {
   const barRef = useRef<HTMLDivElement>(null);
@@ -17,14 +20,24 @@ export default function ReadingProgress({
     if (!bar || !target) return;
 
     let frame = 0;
+    let high = 0;
+    let stored = 0;
+    const save = () => {
+      if (id && high > stored && high >= 0.02) {
+        writeEntry(id, { progress: high });
+        stored = high;
+      }
+    };
     const update = () => {
       frame = 0;
       const rect = target.getBoundingClientRect();
-      const distance = rect.height - window.innerHeight;
+
       const isLongRead = rect.height > window.innerHeight * 2;
       bar.hidden = !isLongRead;
       if (!isLongRead) return;
-      const progress = Math.min(1, Math.max(0, -rect.top / distance));
+      const progress = progressAt(rect.top, rect.height, window.innerHeight);
+      high = Math.max(high, progress);
+      if (high - stored >= 0.05 || high === 1) save();
       bar.style.setProperty("--progress", progress.toFixed(4));
     };
     const schedule = () => {
@@ -32,14 +45,17 @@ export default function ReadingProgress({
     };
 
     update();
+    window.addEventListener("pagehide", save);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     return () => {
+      save();
+      window.removeEventListener("pagehide", save);
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };
-  }, [targetRef]);
+  }, [targetRef, id]);
 
   return (
     <div className="pointer-events-none sticky top-14 z-40 h-0 md:top-16" aria-hidden="true">

@@ -1,13 +1,24 @@
+import { ReadingActions } from "./ReadingShelf";
 import { useRef } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Headphones } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUp,
+  ArrowUpRight,
+  ChevronDown,
+  Headphones,
+  ListMusic,
+} from "lucide-react";
 import TopNav from "@/components/enian/TopNav";
 import { FooterBar } from "@/components/enian/primitives";
 import type { PostPage as PostPageData } from "@/lib/blog/posts.functions";
+import { repeatsIntro } from "@/lib/blog/editorial";
 import { formatDate, isoWeekKey, weekdayLabel } from "@/lib/blog/time";
 import { TOPICS } from "@/lib/blog/topics";
 import type { PostSummary } from "@/lib/blog/types";
 import { cn } from "@/lib/utils";
+import ListenAlong from "./ListenAlong";
 import PostBody from "./PostBody";
 import ReaderTools, { READER_THEME_SCRIPT, useReaderTheme } from "./ReaderTools";
 import ReadingProgress from "./ReadingProgress";
@@ -60,7 +71,11 @@ export default function PostPage({
         className="blog-reader min-h-screen"
       >
         <script dangerouslySetInnerHTML={{ __html: READER_THEME_SCRIPT }} />
-        <ReadingProgress targetRef={bodyRef} />
+        <ReadingProgress
+          key={post.id}
+          id={post.source === "notion" ? post.id : undefined}
+          targetRef={bodyRef}
+        />
 
         <article className="reading-col px-5 pb-16 pt-6 sm:pt-10 lg:pb-24">
           <Link to="/blog" className={cn(QUIET_LINK, "-ml-0.5")}>
@@ -68,7 +83,11 @@ export default function PostPage({
             全部碎念
           </Link>
 
-          <header className="mt-4 border-b border-paper-border pb-4">
+          <header className="story-head mt-4 border-b border-paper-border pb-4">
+            <div className="story-strip">
+              <img src={"/editions/" + post.topic + ".webp"} width="508" height="508" alt="" />
+              <span>每日碎念</span>
+            </div>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-ink-muted">
               <TopicTag topic={post.topic} />
               <time dateTime={post.date} className="tabular-nums">
@@ -77,14 +96,19 @@ export default function PostPage({
               <span>約 {summary.readingMinutes} 分鐘</span>
               <FixtureBadge source={post.source} />
             </div>
-            <h1 className="article-title mt-5 text-ink">{post.title}</h1>
-            {post.excerpt && (
+            <h1 id={data.anchor} className="article-title mt-5 text-ink">
+              {post.title}
+            </h1>
+            {post.excerpt && !repeatsIntro(post) && (
               <p className="mt-5 text-[17px] leading-[1.7] text-ink-muted md:text-lg md:leading-[1.7]">
                 {post.excerpt}
               </p>
             )}
             <div className="mt-6">
               <ReaderTools theme={theme} onToggleTheme={toggleTheme} canonicalUrl={canonicalUrl}>
+                {post.source === "notion" && (
+                  <ReadingActions key={post.id} id={post.id} body={bodyRef} />
+                )}
                 {post.episode && (
                   <a
                     href={post.episode.url}
@@ -102,18 +126,26 @@ export default function PostPage({
             </div>
           </header>
 
+          {data.notice && (
+            <aside className="mt-6 border-l-2 border-ink-accent bg-paper-surface px-5 py-4 text-base leading-relaxed text-ink">
+              <strong className="mr-3 text-ink-accent">編輯註</strong>
+              {data.notice}
+            </aside>
+          )}
+
           {toc.length > 0 && (
-            <details className="mt-6 rounded-xl bg-paper-surface">
-              <summary className="flex min-h-12 cursor-pointer items-center px-5 text-[15px] font-medium text-ink">
-                本文目錄（{toc.length} 節）
+            <details className="story-contents" key={post.id}>
+              <summary id="story-contents">
+                <ListMusic size={20} aria-hidden="true" />
+                本文目錄
+                <span>共 {toc.length} 節</span>
+                <ChevronDown size={18} aria-hidden="true" />
               </summary>
-              <ol className="list-decimal pb-3 pl-10 pr-5 text-[15px] leading-normal marker:text-ink-muted">
-                {toc.map((item) => (
+              <ol role="list">
+                {toc.map((item, index) => (
                   <li key={item.id}>
-                    <a
-                      href={`#${item.id}`}
-                      className="flex min-h-11 items-center text-ink-accent underline underline-offset-4"
-                    >
+                    <a href={`#${item.id}`}>
+                      <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                       {item.text}
                     </a>
                   </li>
@@ -126,8 +158,16 @@ export default function PostPage({
             <PostBody blocks={post.blocks} />
           </div>
 
+          {toc.length > 0 && (
+            <a href="#story-contents" className={cn(QUIET_LINK, "mt-4")}>
+              <ArrowUp className="h-4 w-4" aria-hidden="true" />
+              回到目錄
+            </a>
+          )}
+
           {/* 文末：相關集數 → 前後篇 → 訂閱，依層級排開；沒有資料的區塊直接不出現 */}
           <footer className="mt-14">
+            {!post.episode && <ListenAlong topic={post.topic} />}
             {post.episode && (
               <a
                 href={post.episode.url}
@@ -191,14 +231,15 @@ export default function PostPage({
             )}
 
             <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <a
-                href="/#tune-in"
+              <Link
+                to="/"
+                hash="tune-in"
                 data-event="click_blog_subscribe"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-reader-primary px-5 text-[15px] font-semibold text-reader-primary-text transition-[filter] duration-200 hover:brightness-110"
               >
                 <Headphones className="h-4 w-4" aria-hidden="true" />
                 選平台訂閱
-              </a>
+              </Link>
               <Link to="/blog/week/$weekKey" params={{ weekKey }} className={QUIET_LINK}>
                 這一週的索引
               </Link>

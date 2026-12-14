@@ -13,7 +13,9 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as PodcastRecommendationsRouteImport } from './routes/podcast-recommendations'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as EpisodesIndexRouteImport } from './routes/episodes/index'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
+import { Route as EpisodesEpisodeIdRouteImport } from './routes/episodes/$episodeId'
 import { Route as BlogArchiveRouteImport } from './routes/blog/archive'
 import { Route as BlogWeekWeekKeyRouteImport } from './routes/blog/week/$weekKey'
 import { Route as BlogTopicTopicRouteImport } from './routes/blog/topic/$topic'
@@ -39,9 +41,19 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EpisodesIndexRoute = EpisodesIndexRouteImport.update({
+  id: '/episodes/',
+  path: '/episodes/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EpisodesEpisodeIdRoute = EpisodesEpisodeIdRouteImport.update({
+  id: '/episodes/$episodeId',
+  path: '/episodes/$episodeId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogArchiveRoute = BlogArchiveRouteImport.update({
@@ -71,7 +83,9 @@ export interface FileRoutesByFullPath {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/archive': typeof BlogArchiveRoute
+  '/episodes/$episodeId': typeof EpisodesEpisodeIdRoute
   '/blog/': typeof BlogIndexRoute
+  '/episodes/': typeof EpisodesIndexRoute
   '/blog/posts/$postId': typeof BlogPostsPostIdRoute
   '/blog/topic/$topic': typeof BlogTopicTopicRoute
   '/blog/week/$weekKey': typeof BlogWeekWeekKeyRoute
@@ -82,7 +96,9 @@ export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/archive': typeof BlogArchiveRoute
+  '/episodes/$episodeId': typeof EpisodesEpisodeIdRoute
   '/blog': typeof BlogIndexRoute
+  '/episodes': typeof EpisodesIndexRoute
   '/blog/posts/$postId': typeof BlogPostsPostIdRoute
   '/blog/topic/$topic': typeof BlogTopicTopicRoute
   '/blog/week/$weekKey': typeof BlogWeekWeekKeyRoute
@@ -94,7 +110,9 @@ export interface FileRoutesById {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/archive': typeof BlogArchiveRoute
+  '/episodes/$episodeId': typeof EpisodesEpisodeIdRoute
   '/blog/': typeof BlogIndexRoute
+  '/episodes/': typeof EpisodesIndexRoute
   '/blog/posts/$postId': typeof BlogPostsPostIdRoute
   '/blog/topic/$topic': typeof BlogTopicTopicRoute
   '/blog/week/$weekKey': typeof BlogWeekWeekKeyRoute
@@ -107,7 +125,9 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/blog/archive'
+    | '/episodes/$episodeId'
     | '/blog/'
+    | '/episodes/'
     | '/blog/posts/$postId'
     | '/blog/topic/$topic'
     | '/blog/week/$weekKey'
@@ -118,7 +138,9 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/blog/archive'
+    | '/episodes/$episodeId'
     | '/blog'
+    | '/episodes'
     | '/blog/posts/$postId'
     | '/blog/topic/$topic'
     | '/blog/week/$weekKey'
@@ -129,7 +151,9 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/blog/archive'
+    | '/episodes/$episodeId'
     | '/blog/'
+    | '/episodes/'
     | '/blog/posts/$postId'
     | '/blog/topic/$topic'
     | '/blog/week/$weekKey'
@@ -141,7 +165,9 @@ export interface RootRouteChildren {
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   BlogArchiveRoute: typeof BlogArchiveRoute
+  EpisodesEpisodeIdRoute: typeof EpisodesEpisodeIdRoute
   BlogIndexRoute: typeof BlogIndexRoute
+  EpisodesIndexRoute: typeof EpisodesIndexRoute
   BlogPostsPostIdRoute: typeof BlogPostsPostIdRoute
   BlogTopicTopicRoute: typeof BlogTopicTopicRoute
   BlogWeekWeekKeyRoute: typeof BlogWeekWeekKeyRoute
@@ -177,11 +203,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/episodes/': {
+      id: '/episodes/'
+      path: '/episodes'
+      fullPath: '/episodes/'
+      preLoaderRoute: typeof EpisodesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/': {
       id: '/blog/'
       path: '/blog'
       fullPath: '/blog/'
       preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/episodes/$episodeId': {
+      id: '/episodes/$episodeId'
+      path: '/episodes/$episodeId'
+      fullPath: '/episodes/$episodeId'
+      preLoaderRoute: typeof EpisodesEpisodeIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/archive': {
@@ -221,7 +261,9 @@ const rootRouteChildren: RootRouteChildren = {
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   BlogArchiveRoute: BlogArchiveRoute,
+  EpisodesEpisodeIdRoute: EpisodesEpisodeIdRoute,
   BlogIndexRoute: BlogIndexRoute,
+  EpisodesIndexRoute: EpisodesIndexRoute,
   BlogPostsPostIdRoute: BlogPostsPostIdRoute,
   BlogTopicTopicRoute: BlogTopicTopicRoute,
   BlogWeekWeekKeyRoute: BlogWeekWeekKeyRoute,

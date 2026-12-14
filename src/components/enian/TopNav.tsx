@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { Menu, Radio, X, Headphones } from "lucide-react";
-import { useLocation } from "@tanstack/react-router";
+import { Menu, X, Headphones, ArrowUpRight, BookOpen } from "lucide-react";
+import { useLocation, useRouter } from "@tanstack/react-router";
 import { NAV_LINKS, PODCAST } from "@/lib/enian/constants";
 import { BTN_PRIMARY, BTN_SM, CONTAINER } from "@/lib/enian/ui";
 import { cn } from "@/lib/utils";
@@ -10,6 +10,7 @@ export default function TopNav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const router = useRouter();
   const isHome = location.pathname === "/";
   const logoHref = isHome ? "#top" : "/";
   const navHref = (href: string) => (href.startsWith("/") || isHome ? href : `/${href}`);
@@ -39,11 +40,29 @@ export default function TopNav() {
     if (!href) return; // 用 Escape 或關閉鈕收合：讓焦點照常回到觸發鈕
     pendingHref.current = null;
     event.preventDefault();
-    window.location.assign(href);
+    const url = new URL(href);
+    void router.navigate({ to: url.pathname, hash: url.hash.slice(1) });
   };
+
+  function route(event: React.MouseEvent<HTMLElement>) {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.altKey ||
+      event.shiftKey
+    )
+      return;
+    const a = (event.target as Element).closest("a");
+    if (!a || a.origin !== window.location.origin) return;
+    event.preventDefault();
+    void router.navigate({ to: a.pathname, hash: a.hash.slice(1) });
+  }
 
   return (
     <header
+      onClick={route}
       className={cn(
         "sticky top-0 z-50 border-b transition-colors duration-200",
         scrolled
@@ -54,17 +73,14 @@ export default function TopNav() {
       <div className={cn(CONTAINER, "flex h-14 items-center justify-between gap-3 md:h-16")}>
         <a
           href={logoHref}
-          className="flex items-center gap-2.5 text-foreground"
+          className="station-brand flex items-center gap-2.5 text-foreground"
           data-event="click_nav"
           data-target="logo"
         >
-          <Radio className="h-4 w-4 text-accent" aria-hidden="true" />
-          <span className="text-[15px] font-semibold tracking-tight">{PODCAST.name}</span>
-          <span
-            className="hidden font-mono text-xs tracking-wider text-muted-foreground sm:inline"
-            aria-hidden="true"
-          >
-            {PODCAST.frequency}
+          <img src="/mark.svg" width="32" height="32" alt="" />
+          <span className="brand-name">{PODCAST.name}</span>
+          <span className="station-caption hidden lg:inline" aria-hidden="true">
+            MIDNIGHT RADIO
           </span>
         </a>
 
@@ -74,6 +90,12 @@ export default function TopNav() {
               <a
                 key={l.href}
                 href={navHref(l.href)}
+                aria-current={
+                  l.href.startsWith("/") &&
+                  (location.pathname === l.href || location.pathname.startsWith(l.href + "/"))
+                    ? "page"
+                    : undefined
+                }
                 data-event="click_nav"
                 data-target={l.href.replace("#", "")}
                 className="text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground"
@@ -113,8 +135,8 @@ export default function TopNav() {
                 className="fixed inset-x-0 top-0 z-50 max-h-dvh overflow-y-auto border-b border-border bg-background text-foreground md:hidden"
               >
                 <div className={cn(CONTAINER, "flex h-14 items-center justify-between gap-3")}>
-                  <Dialog.Title className="flex items-center gap-2.5 text-[15px] font-semibold tracking-tight">
-                    <Radio className="h-4 w-4 text-accent" aria-hidden="true" />
+                  <Dialog.Title className="brand-name flex items-center gap-2.5">
+                    <img src="/mark.svg" width="32" height="32" alt="" />
                     {PODCAST.name}
                     <span className="sr-only">選單</span>
                   </Dialog.Title>
@@ -126,8 +148,8 @@ export default function TopNav() {
                   </Dialog.Close>
                 </div>
                 <nav aria-label="行動裝置主導覽" className={cn(CONTAINER, "pb-5")}>
-                  <ul className="border-t border-border">
-                    {NAV_LINKS.map((l) => (
+                  <ul className="mobile-guide border-t border-border">
+                    {NAV_LINKS.map((l, i) => (
                       <li key={l.href} className="border-b border-border">
                         <a
                           href={navHref(l.href)}
@@ -136,11 +158,21 @@ export default function TopNav() {
                           data-target={l.href.replace("#", "")}
                           className="flex min-h-12 items-center text-base text-foreground"
                         >
+                          <small aria-hidden="true">0{i + 1}</small>
                           {l.label}
+                          <ArrowUpRight size={18} aria-hidden="true" />
                         </a>
                       </li>
                     ))}
                   </ul>
+                  <a
+                    href="/blog#reading-list"
+                    onClick={goAfterClose}
+                    className="flex min-h-14 gap-3 text-accent items-center"
+                  >
+                    <BookOpen size={17} />
+                    我的閱讀
+                  </a>
                   <a
                     href={navHref("#tune-in")}
                     onClick={goAfterClose}

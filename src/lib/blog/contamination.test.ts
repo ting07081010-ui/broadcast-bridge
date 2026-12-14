@@ -1,3 +1,5 @@
+import { readingCopy } from "./reading-copy.server.ts";
+import { plainText, toSummary } from "./posts.ts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
@@ -102,4 +104,39 @@ test("同步報告逐篇列出 slug 與原因，只有強特徵進入 PR 的提�
     reports.map((report) => report.slug),
     sample.map((post) => post.slug),
   );
+});
+
+test("已核對的區塊範圍僅用於閱讀，保留原稿與索引判斷", () => {
+  let applied = 0;
+  for (const post of snapshot.posts) {
+    const original = JSON.stringify(post);
+    const copy = readingCopy(post);
+    if (copy.post === post) continue;
+    applied++;
+    const path = postPath(post);
+    assert.ok(detectInternalContamination(post).contaminated, path);
+    assert.equal(detectInternalContamination(copy.post).contaminated, false, path);
+    assert.equal(JSON.stringify(post), original);
+    assert.ok(plainText(copy.post.blocks).length > 400, path);
+    assert.doesNotMatch(
+      JSON.stringify(copy.post.blocks),
+      /步驟1：改寫文章|BMAD|ppl-ai-file|貼文包|已依.{0,12}流程/,
+    );
+    assert.equal(copy.post.blocks[0], post.blocks[0]);
+    assert.equal(copy.post.slug, post.slug);
+    assert.ok(toSummary(copy.post).readingMinutes < toSummary(post).readingMinutes);
+    if (path === contaminatedPaths[1]) assert.match(copy.notice ?? "", /待查證/);
+  }
+  assert.ok(applied > 0);
+});
+
+test("同網址換稿、同稿換網址與測試稿均不套用舊範圍", () => {
+  const post = snapshot.posts.find((p) => postPath(p) === contaminatedPaths[0])!;
+  assert.notEqual(readingCopy(post).post, post);
+  for (const changed of [
+    { ...post, blocks: [...post.blocks].reverse() },
+    { ...post, slug: "another-article" },
+    { ...post, source: "fixture" as const },
+  ])
+    assert.equal(readingCopy(changed).post, changed);
 });

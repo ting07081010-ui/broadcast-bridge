@@ -1,7 +1,10 @@
+import { useState, useEffect } from "react";
+import { podcastMeta } from "@/lib/enian/share";
+import { getLandingPosts } from "@/lib/blog/posts.functions";
 import { createFileRoute } from "@tanstack/react-router";
 import EnianLanding from "@/components/enian/EnianLanding";
-import { getEpisodes } from "@/lib/enian/episodes.functions";
-import { getYouTubeVideos } from "@/lib/enian/youtube.functions";
+import { getEpisodes, retryEpisodes } from "@/lib/enian/episodes.functions";
+
 import { PODCAST, PLATFORMS } from "@/lib/enian/constants";
 
 const SEO_TITLE = "E 人 I 碎念｜科技、信仰、家庭與生活觀察 Podcast";
@@ -11,23 +14,12 @@ const SITE_URL = "https://emting.life/";
 
 export const Route = createFileRoute("/")({
   loader: async () => {
-    const [episodes, youtube] = await Promise.all([getEpisodes(), getYouTubeVideos()]);
-    return { ...episodes, videos: youtube.videos };
+    const [episodes, posts] = await Promise.all([getEpisodes(), getLandingPosts().catch(() => [])]);
+
+    return { ...episodes, posts };
   },
   head: () => ({
-    meta: [
-      { title: SEO_TITLE },
-      { name: "description", content: SEO_DESC },
-      { property: "og:title", content: SEO_TITLE },
-      { property: "og:description", content: SEO_DESC },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: SITE_URL },
-      { property: "og:image", content: new URL(PODCAST.avatarUrl, SITE_URL).href },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: SEO_TITLE },
-      { name: "twitter:description", content: SEO_DESC },
-      { name: "twitter:image", content: new URL(PODCAST.avatarUrl, SITE_URL).href },
-    ],
+    meta: podcastMeta(SEO_TITLE, SEO_DESC, SITE_URL),
     links: [{ rel: "canonical", href: SITE_URL }],
     scripts: [
       {
@@ -51,6 +43,32 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const { episodes, source, videos } = Route.useLoaderData();
-  return <EnianLanding episodes={episodes} source={source} videos={videos} />;
+  const initial = Route.useLoaderData();
+  const [recovered, setRecovered] = useState<Awaited<ReturnType<typeof retryEpisodes>>>();
+  useEffect(() => {
+    if (initial.source === "rss") return;
+    let active = true;
+    retryEpisodes()
+      .then((feed) => {
+        if (active && feed.source === "rss") setRecovered(feed);
+      })
+      .catch(() => {
+        /* Keep the listening platforms available. */
+      });
+    return () => {
+      active = false;
+    };
+  }, [initial.source]);
+  const { choices, episodes, source, stale } =
+    initial.source === "rss" ? initial : (recovered ?? initial);
+  const posts = initial.posts;
+  return (
+    <EnianLanding
+      stale={stale}
+      choices={choices}
+      episodes={episodes}
+      source={source}
+      posts={posts}
+    />
+  );
 }

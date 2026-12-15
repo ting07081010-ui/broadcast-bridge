@@ -5,20 +5,20 @@ import type { Episode } from "@/lib/enian/episodes.functions";
 import { PODCAST } from "@/lib/enian/constants";
 import { CONTAINER } from "@/lib/enian/ui";
 import "./studio.css";
+const FREQUENCY = Number.parseFloat(PODCAST.frequency.replace(/[^\d.]/g, "")) || 92.1;
 const DIAL_MIN_MHZ = 88;
 const DIAL_MAX_MHZ = 108;
 const DIAL_LABELS = [88, 92, 96, 100, 104, 108];
 
 /** FM 調頻刻度：指針停在節目頻率上（純裝飾，取代原本的彩色光暈）。 */
 function TunerDial() {
-  const station = Number.parseFloat(PODCAST.frequency.replace(/[^\d.]/g, "")) || 92.1;
   const x = (mhz: number) => 10 + ((mhz - DIAL_MIN_MHZ) / (DIAL_MAX_MHZ - DIAL_MIN_MHZ)) * 280;
   const ticks = Array.from(
     { length: (DIAL_MAX_MHZ - DIAL_MIN_MHZ) * 2 + 1 },
     (_, i) => DIAL_MIN_MHZ + i / 2,
   );
   return (
-    <svg viewBox="0 0 300 46" className="mt-5 w-full" aria-hidden="true">
+    <svg viewBox="0 0 300 46" className="w-full" aria-hidden="true">
       {ticks.map((mhz) => {
         const isLabelled = mhz % 4 === 0;
         const isWhole = Number.isInteger(mhz);
@@ -30,7 +30,7 @@ function TunerDial() {
             y1={isLabelled ? 8 : isWhole ? 15 : 19}
             y2={26}
             strokeWidth={1}
-            className={isLabelled ? "stroke-muted-foreground" : "stroke-border"}
+            stroke={isLabelled ? "#e4b077" : "#826646"}
           />
         );
       })}
@@ -40,14 +40,14 @@ function TunerDial() {
           x={x(mhz)}
           y={42}
           textAnchor="middle"
-          className="fill-muted-foreground font-mono text-[9px]"
+          className="fill-current font-mono text-[11px]"
         >
           {mhz}
         </text>
       ))}
       <line
-        x1={x(station)}
-        x2={x(station)}
+        x1={x(FREQUENCY)}
+        x2={x(FREQUENCY)}
         y1={3}
         y2={30}
         strokeWidth={2}
@@ -114,7 +114,10 @@ export default function Studio({ episode, stale }: { stale: boolean; episode?: E
             </>
           )}
           <div className="dial" aria-hidden="true">
-            {PODCAST.frequency}
+            <div>
+              <strong>{FREQUENCY}</strong>
+              <span>虛擬頻率</span>
+            </div>
             <TunerDial />
           </div>
         </div>

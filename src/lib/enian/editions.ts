@@ -129,3 +129,11 @@ export function splitTitle(title: string) {
   const parts = title.match(/^(.{2,26}?(?:說書會|特別篇))\s*[-：:]\s*(.+)$/u);
   return parts ? { series: parts[1], title: parts[2] } : { series: "", title };
 }
+
+export function chapterAt(items: [number, string][], time?: number) {
+  if (time === undefined || !Number.isFinite(time)) return -1;
+  for (let i = items.length - 1; i >= 0; i--) {
+    if (time >= items[i][0]) return i;
+  }
+  return -1;
+}

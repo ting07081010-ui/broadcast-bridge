@@ -1,6 +1,8 @@
 import { useEffect, useRef } from "react";
 import { usePlayback } from "./usePlayback";
 import { Link } from "@tanstack/react-router";
+import { StudioGuide } from "./Guide";
+import { splitTitle } from "@/lib/enian/editions";
 import Timeline from "./Timeline";
 import { Play, Pause, RotateCcw, RotateCw } from "lucide-react";
 import type { Episode } from "@/lib/enian/episodes.functions";
@@ -37,6 +39,7 @@ export default function Player({ episode, stale }: { episode: Episode; stale: bo
   const active = same && running,
     state = same ? status : "idle",
     failed = state === "error";
+  const { series, title } = splitTitle(episode.title);
   const duration = same ? length : 0;
   return (
     <>
@@ -57,17 +60,20 @@ export default function Player({ episode, stale }: { episode: Episode; stale: bo
         )}
       </button>
       <div className="min-w-0">
-        <div className="signal">
-          {stale ? "近期單集 · 暫存" : "最新一集"}
+        <div className="signal studio-meta" data-playback={state}>
+          <span className="station-light" aria-hidden="true" />
+          {state === "playing" ? "播放中" : stale ? "近期單集 · 暫存" : "最新一集"}
           {episode.episodeNumber ? " / EP " + String(episode.episodeNumber).padStart(3, "0") : ""}
+          {series && <span className="series">{series}</span>}
         </div>
         <h2>
           <Link
             to="/episodes/$episodeId"
             params={{ episodeId: episode.id }}
             className="hover:underline"
+            aria-label={episode.title}
           >
-            {episode.title}
+            {title}
           </Link>
         </h2>
         <div className="deck">
@@ -98,6 +104,7 @@ export default function Player({ episode, stale }: { episode: Episode; stale: bo
             >
               {speed}×
             </button>
+            <StudioGuide episode={episode} />
             <Link to="/episodes">所有單集 →</Link>
           </div>
           <div role="status">

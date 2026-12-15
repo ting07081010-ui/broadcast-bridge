@@ -6,6 +6,7 @@ import {
   waveformFor,
   chapters,
   guideFor,
+  chapterAt,
   splitTitle,
 } from "./editions.ts";
 import assert from "node:assert/strict";
@@ -157,4 +158,18 @@ test("首頁短等待失敗仍可用較長時間重試，成功後共用快取",
   assert.deepEqual(await load(12000), { items: ["episode"], stale: false });
   assert.deepEqual(await load(2200), { items: ["episode"], stale: false });
   assert.deepEqual(attempts, [2200, 12000]);
+});
+
+test("章節切換精準落在該段起點，無進度及不合法時間不標為播放中", () => {
+  const items: [number, string][] = [
+    [0, "開始"],
+    [25, "下一段"],
+    [63, "結尾"],
+  ];
+  for (const time of [undefined, -1, Infinity, NaN]) assert.equal(chapterAt(items, time), -1);
+  assert.equal(chapterAt([], 0), -1);
+  assert.equal(chapterAt(items, 0), 0);
+  assert.equal(chapterAt(items, 24.99), 0);
+  assert.equal(chapterAt(items, 25), 1);
+  assert.equal(chapterAt(items, 63), 2);
 });

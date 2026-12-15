@@ -1,8 +1,8 @@
-import { createRouter, useRouter } from "@tanstack/react-router";
+import { createRouter, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/enian/ui";
 import { routeTree } from "./routeTree.gen";
 
-function DefaultErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function DefaultErrorComponent({ error, reset }: ErrorComponentProps) {
   const router = useRouter();
 
   return (
@@ -29,7 +29,7 @@ function DefaultErrorComponent({ error, reset }: { error: Error; reset: () => vo
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           頁面載入時發生問題，請重新整理或回到首頁再試一次。
         </p>
-        {import.meta.env.DEV && error.message && (
+        {import.meta.env.DEV && error instanceof Error && error.message && (
           <pre className="mt-4 max-h-40 overflow-auto rounded-lg bg-surface p-3 text-left font-mono text-xs text-destructive">
             {error.message}
           </pre>

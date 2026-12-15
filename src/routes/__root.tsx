@@ -1,7 +1,7 @@
 import { PlaybackProvider } from "@/components/enian/Playback";
 import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
-import { setResponseHeaders } from "@tanstack/react-start/server";
+import { setResponseHeader } from "@tanstack/react-start/server";
 import { ArrowRight } from "lucide-react";
 import TopNav from "@/components/enian/TopNav";
 import { FooterBar } from "@/components/enian/primitives";
@@ -15,13 +15,11 @@ import appCss from "../styles.css?url";
 const SITE_NAME = "E 人 I 碎念";
 
 const applySecurityHeaders = createServerFn({ method: "GET" }).handler(async () => {
-  setResponseHeaders({
-    "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
-    "X-Content-Type-Options": "nosniff",
-    "X-Frame-Options": "SAMEORIGIN",
-    "Referrer-Policy": "strict-origin-when-cross-origin",
-    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), interest-cohort=()",
-  });
+  setResponseHeader("strict-transport-security", "max-age=31536000; includeSubDomains; preload");
+  setResponseHeader("x-content-type-options", "nosniff");
+  setResponseHeader("x-frame-options", "SAMEORIGIN");
+  setResponseHeader("referrer-policy", "strict-origin-when-cross-origin");
+  setResponseHeader("permissions-policy", "camera=(), microphone=(), geolocation=(), interest-cohort=()");
   return null;
 });
 

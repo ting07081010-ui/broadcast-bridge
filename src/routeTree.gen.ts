@@ -9,26 +9,21 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
-import { Route as PodcastRecommendationsRouteImport } from './routes/podcast-recommendations'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as EpisodesIndexRouteImport } from './routes/episodes/index'
+import { Route as PodcastRecommendationsRouteImport } from './routes/podcast-recommendations'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
-import { Route as EpisodesEpisodeIdRouteImport } from './routes/episodes/$episodeId'
 import { Route as BlogArchiveRouteImport } from './routes/blog/archive'
-import { Route as BlogWeekWeekKeyRouteImport } from './routes/blog/week/$weekKey'
-import { Route as BlogTopicTopicRouteImport } from './routes/blog/topic/$topic'
+import { Route as EpisodesIndexRouteImport } from './routes/episodes/index'
+import { Route as EpisodesEpisodeIdRouteImport } from './routes/episodes/$episodeId'
 import { Route as BlogPostsPostIdRouteImport } from './routes/blog/posts/$postId'
+import { Route as BlogTopicTopicRouteImport } from './routes/blog/topic/$topic'
+import { Route as BlogWeekWeekKeyRouteImport } from './routes/blog/week/$weekKey'
 
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
-  id: '/robots.txt',
-  path: '/robots.txt',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PodcastRecommendationsRoute = PodcastRecommendationsRouteImport.update({
@@ -36,14 +31,14 @@ const PodcastRecommendationsRoute = PodcastRecommendationsRouteImport.update({
   path: '/podcast-recommendations',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EpisodesIndexRoute = EpisodesIndexRouteImport.update({
-  id: '/episodes/',
-  path: '/episodes/',
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
@@ -51,19 +46,24 @@ const BlogIndexRoute = BlogIndexRouteImport.update({
   path: '/blog/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EpisodesEpisodeIdRoute = EpisodesEpisodeIdRouteImport.update({
-  id: '/episodes/$episodeId',
-  path: '/episodes/$episodeId',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const BlogArchiveRoute = BlogArchiveRouteImport.update({
   id: '/blog/archive',
   path: '/blog/archive',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BlogWeekWeekKeyRoute = BlogWeekWeekKeyRouteImport.update({
-  id: '/blog/week/$weekKey',
-  path: '/blog/week/$weekKey',
+const EpisodesIndexRoute = EpisodesIndexRouteImport.update({
+  id: '/episodes/',
+  path: '/episodes/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EpisodesEpisodeIdRoute = EpisodesEpisodeIdRouteImport.update({
+  id: '/episodes/$episodeId',
+  path: '/episodes/$episodeId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogPostsPostIdRoute = BlogPostsPostIdRouteImport.update({
+  id: '/blog/posts/$postId',
+  path: '/blog/posts/$postId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogTopicTopicRoute = BlogTopicTopicRouteImport.update({
@@ -71,9 +71,9 @@ const BlogTopicTopicRoute = BlogTopicTopicRouteImport.update({
   path: '/blog/topic/$topic',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BlogPostsPostIdRoute = BlogPostsPostIdRouteImport.update({
-  id: '/blog/posts/$postId',
-  path: '/blog/posts/$postId',
+const BlogWeekWeekKeyRoute = BlogWeekWeekKeyRouteImport.update({
+  id: '/blog/week/$weekKey',
+  path: '/blog/week/$weekKey',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -175,18 +175,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/robots.txt': {
-      id: '/robots.txt'
-      path: '/robots.txt'
-      fullPath: '/robots.txt'
-      preLoaderRoute: typeof RobotsDottxtRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/podcast-recommendations': {
@@ -196,18 +189,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PodcastRecommendationsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/episodes/': {
-      id: '/episodes/'
-      path: '/episodes'
-      fullPath: '/episodes/'
-      preLoaderRoute: typeof EpisodesIndexRouteImport
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/': {
@@ -217,13 +210,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/episodes/$episodeId': {
-      id: '/episodes/$episodeId'
-      path: '/episodes/$episodeId'
-      fullPath: '/episodes/$episodeId'
-      preLoaderRoute: typeof EpisodesEpisodeIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/blog/archive': {
       id: '/blog/archive'
       path: '/blog/archive'
@@ -231,11 +217,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogArchiveRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/blog/week/$weekKey': {
-      id: '/blog/week/$weekKey'
-      path: '/blog/week/$weekKey'
-      fullPath: '/blog/week/$weekKey'
-      preLoaderRoute: typeof BlogWeekWeekKeyRouteImport
+    '/episodes/': {
+      id: '/episodes/'
+      path: '/episodes'
+      fullPath: '/episodes/'
+      preLoaderRoute: typeof EpisodesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/episodes/$episodeId': {
+      id: '/episodes/$episodeId'
+      path: '/episodes/$episodeId'
+      fullPath: '/episodes/$episodeId'
+      preLoaderRoute: typeof EpisodesEpisodeIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/posts/$postId': {
+      id: '/blog/posts/$postId'
+      path: '/blog/posts/$postId'
+      fullPath: '/blog/posts/$postId'
+      preLoaderRoute: typeof BlogPostsPostIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/topic/$topic': {
@@ -245,11 +245,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogTopicTopicRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/blog/posts/$postId': {
-      id: '/blog/posts/$postId'
-      path: '/blog/posts/$postId'
-      fullPath: '/blog/posts/$postId'
-      preLoaderRoute: typeof BlogPostsPostIdRouteImport
+    '/blog/week/$weekKey': {
+      id: '/blog/week/$weekKey'
+      path: '/blog/week/$weekKey'
+      fullPath: '/blog/week/$weekKey'
+      preLoaderRoute: typeof BlogWeekWeekKeyRouteImport
       parentRoute: typeof rootRouteImport
     }
   }

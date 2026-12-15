@@ -103,7 +103,12 @@ export function readerEdition(post: Post): Post {
   const first = post.blocks[0];
   const blocks =
     first?.type === "heading" && readerBlocks(post).anchor
-      ? [{ ...first, inlines: [{ text: edit.title }] }, ...post.blocks.slice(1)]
+      ? [
+          { ...first, inlines: [{ text: edit.title }] }, // The duplicate H2 is omitted by readerBlocks. Its direct children now follow the page H1.
+          ...post.blocks
+            .slice(1)
+            .map((block) => (block.type === "heading" ? { ...block, level: 2 as const } : block)),
+        ]
       : post.blocks;
   return {
     ...post,

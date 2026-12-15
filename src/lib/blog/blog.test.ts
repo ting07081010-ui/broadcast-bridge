@@ -1044,6 +1044,17 @@ test("回撥選讀只改核對過的版本，保留標題錨點並讓新版優�
   assert.equal(revised.slug, original.slug);
   assert.equal(original.title, basePost.title);
   assert.deepEqual(readerBlocks(revised), { anchor: "old", blocks: basePost.blocks });
+  const subheading = {
+    type: "heading",
+    level: 3,
+    id: "section",
+    inlines: [{ text: "練習" }],
+  } as const;
+  const nested = readerEdition({
+    ...original,
+    blocks: [...original.blocks, { ...subheading, inlines: [...subheading.inlines] }],
+  });
+  assert.deepEqual(readerBlocks(nested).blocks.at(-1), { ...subheading, level: 2 });
   const newer = { ...original, updatedAt: "2026-12-16T00:00:00Z" };
   assert.equal(readerEdition(newer), newer);
   assert.equal(readerEdition(basePost), basePost);

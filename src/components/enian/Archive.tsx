@@ -1,3 +1,5 @@
+import { callback } from "@/lib/enian/callback";
+import { CallbackCard } from "./CallbackCard";
 import { Link, type UseNavigateResult } from "@tanstack/react-router";
 import { Play, Pause, Search, ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useState, type ReactNode } from "react";
@@ -191,11 +193,11 @@ export function Archive({
 export function EpisodePage({
   episode: e,
   stale,
-  reading,
+  readings,
 }: {
   episode?: Episode;
   stale: boolean;
-  reading?: PostSummary;
+  readings: PostSummary[];
 }) {
   if (!e) return <Shell>{problem()}</Shell>;
   const { series, title } = splitTitle(e.title);
@@ -227,7 +229,7 @@ export function EpisodePage({
               {meta(e, true)}
               {stale ? " · 暫存" : ""}
             </p>
-            <h1>{title}</h1>
+            <h1>{e.id === callback.id ? callback.title : title}</h1>
             <div className="record-actions">
               <Listen item={e} full />
               <MarksButtons id={e.id} />
@@ -236,15 +238,19 @@ export function EpisodePage({
         </div>
         {waveformFor(e) && e.audioUrl?.startsWith("https://") && <Timeline episode={e} />}
         <Guide episode={e} />
-        {e.description && (
-          <>
-            <h2>單集介紹</h2>
-            <div className="excerpt">
-              {e.description.split("\n").map((line, i) => (
-                <p key={i}>{line}</p>
-              ))}
-            </div>
-          </>
+        {e.id === callback.id ? (
+          <CallbackCard original={e.title} />
+        ) : (
+          e.description && (
+            <>
+              <h2>單集介紹</h2>
+              <div className="excerpt">
+                {e.description.split("\n").map((line, i) => (
+                  <p key={i}>{line}</p>
+                ))}
+              </div>
+            </>
+          )
         )}
         {e.link.startsWith("https://") && (
           <a href={e.link} target="_blank" rel="noreferrer" className={TEXT_LINK}>
@@ -252,8 +258,9 @@ export function EpisodePage({
           </a>
         )}
         <h2>延伸閱讀</h2>
-        {reading && (
+        {readings.map((reading) => (
           <Link
+            key={reading.id}
             className="episode-reading"
             to="/blog/posts/$postId"
             params={{ postId: reading.path }}
@@ -273,7 +280,7 @@ export function EpisodePage({
             </div>
             <ArrowUpRight size={20} />
           </Link>
-        )}
+        ))}
         <div className="reading-links">
           {tags.map((topic) => (
             <Link key={topic} to="/blog/topic/$topic" params={{ topic }}>

@@ -1,3 +1,4 @@
+import { callback } from "@/lib/enian/callback";
 import { coverUrl, podcastMeta } from "@/lib/enian/share";
 import { coverTopic } from "@/lib/enian/editions";
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
@@ -21,10 +22,13 @@ export const Route = createFileRoute("/episodes/$episodeId")({
     const ep = loaderData?.episode;
     if (!ep) return { meta: [{ name: "robots", content: "noindex" }] };
     const url = "https://emting.life/episodes/" + encodeURIComponent(ep.id);
-    const title = ep.title + "｜E 人 I 碎念";
-    const description = Array.from(ep.description || ep.title)
-      .slice(0, 150)
-      .join("");
+    const custom = ep.id === callback.id;
+    const title = (custom ? callback.title : ep.title) + "｜E 人 I 碎念";
+    const description = custom
+      ? callback.description
+      : Array.from(ep.description || ep.title)
+          .slice(0, 150)
+          .join("");
     const image = coverUrl(coverTopic(ep) ?? "studio");
     return {
       meta: podcastMeta(title, description, url, image),
@@ -36,6 +40,7 @@ export const Route = createFileRoute("/episodes/$episodeId")({
             "@context": "https://schema.org",
             "@type": "PodcastEpisode",
             name: ep.title,
+            alternateName: custom ? callback.title : undefined,
             url,
             description,
             image,

@@ -1,6 +1,6 @@
 import { detectInternalContamination } from "./contamination";
 import { readingCopy } from "./reading-copy.server";
-import { companion, readerBlocks } from "./editorial";
+import { companion, readerBlocks, readerEdition, isCallbackPost } from "./editorial";
 import { latestUpdatesBy } from "./sitemap";
 import { createServerFn } from "@tanstack/react-start";
 import snapshotJson from "@/content/blog/snapshot.json";
@@ -48,7 +48,14 @@ function picksForIndex(posts: Post[], limit: number) {
   }
   return picks;
 }
-const snapshot = snapshotJson as unknown as BlogSnapshot;
+const raw = snapshotJson as unknown as BlogSnapshot;
+const snapshot = { ...raw, posts: raw.posts.map(readerEdition) };
+export function callbackReadings() {
+  const now = new Date();
+  return snapshot.posts
+    .filter((p) => isCallbackPost(p.id) && isPublic(p, now) && indexable(p))
+    .map(toSummary);
+}
 
 /**
  * 所有通過發布閘門的文章，新到舊。
@@ -129,7 +136,14 @@ export const getPostPage = createServerFn({ method: "GET" })
       summary,
       toc: tableOfContents(blocks),
       ...adjacentPosts(navigation, path),
-      related: relatedPosts(navigation, summary),
+      related: relatedPosts(
+        isCallbackPost(post.id)
+          ? [...navigation].sort(
+              (a, b) => Number(isCallbackPost(b.id)) - Number(isCallbackPost(a.id)),
+            )
+          : navigation,
+        summary,
+      ),
     };
   });
 

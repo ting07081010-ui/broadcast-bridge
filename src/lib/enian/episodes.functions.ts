@@ -1,3 +1,4 @@
+import { callback } from "@/lib/enian/callback";
 import { cachedFeed, fetchFeed, episodeExcerpt } from "./feed";
 import { createServerFn } from "@tanstack/react-start";
 import { setResponseHeaders } from "@tanstack/react-start/server";
@@ -158,10 +159,16 @@ export const getEpisode = createServerFn({ method: "GET" })
     const { episodes, source, stale } = await catalogue();
     const episode = episodes.find((e) => e.id === data);
     const topic = episode && coverTopic(episode);
-    const reading = topic
-      ? await import("../blog/posts.functions")
-          .then((m) => m.companionFor(topic))
-          .catch(() => undefined)
-      : undefined;
-    return { episode, source, stale, reading };
+    const readings =
+      episode?.id === callback.id
+        ? await import("../blog/posts.functions").then((m) => m.callbackReadings())
+        : topic
+          ? await import("../blog/posts.functions")
+              .then((m) => {
+                const post = m.companionFor(topic);
+                return post ? [post] : [];
+              })
+              .catch(() => [])
+          : [];
+    return { episode, source, stale, readings };
   });

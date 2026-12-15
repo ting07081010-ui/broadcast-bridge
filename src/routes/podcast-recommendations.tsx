@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import PodcastRecommendations from "@/components/enian/PodcastRecommendations";
 import { podcastMeta } from "@/lib/enian/share";
 
-const SEO_TITLE = "Podcast 推薦｜科技、信仰、家庭類中文節目策展｜E 人 I 碎念";
+const SEO_TITLE = "中文 Podcast 推薦｜科技、家庭、信仰與社會對談｜E 人 I 碎念";
 const SEO_DESC =
-  "主持人 Emmanuel 私藏 Podcast 推薦清單：科技資安、家庭教養、基督信仰、社會觀察四大類，每則附原創短評，幫你找到下一個值得訂閱的中文 Podcast。";
+  "從曼報到親子天下，依科技與商業、家庭與教養、信仰與生活、社會與對談找節目。每則附節目簡介、選聽建議與來源連結。";
 const SITE_URL = "https://emting.life";
 const PAGE_URL = `${SITE_URL}/podcast-recommendations`;
 

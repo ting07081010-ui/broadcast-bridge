@@ -19,7 +19,10 @@ const applySecurityHeaders = createServerFn({ method: "GET" }).handler(async () 
   setResponseHeader("x-content-type-options", "nosniff");
   setResponseHeader("x-frame-options", "SAMEORIGIN");
   setResponseHeader("referrer-policy", "strict-origin-when-cross-origin");
-  setResponseHeader("permissions-policy", "camera=(), microphone=(), geolocation=(), interest-cohort=()");
+  setResponseHeader(
+    "permissions-policy",
+    "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+  );
   return null;
 });
 

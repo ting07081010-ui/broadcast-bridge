@@ -66,3 +66,55 @@ export function repeatsIntro(post: Post) {
       .trim() === post.excerpt.trim()
   );
 }
+
+// Bind local copy to reviewed CMS revisions. A newer sync takes precedence.
+const revisions = new Map([
+  [
+    "40aebb8a-c86a-81ea-abaa-e15c0f604218",
+    {
+      version: "2026-11-17T05:36:00.000Z",
+      title: "家人遇上愛情詐騙怎麼辦？從「殺豬盤」看懂信任陷阱",
+      excerpt:
+        "從每天的問候到邀約投資，騙子如何一步步取得信任？當家人準備匯款，先放下責備，陪他一起核對對方的身分與金流。",
+    },
+  ],
+  [
+    "41febb8a-c86a-819c-afc4-d98d065c9aba",
+    {
+      version: "2026-11-28T05:30:00.000Z",
+      title: "熟人開口就能照辦嗎？職場社交工程的五個警訊",
+      excerpt:
+        "從 Megaspeed 晶片調查談人際信任與組織風險。遇到熟人引薦、要求保密或跳過流程，如何分開確認對方的身分與授權？",
+    },
+  ],
+]);
+export function isCallbackPost(id: string) {
+  return revisions.has(id);
+}
+export function readerEdition(post: Post): Post {
+  const edit = revisions.get(post.id);
+  if (
+    !edit ||
+    post.source !== "notion" ||
+    edit.version !== post.updatedAt ||
+    detectInternalContamination(post).contaminated
+  )
+    return post;
+  const first = post.blocks[0];
+  const blocks =
+    first?.type === "heading" && readerBlocks(post).anchor
+      ? [
+          { ...first, inlines: [{ text: edit.title }] }, // The duplicate H2 is omitted by readerBlocks. Its direct children now follow the page H1.
+          ...post.blocks
+            .slice(1)
+            .map((block) => (block.type === "heading" ? { ...block, level: 2 as const } : block)),
+        ]
+      : post.blocks;
+  return {
+    ...post,
+    blocks,
+    title: edit.title,
+    excerpt: edit.excerpt,
+    updatedAt: "2026-12-15T11:00:00.000Z",
+  };
+}

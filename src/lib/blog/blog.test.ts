@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readShelf, updateEntry, progressAt } from "./shelf.ts";
-import { editorial, companion, readerBlocks, repeatsIntro } from "./editorial.ts";
+import { readerEdition, editorial, companion, readerBlocks, repeatsIntro } from "./editorial.ts";
 
 import { BlockError, convertBlocks, pageToPost } from "./notion.ts";
 import type { NotionBlock, NotionPage, NotionRichText } from "./notion.ts";
@@ -1027,4 +1027,35 @@ test("閱讀百分比按正文與可視區計算，忽略短文和頁首", () =>
   assert.equal(progressAt(-1200, 3200, 800), 0.5);
   assert.equal(progressAt(-2500, 3200, 800), 1);
   assert.equal(progressAt(-300, 1100, 800), 0);
+});
+
+test("回撥選讀只改核對過的版本，保留標題錨點並讓新版優先", () => {
+  const original: Post = {
+    ...basePost,
+    id: "40aebb8a-c86a-81ea-abaa-e15c0f604218",
+    updatedAt: "2026-11-17T05:36:00.000Z",
+    blocks: [
+      { type: "heading", level: 2, id: "old", inlines: [{ text: basePost.title }] },
+      ...basePost.blocks,
+    ],
+  };
+  const revised = readerEdition(original);
+  assert.match(revised.title, /愛情詐騙/);
+  assert.equal(revised.slug, original.slug);
+  assert.equal(original.title, basePost.title);
+  assert.deepEqual(readerBlocks(revised), { anchor: "old", blocks: basePost.blocks });
+  const subheading = {
+    type: "heading",
+    level: 3,
+    id: "section",
+    inlines: [{ text: "練習" }],
+  } as const;
+  const nested = readerEdition({
+    ...original,
+    blocks: [...original.blocks, { ...subheading, inlines: [...subheading.inlines] }],
+  });
+  assert.deepEqual(readerBlocks(nested).blocks.at(-1), { ...subheading, level: 2 });
+  const newer = { ...original, updatedAt: "2026-12-16T00:00:00Z" };
+  assert.equal(readerEdition(newer), newer);
+  assert.equal(readerEdition(basePost), basePost);
 });

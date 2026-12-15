@@ -1,3 +1,5 @@
+import { callback } from "@/lib/enian/callback";
+import { isCallbackPost } from "@/lib/blog/editorial";
 import { ReadingActions } from "./ReadingShelf";
 import { useRef } from "react";
 import { Link } from "@tanstack/react-router";
@@ -167,7 +169,22 @@ export default function PostPage({
 
           {/* 文末：相關集數 → 前後篇 → 訂閱，依層級排開；沒有資料的區塊直接不出現 */}
           <footer className="mt-14">
-            {!post.episode && <ListenAlong topic={post.topic} />}
+            {!post.episode &&
+              (isCallbackPost(post.id) ? (
+                <Link
+                  className="my-6 flex items-start gap-3 rounded-xl border border-current p-5 text-ink-accent"
+                  to="/episodes/$episodeId"
+                  params={{ episodeId: callback.id }}
+                >
+                  <Headphones aria-hidden="true" className="mt-1 h-5 w-5 shrink-0" />
+                  <span>
+                    搭配收聽<strong className="mt-1 block">{callback.title}</strong>
+                    練習回撥家人，或核對主管的緊急匯款要求。
+                  </span>
+                </Link>
+              ) : (
+                <ListenAlong topic={post.topic} />
+              ))}
             {post.episode && (
               <a
                 href={post.episode.url}

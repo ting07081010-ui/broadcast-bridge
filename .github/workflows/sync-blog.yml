@@ -18,9 +18,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Prefer a repo-scoped publishing token when available. Pull requests created only
+          # by github-actions[bot] can leave the CI workflow stuck at action_required.
+          token: ${{ secrets.SYNC_PR_TOKEN || github.token }}
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+          cache: npm
       - name: Run sync
         id: sync
         env:
@@ -32,12 +37,30 @@ jobs:
           code=$?
           cat "$RUNNER_TEMP/sync-blog.log"
           echo "code=$code" >> "$GITHUB_OUTPUT"
+      - name: Check for content changes
+        id: changes
+        if: steps.sync.outputs.code == '0' || steps.sync.outputs.code == '2'
+        run: |
+          # syncedAt changes every run, so compare posts and media only
+          if git diff --quiet -I'"syncedAt"' -- src/content/blog public/blog/media && [ -z "$(git ls-files --others --exclude-standard public/blog/media)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Validate synced content
+        if: (steps.sync.outputs.code == '0' || steps.sync.outputs.code == '2') && steps.changes.outputs.changed == 'true'
+        run: |
+          npm ci
+          node --test src/lib/blog/blog.test.ts src/lib/enian/feed.test.ts src/lib/blog/contamination.test.ts src/lib/analytics/analytics.test.ts
+          npx tsc --noEmit
+          npm run lint
+          npm run build
       - name: Open a PR when content changed
         # 結束碼 2：先為已轉換的文章開 PR，再由下一步把工作標成失敗。
         # 結束碼 1：整批失敗，快照不提交。
-        if: steps.sync.outputs.code == '0' || steps.sync.outputs.code == '2'
+        if: (steps.sync.outputs.code == '0' || steps.sync.outputs.code == '2') && steps.changes.outputs.changed == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.SYNC_PR_TOKEN || github.token }}
           SYNC_CODE: ${{ steps.sync.outputs.code }}
         run: |
           # syncedAt changes every run, so compare posts and media only
@@ -76,6 +99,10 @@ jobs:
           body="$RUNNER_TEMP/pr-body.md"
           {
             echo "Automatic sync from the Notion CMS. Review the snapshot, then merge to publish."
+            echo
+            echo "## Validation"
+            echo
+            echo "Passed in this workflow before opening the PR: unit tests, TypeScript, ESLint, and the production build."
             if grep -q '^提醒' "$RUNNER_TEMP/sync-blog.log"; then
               echo
               echo "## Editorial review"

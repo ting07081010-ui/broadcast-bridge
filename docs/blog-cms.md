@@ -1,6 +1,6 @@
 # 每日碎念（/blog）內容發布說明
 
-> 狀態（2026-11-27）：排程已對真實 Notion 資料庫執行；內容轉換仍有單篇阻擋，須依同步紀錄審核。
+> 狀態（2026-12-17）：排程已對真實 Notion 資料庫執行；內容 PR 仍需人工審核後合併，正式站才會更新。
 > 規劃來源：Notion「emting.life 每日部落格｜頁面規劃與美感規格（2026-10-05）」。
 
 ## 內容怎麼進到網站
@@ -32,6 +32,13 @@ NOTION_TOKEN=... NOTION_BLOG_DATABASE_ID=... node scripts/sync-blog.ts
 - 新快照與現有同步 PR 的文章和圖片完全相同時，不重複建立 PR；不同內容仍另開 PR，既有審核分支不會被改寫。
 - 排程同步若結束碼為 2，仍會為已轉換的內容開 PR，並在內文列出被阻擋的文章；工作最後標成失敗，讓阻擋維持可見。結束碼 1（整批失敗）不開 PR，也不覆寫快照。
 
+## GitHub Actions 驗證與發布權杖
+
+- 內容快照產生後，同步工作會先安裝依賴並執行單元測試、TypeScript、ESLint 與正式 build；任何一步失敗就不會建立內容 PR。
+- 建議在 repo secrets 設定 `SYNC_PR_TOKEN`，使用只授權此 repo 的 fine-grained personal access token，權限為 Contents: Read and write、Pull requests: Read and write。這會讓內容 PR 由受信任帳號建立，避免 `github-actions[bot]` 建立的 PR 讓 Verify CI 停在 `action_required`。
+- 未設定 `SYNC_PR_TOKEN` 時同步仍會運作並回到 `github.token`，但內容 PR 的 GitHub Actions CI 可能需要人工批准才會開始；這是 GitHub 對 bot PR 的安全限制，不是 Notion 同步失敗。
+- 無論使用哪種 token，內容 PR 都必須由人工審核後合併；同步工作不自動發布。
+
 ## 污染判定與索引
 
 `src/lib/blog/contamination.ts` 由同步、單篇頁、sitemap 與 `/blog` 結構化資料共用。標題、摘要或正文命中以下任一強特徵即標記：
@@ -43,7 +50,7 @@ NOTION_TOKEN=... NOTION_BLOG_DATABASE_ID=... node scripts/sync-blog.ts
 
 `draft-` 開頭的 slug 只列為輔助訊號。單獨的 prompt 或 hashtag 不觸發。命中的公開文章保留原始快照、HTTP 200、封存搜尋及單獨週索引。已核對區塊範圍的文章會呈現[閱讀版](midnight/s6/README.md)，原文區塊變動時舊設定失效，需重查製作附錄。午夜廣播室分支的首頁、專欄及相關推薦會略過命中的文章，單篇頁加上 `noindex, nofollow`，並自 sitemap 的文章網址及 `/blog` 的最新文章 ItemList 排除。可依同步 PR 警示回到 Notion 修正文案。修正後若已無強特徵，快照更新後就會恢復索引。
 
-## Notion 資料庫欄位（提案，尚未建立）
+## Notion 資料庫欄位
 
 | 欄位        | 型別           | 說明                                       |
 | ----------- | -------------- | ------------------------------------------ |

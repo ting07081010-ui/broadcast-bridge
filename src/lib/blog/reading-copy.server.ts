@@ -8,8 +8,8 @@ type Copy = { post: Post; notice?: string };
 const byPath: Record<string, Edit> = edits;
 
 // This is a display projection. Publication and indexability always use the source post.
-export function readingCopy(post: Post): Copy {
-  const edit = byPath[postPath(post)];
+export function readingCopy(post: Post, editsByPath: Record<string, Edit> = byPath): Copy {
+  const edit = editsByPath[postPath(post)];
   if (post.source !== "notion" || !edit) return { post };
   const digest = createHash("sha256").update(JSON.stringify(post.blocks)).digest("hex");
   if (digest !== edit.sha256) return { post };

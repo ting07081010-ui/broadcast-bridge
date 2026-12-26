@@ -1,6 +1,1513 @@
 {
-  "syncedAt": "2026-12-17T12:32:19.532Z",
+  "syncedAt": "2026-12-26T01:28:08.826Z",
   "posts": [
+    {
+      "id": "441ebb8a-c86a-81cc-a8ae-e215e548ac4f",
+      "title": "越急著叫人冷靜，越難把話說清楚？Chela Cottrell 談高壓下的傾聽與帶人",
+      "slug": "chela-cottrell-crisis-listening-leadership-441ebb8a",
+      "date": "2026-12-25",
+      "topic": "work",
+      "status": "Published",
+      "publishedAt": "2026-12-25",
+      "updatedAt": "2026-12-25T09:05:00.000Z",
+      "excerpt": "前 911 緊急調度員 Chela Cottrell 談高壓對話裡的語氣與傾聽，以及主管如何從道歉開始，把團隊的自主空間和界線說清楚。",
+      "episode": {
+        "url": "https://www.youtube.com/watch?v=bFIR7s_TNzI"
+      },
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "不急著把音量拉高"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "同事在會議上越講越急，或客戶在電話裡大聲抱怨時，我們很容易跟著提高音量，或急著說「你先冷靜」。但那一刻，對方未必聽得進解釋。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "曾任美國 911 緊急調度員的 Chela Cottrell，在賽蒙・西奈克的"
+            },
+            {
+              "text": "《A Bit of Optimism》訪談",
+              "href": "https://www.youtube.com/watch?v=bFIR7s_TNzI"
+            },
+            {
+              "text": "裡說，如果對方在電話中大吼、情況又不需要立即援助，她有時會先安靜聽。等對方問她還在不在，她會讓對方知道自己一直都在，可以等他準備好再談。這是她在特定情境下的做法。若有人受傷、受到威脅或需要緊急援助，不要等對方冷靜才求助或採取必要行動。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "語氣平穩，不等於漠不關心"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "調度員看不見現場，求助的人也看不到調度員，只能從聲音聽出對方在做什麼。Cottrell 說，對她而言，語氣、用字和聲調是維持通話秩序的工具。她回憶，有次一位母親在通話中問她為什麼不害怕。她把注意力放在眼前要做的事，先幫對方找出下一步。這是她自述的一通電話，不代表所有求助者都會以同一種方式理解平穩的語氣。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "主管可以先道歉，再把權限說清楚"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "Cottrell 說，剛帶團隊時，她怕自己辜負同事，反而把事情盯得太緊。聽了 Brené Brown 的《Dare to Lead》後，她向團隊道歉，問大家願不願意讓她重新開始。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "她也把授權的界線比作「四面牆」：政策、程序、安全、倫理。界線裡，成員可以用自己的方式做；如果發現事情超出了界線，就儘早說，好讓主管一起處理。這樣的授權並不是叫大家自己猜哪些事能做，而是先把不能跨過的界線說清楚。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "沒被看見的工作，也值得記上一筆"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "訪談中，Cottrell 舉了寫完工作報告、核對工時表這類很少得到掌聲的例子。她說，有時可以給自己一顆金星，承認今天有一件事做得好。這個做法不是拿來取代主管的回饋，而是不用等別人看見，自己也能說出什麼事有做扎實。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "交代清楚的，也包括資料怎麼用"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "兩人談到自動車牌辨識時，除了用途，也問誰能存取資料、保存多久，以及採用廠商服務後，權責如何分配。這類資料治理問題提醒我們：說明工具能做什麼，不能取代說明誰能使用資料、用到哪裡為止。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "兩個可以試試的職場練習"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            {
+              "inlines": [
+                {
+                  "text": "在安全、不必立刻應對的談話裡，等對方把一句話說完，再以平穩的語氣回應。重點是讓對方知道你在聽，不是計算沉默了幾秒，也不是放任威脅或辱罵。"
+                }
+              ]
+            },
+            {
+              "inlines": [
+                {
+                  "text": "下班前回想一件做扎實的工作，再想想今天怎麼對待一起工作的人。若有件值得肯定的事，記在自己的行事曆上即可，不必等到有人頒獎。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "結語"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "情緒升高時，先聽清楚對方在說什麼；帶團隊時，先把哪些事能自主決定、哪些事要及早回報講明白。冷靜不是吞下所有情緒，而是讓大家知道下一步能怎麼做。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "參考來源"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            {
+              "inlines": [
+                {
+                  "text": "原始節目：What Crisis Response Teaches Us About Leading People",
+                  "href": "https://www.youtube.com/watch?v=bFIR7s_TNzI"
+                }
+              ]
+            },
+            {
+              "inlines": [
+                {
+                  "text": "Simon Sinek 官方 Podcast",
+                  "href": "https://simonsinek.com/podcast"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "source": "notion"
+    },
+    {
+      "id": "440ebb8a-c86a-81d4-81d8-ccd4c62e1343",
+      "title": "爭贏了，然後呢？Jefferson Fisher 談怎麼把難開口的話說清楚",
+      "slug": "jefferson-fisher-hard-conversations-440ebb8a",
+      "date": "2026-12-25",
+      "topic": "family",
+      "status": "Published",
+      "publishedAt": "2026-12-25",
+      "updatedAt": "2026-12-25T09:05:00.000Z",
+      "excerpt": "訴訟律師 Jefferson Fisher 談爭贏的代價、如何讓對方有時間失望，以及在難談的對話裡先把話聽完。",
+      "episode": {
+        "url": "https://www.youtube.com/watch?v=MCsFfS5dU7w"
+      },
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "法庭有終點，關係還有下一次見面"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "和家人吵架，或跟同事爭一個做法時，有時我們很想補上最後一句，好讓對方無話可說。可即使這句話真的讓對方閉嘴，事情也不一定比較容易解決。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "訴訟律師、"
+            },
+            {
+              "text": "《The Next Conversation》",
+              "href": "https://www.jeffersonfisher.com/book"
+            },
+            {
+              "text": "作者傑佛遜・費雪（Jefferson Fisher）在賽蒙・西奈克的"
+            },
+            {
+              "text": "《A Bit of Optimism》專訪",
+              "href": "https://www.youtube.com/watch?v=MCsFfS5dU7w"
+            },
+            {
+              "text": "裡談到，爭贏可能換來怨氣，也可能只是讓下次見面更尷尬。兩人用訴訟來對照長期關係：案件可以結束，但家人或同事還會再見面。與其只問「誰說得對」，不如也問「說完之後，這件事還能不能談下去？」"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "說出實話，也讓對方有時間失望"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "費雪回憶，自己年輕時不敢把一件事說出口，怕對方會失望。他父親的回應是：對方可能真的會失望，你得讓他有失望的空間。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "這不等於可以把話說得尖銳，也不是叫人不顧風險就開口。若情況適合談，可以把要說的事講清楚、聽對方回應，不必急著要求對方立刻理解或接受。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "先聽完，不急著證明自己"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "費雪說，他常以《雅各書》裡快快聽、慢慢說、慢慢動怒的提醒來看待溝通。對話不只靠說對的話，也需要讓對方知道自己被聽見。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "費雪也說，早期拍過一支沒人看的影片，後來在停車場的車裡拍短片，後座還放著孩子的吸管杯和安全座椅。這是他的創作經歷，不表示低點閱或放下包裝就一定會帶來成功；但做內容時，可以把心思先放回眼前這個人用不用得上，而不是只想表現得好不好看。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "兩個日常小練習"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            {
+              "inlines": [
+                {
+                  "text": "想反駁時，先停一拍。問自己：我下一句是要澄清哪件事，還是只想搶最後一句？等對方把話說完，再說出自己在意的重點。這不是要你吞下不同意見。"
+                }
+              ]
+            },
+            {
+              "inlines": [
+                {
+                  "text": "找個機會替朋友高興。如果朋友最近完成了一件在意的事，可以把祝福說具體一點，讓對方知道你有留意到他的努力。這是本文的練習，不是用來評斷誰才算真朋友的標準。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "結語"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "難談的話，還是得談。下次想搶最後一句時，不妨先想：如果明天還要和這個人見面，我希望他聽懂的是什麼？"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "參考來源"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            {
+              "inlines": [
+                {
+                  "text": "原始節目：The Mindset Shift That Makes Hard Conversations Easier",
+                  "href": "https://www.youtube.com/watch?v=MCsFfS5dU7w"
+                }
+              ]
+            },
+            {
+              "inlines": [
+                {
+                  "text": "Jefferson Fisher 官方著作",
+                  "href": "https://www.jeffersonfisher.com/book"
+                }
+              ]
+            },
+            {
+              "inlines": [
+                {
+                  "text": "訪談轉錄（第三方）",
+                  "href": "https://spoken.md/episode/the-real-reason-we-put-off-hard-conversations-1000803745343"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "source": "notion"
+    },
+    {
+      "id": "43febb8a-c86a-8181-a8b9-f958c7fb1adb",
+      "title": "不必等自己變好，才願意被愛：麥克・施密茲神父談接納與憐憫",
+      "slug": "father-mike-schmitz-mercy-43febb8a",
+      "date": "2026-12-25",
+      "topic": "spirit",
+      "status": "Published",
+      "publishedAt": "2026-12-25",
+      "updatedAt": "2026-12-25T09:05:00.000Z",
+      "excerpt": "麥克・施密茲神父與 Theo Von 從菜單和廚房聊起，談被欽佩與被愛的差別，以及如何在還沒把一切整理好之前接受關心。",
+      "episode": {
+        "url": "https://www.youtube.com/watch?v=6Soz5BFPEvU"
+      },
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "當「我怎麼還沒原諒自己」也成了壓力"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "犯了錯，我們有時急著告訴自己「放下吧」，心裡卻還是過不去。過了一陣子，又開始責怪自己：怎麼連放下都做不到？"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "麥克・施密茲神父在 "
+            },
+            {
+              "text": "Theo Von 的《This Past Weekend》第 700 集",
+              "href": "https://www.youtube.com/watch?v=6Soz5BFPEvU"
+            },
+            {
+              "text": "談起自己的經驗。他仍認為人可以學習放下、原諒自己，但對他而言，承認需要耶穌的寬恕，讓他不必把所有事都靠自己扛。這是他的信仰經驗，不是說自我原諒沒有價值，也不是要用信仰取代心理照護。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "你想讓人看見菜單，還是走進廚房？"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "對談中有個比喻：被欽佩，像把整理好的菜單遞出去；讓人更靠近，則像請對方走進廚房，看到還沒洗的碗和沒收拾的桌面。把好的一面給人看沒什麼不對。只是有時候，我們太想先把一切整理好，反而遲遲不敢讓信任的人知道自己正在為什麼事煩惱。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "愛有時只是願意把注意力留給對方"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "神父轉述他對 C. S. 路易斯的理解：在信仰裡，人不必排隊爭取上帝的注意。說到日常相處，他也把祈禱與愛連在一起：有時能做的事很簡單，就是留一點時間，聽眼前這個人把話說完。手機當然有用，只是當談話還沒結束，注意力已經跑到下一則通知，對方也可能感覺得到。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "想逃開時，先問自己正在經歷什麼"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "談到反覆逃避的習慣，神父提起他聽過的一段關於《Unwanted》作者 Jay Stringer 的對談，並回頭問自己：我是不是過著一種讓自己很想逃開的生活？他也提到 HALT，也就是餓了、生氣、孤單、累了。這幾個詞可以提醒自己停一下、觀察此刻是什麼狀態，不能用來診斷成癮，也不保證衝動會減輕。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "憐憫不是表現好的獎品"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "談到憐憫，神父說，承認自己需要寬恕和幫助，並不會讓人失去接受憐憫的資格。他提出一個信仰上的問題：你願意讓上帝愛此刻的你嗎？不是等脾氣更好或把壞習慣全改掉以後。這個問題不是叫人免去自己該負的責任，而是不用先把自己證明成一個夠好的人，才肯接受幫助。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "兩個可以試試的小練習"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            {
+              "inlines": [
+                {
+                  "text": "下次發現自己又開始無意識地滑手機，先停一下：此刻是餓、生氣、孤單，還是太累？也可能都不是。這只是一個觀察自己的辦法，不是測驗。"
+                }
+              ]
+            },
+            {
+              "inlines": [
+                {
+                  "text": "如果身邊有值得信任的人，可以挑一件願意分享、還沒解決的小事。不必把故事講得很完整，也不用說出不想說的細節。也許只是一句：「我最近有點卡住，想找個人說說。」"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "結語"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "想把事情做好，跟願意在沒做好的時候接受關心，並不衝突。不必等到廚房全收乾淨，才決定要不要開那扇門。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "參考來源"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            {
+              "inlines": [
+                {
+                  "text": "原始節目：This Past Weekend，Father Mike Schmitz",
+                  "href": "https://www.youtube.com/watch?v=6Soz5BFPEvU"
+                }
+              ]
+            },
+            {
+              "inlines": [
+                {
+                  "text": "節目頁面",
+                  "href": "https://podcasts.apple.com/tw/podcast/father-mike-schmitz/id1190981360?i=1000806500701"
+                }
+              ]
+            },
+            {
+              "inlines": [
+                {
+                  "text": "訪談轉錄（第三方）",
+                  "href": "https://podcasts.happyscribe.com/this-past-weekend-w-theo-von/700-father-mike-schmitz"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "source": "notion"
+    },
+    {
+      "id": "43eebb8a-c86a-8160-8245-d4e4b25809bc",
+      "title": "心情不好就想滑手機？Arthur Brooks 的三個無手機時段",
+      "slug": "arthur-brooks-phone-free-moments-43eebb8a",
+      "date": "2026-12-25",
+      "topic": "mood",
+      "status": "Published",
+      "publishedAt": "2026-12-25",
+      "updatedAt": "2026-12-25T09:05:00.000Z",
+      "excerpt": "Arthur Brooks 談一時的好心情與幸福有什麼不同，並建議把起床後、吃飯時和睡前留成無手機時段。六週是觀察期，不是效果保證。",
+      "episode": {
+        "url": "https://www.youtube.com/watch?v=t9mjxFqGMSo"
+      },
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "不急著把每一刻都變得好受"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "早上醒來覺得悶，手還沒伸出棉被，就先摸到手機。滑一下未必有什麼不好，但如果每次一無聊就想找點東西填滿，那些沒被安排的時間，也很容易跟著消失。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "Arthur Brooks 在 "
+            },
+            {
+              "text": "Theo Von 的《This Past Weekend #695》專訪",
+              "href": "https://www.youtube.com/watch?v=t9mjxFqGMSo"
+            },
+            {
+              "text": "裡，用感恩節的烤火雞打比方：聞到香味，知道有大餐，但光聞香味不等於吃過一餐。在他看來，好心情可以是幸福的線索，卻不是衡量生活的全部。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "Brooks 所說的三種「幸福營養素」"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            {
+              "inlines": [
+                {
+                  "text": "享受：Brooks 區分一時的愉悅和事後還會想起的享受。比如，一頓飯可以很好吃；跟在乎的人吃、聊了些值得記住的事，又是另一層感受。這是他的比喻，不表示自己吃飯或獨處就不能享受。"
+                }
+              ]
+            },
+            {
+              "inlines": [
+                {
+                  "text": "滿足感：在他的框架裡，這是付出努力後完成一件事的感受。事情有點難，不一定代表方法不對；也不是越辛苦就一定越有價值。"
+                }
+              ]
+            },
+            {
+              "inlines": [
+                {
+                  "text": "意義：有些事即使今天沒讓你心情變好，你還是願意做，因為知道它對自己或別人重要。這也是他建議留一點安靜時間思考的原因。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "想少滑一點，為什麼不見得那麼簡單？"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "Brooks 把社群媒體比作「社交生活的垃圾食物」。他也說它有用，擔心的是它占了原本可以和人相處的時間。線上分享能讓朋友知道你近況，卻未必能取代一整場彼此專心的談話。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "節目也提到"
+            },
+            {
+              "text": "一項經濟學研究",
+              "href": "https://www.nber.org/papers/w31771"
+            },
+            {
+              "text": "。研究者以大學生為對象，發現把其他人仍然使用平台的影響考慮進去後，不少 Instagram 或 TikTok 的活躍使用者寧願平台不存在。這不是說所有年輕人都想退出，也沒有證明停用會讓人更快樂。它提醒我們，如果朋友都在同一個地方聯絡，自己先離開的成本，和大家一起不用，並不一樣。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "兩個可以試試的練習"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            {
+              "inlines": [
+                {
+                  "text": "留出三個無手機時段。Brooks 建議：起床後第一小時、吃飯時、睡前最後一小時，先把手機擱在一旁。他在節目裡用六週來談這個練習，可以把它當作觀察生活變化的一段時間，不是 42 天就能改造大腦的保證。需要接重要電話或照顧家人時，按自己的情況調整，不必追求一分鐘都不碰。"
+                }
+              ]
+            },
+            {
+              "inlines": [
+                {
+                  "text": "留時間想兩個問題。Brooks 在訪談中問：「你為什麼活著？」以及「有什麼值得你付出一生？」第二題在此採意譯，重點是你願意長期為什麼價值、人或承諾投入心力，不必急著找到一個漂亮答案。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "結語"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "下次手伸向手機前，不妨先想：我是真的想看點什麼，還是只是不想空下來？不用把所有螢幕時間都算成浪費。先留住一頓飯、一段早晨，看看那些原本差點被滑過的時間，你想拿來做什麼。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "參考來源"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            {
+              "inlines": [
+                {
+                  "text": "原始節目：This Past Weekend，Arthur Brooks",
+                  "href": "https://www.youtube.com/watch?v=t9mjxFqGMSo"
+                }
+              ]
+            },
+            {
+              "inlines": [
+                {
+                  "text": "訪談轉錄（第三方）",
+                  "href": "https://bringnoise.com/s/this-past-weekend-w-theo-von/e/this-past-weekend-w-theo-von-695/transcript"
+                }
+              ]
+            },
+            {
+              "inlines": [
+                {
+                  "text": "NBER：When Product Markets Become Collective Traps",
+                  "href": "https://www.nber.org/papers/w31771"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "source": "notion"
+    },
+    {
+      "id": "43debb8a-c86a-819c-8640-ec3a94b91395",
+      "title": "為什麼一次壞經驗就能讓你改變主意？Charan Ranganath 談人腦與 AI 的記憶差別",
+      "slug": "charan-ranganath-memory-ai-43debb8a",
+      "date": "2026-12-25",
+      "topic": "body",
+      "status": "Published",
+      "publishedAt": "2026-12-25",
+      "updatedAt": "2026-12-25T09:05:00.000Z",
+      "excerpt": "神經科學家 Charan Ranganath 用一次餐廳踩雷，說明情節記憶怎麼改變我們的判斷，也談到人腦與 AI 的比喻、健康老化和睡眠。",
+      "episode": {
+        "url": "https://www.youtube.com/watch?v=zzIsNmAwJr4"
+      },
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "常去的餐廳，一次踩雷就不想再去"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "一家餐廳你吃過很多次，印象一直不錯。一天你發現它換了經營者，吃完這頓卻不想再回去。以前的好印象並沒有消失，只是這次經驗讓你重新判斷：這家店已經跟我記得的不一樣了。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "加州大學戴維斯分校心理學與神經科學教授 Charan Ranganath 在 "
+            },
+            {
+              "text": "Talks at Google 的《Why We Remember》對談",
+              "href": "https://www.youtube.com/watch?v=zzIsNmAwJr4"
+            },
+            {
+              "text": "中，用這個例子解釋：記憶不只用來回答過去發生了什麼，也能幫我們決定下一步怎麼做。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "1. 大卡車與跑車，比的是不同本領"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "Ranganath 把大型語言模型比作大卡車，把人腦比作容易轉彎的跑車。前者的比喻著重在能運用大量資料，後者著重在能用一次具體經驗調整判斷。他拿餐廳舉例，不是說人永遠比 AI 學得快，也不是說一次壞經驗就一定比過去的好經驗更可靠。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "2. 知道一件事，跟記得自己經歷過什麼，不一樣"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "知道那家店賣什麼，是關於世界的知識，屬於語意記憶。記得某天在店裡坐在哪張桌子、發現菜單換了，則是帶有時間和地點的情節記憶。這種區分有助於理解人類的記憶，不代表所有 AI 系統都無法記錄事件的時間或地點。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "3. 年紀變了，經驗仍然能派上用場"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "Ranganath 不贊成把年齡帶來的記憶變化一概說成衰退。他說，在健康老化的情況下，記住特定經歷的能力可能改變，已累積的知識仍可能維持得不錯。對他來說，這也提醒我們，長輩能分享的不只是事情經過，更包括他們怎麼判斷。這是他看待老化的角度，不表示老化的生物目的就是傳承智慧。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "4. 留意當下，也給新經驗一點時間"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "一種熟悉的氣味或一首歌，有時會把你帶回某段經歷。Ranganath 也談到，睡眠與記憶的鞏固有關。這不表示睡一覺就會得到答案，也不是靠特定睡法預防失智的建議。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "兩個日常小練習"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            {
+              "inlines": [
+                {
+                  "text": "選一個你想記住的片刻，例如和家人吃一頓飯。先把手機放下，留意一道菜的氣味，或當時說了一句什麼話。不需要全記，只留意自己在意的一兩個細節。"
+                }
+              ]
+            },
+            {
+              "inlines": [
+                {
+                  "text": "如果剛學完一件事，不必為了背熟它硬熬夜。有機會時，也可以問一位長輩或資深同事：「你遇過類似的事嗎？當時怎麼決定下一步？」"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "結語"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "這場對談最值得帶走的，不是人腦和 AI 誰贏，而是同一份資訊，和自己經歷過一次，可能帶出不同的判斷。下次舊經驗和眼前情況不一致時，不妨先問：有什麼真的變了？"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "參考來源"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            {
+              "inlines": [
+                {
+                  "text": "Talks at Google：Why We Remember（官方節目頁）",
+                  "href": "https://talksatgoogle.libsyn.com/ep436-charan-ranganath-why-we-remember"
+                }
+              ]
+            },
+            {
+              "inlines": [
+                {
+                  "text": "UC Davis：The Nuances of Memory",
+                  "href": "https://d7-to-d8.ucdavis.edu/blog/nuances-memory-charan-ranganath"
+                }
+              ]
+            },
+            {
+              "inlines": [
+                {
+                  "text": "UC Davis Dynamic Memory Lab：研究者資料",
+                  "href": "https://dml.ucdavis.edu/people/charan-ranganath"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "source": "notion"
+    },
+    {
+      "id": "43bebb8a-c86a-810a-8c2e-e1259a290051",
+      "title": "成名打開了哪些門，又關上了哪些門？Riley Green 談巡演、約會與回家",
+      "slug": "riley-green-fame-family-43bebb8a",
+      "date": "2026-12-25",
+      "topic": "society",
+      "status": "Published",
+      "publishedAt": "2026-12-25",
+      "updatedAt": "2026-12-25T09:05:00.000Z",
+      "excerpt": "鄉村歌手 Riley Green 談成名後很難自在出門、巡演如何拉開約會間隔，以及他為什麼珍惜回農場和家人相處的日子。",
+      "episode": {
+        "url": "https://www.youtube.com/watch?v=mVD4DCDh-hU"
+      },
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "當熟悉的日常不再自在"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "談到成功，我們常先想到多了哪些機會，較少想到哪些日常可能回不去了。鄉村歌手 Riley Green 在 "
+            },
+            {
+              "text": "Modern Wisdom #1188 專訪",
+              "href": "https://www.youtube.com/watch?v=mVD4DCDh-hU"
+            },
+            {
+              "text": "裡，就用一間熟悉的酒吧解釋這種落差。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "1. 成名後，少了自在出門的空間"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "Green 回顧成名後私人生活受到更多關注的處境。原本熟悉的場所，不一定還能像過去那樣自在聊天。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "Green 也說，以前和朋友出門胡鬧，是寫歌可以取材的生活。現在同樣的事可能立刻被拍上網，出門自然多了顧慮。上台前聽見觀眾喊自己的名字很不真實，所以他格外珍惜能回農場、和家人相處的日子。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "2. 約會最缺的，有時是下一次見面"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "Green 並不是不想安定下來。他說，巡演排滿了週末，就算約會順利，下次見面也可能是幾個月後。這是他個人的行程與經歷，並不是有野心的人都會遇到的時間差。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "另一個顧慮是私生活會被放大。剛見過面，還沒確定要不要交往，就可能被外界當成一段戀情；後來沒再見面，又被說成分手。對他來說，光是保留一點認識彼此的空間，就不容易。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "3. 忙著把握機會，也會想念有人一起經歷"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "Green 說，打電話回家時，有時很難把唱片合約或密集行程講得讓家人有感。可真正登台演出、去了沒想過自己會去的地方，一個人經歷又少了點光彩。朋友或父母有機會同行時，他也會從他們的反應，重新體會自己習以為常的事。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "除了巡演，他還要安排寫歌、錄音和其他工作。趁機會多的時候全力以赴，是他給自己的要求；但他也知道，這不必是永遠的行程表。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "4. 保留一個能暫時離開工作的地方"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "對 Green 來說，回到農場、和家人聊聊、開一開曳引機，能讓他暫時不再以巡演歌手的身分生活。他也談到希望未來留出更多時間給家庭和生活。這是對未來的想像，不是已排定的減場計畫。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "正在衝刺時，可以先試的兩件事"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            {
+              "inlines": [
+                {
+                  "text": "留一段不必交成果的時間。散步、煮飯、找老朋友聊聊都可以。按自己的行程留一段做得到的空檔；目的不是把休息也排成績效，而是保留一點工作以外的日常。"
+                }
+              ]
+            },
+            {
+              "inlines": [
+                {
+                  "text": "寫下什麼時候值得減速。可能是某個里程碑，也可能是發現行程已經長期擠掉你在意的人和事。還沒到減速的時候，也可以先邀一位家人或朋友參與你生活裡的一件小事，不必等到能分享大成果才聯絡。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "結語"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "Green 的例子讓人看見，事業往前走，沒必要把其他生活都留到以後再說。下一個機會來時，除了問它能打開哪扇門，也可以問：哪一扇，我想先留著不關？"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "參考來源"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            {
+              "inlines": [
+                {
+                  "text": "Modern Wisdom：原始節目列表",
+                  "href": "https://chriswillx.com/podcast/"
+                }
+              ]
+            },
+            {
+              "inlines": [
+                {
+                  "text": "訪談轉錄（第三方）",
+                  "href": "https://podcasts.happyscribe.com/modern-wisdom/why-ambitious-men-struggle-to-find-love-riley-green-live-performance-1188"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "source": "notion"
+    },
+    {
+      "id": "43aebb8a-c86a-81b1-b1cb-da095a872422",
+      "title": "不必一眼就認定「對的人」：Amy Chan 談約會火花、相處與九人約會練習",
+      "slug": "amy-chan-dating-connection-43aebb8a",
+      "date": "2026-12-25",
+      "topic": "family",
+      "status": "Published",
+      "publishedAt": "2026-12-25",
+      "updatedAt": "2026-12-25T09:05:00.000Z",
+      "excerpt": "Amy Chan 在《A Bit of Optimism》談第一次見面的火花、長期相處需要的能力，以及她如何用九人約會練習，讓客戶觀察自己真正看重什麼。",
+      "episode": {
+        "url": "https://www.youtube.com/watch?v=7Lpu0h0hqHw"
+      },
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "交友軟體選項滑不完，為什麼還是很難選？"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "滑了半天，好不容易約到一場咖啡，卻忍不住想：沒有火花，是不是就不用再見了？條件列得越清楚，這個問題不見得越好回答。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "關係教練 Amy Chan 在"
+            },
+            {
+              "text": "賽門・西奈克的《A Bit of Optimism》專訪",
+              "href": "https://www.youtube.com/watch?v=7Lpu0h0hqHw"
+            },
+            {
+              "text": "裡，把約會和相處分開來談。有人擅長聊天、帶動氣氛，能讓第一次見面很愉快。至於遇到分歧時願不願意聽、說清楚、一起想辦法，那要相處過才知道。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "從第一次見面到長期相處的五個觀察"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "1. 第一次見面的火花，不能替你判斷能不能長久相處"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "Chan 舉例，本來聊得不錯，第二次見面卻因對方穿夾腳拖，突然覺得踩雷；也有人把「只約喝咖啡」當成對方不夠用心。西奈克則分享，自己在線下聚會遇到人時，會被談吐和互動吸引，未必在意原本會在交友軟體上勾選的條件。第一印象可以參考，卻只告訴你當下的感受。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "2. 「夠好」不是將就，關係也不是光靠挑選"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "Chan 用「買了還能退」來比喻一直留著下一個選項的心態。一項照片選擇實驗也發現，有機會換照片的參與者，比不能換的人更不喜歡自己選的照片。那是對選擇滿意度的研究，不能直接當作伴侶關係的證據。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "Chan 的觀點是，遇到一個彼此合得來、都願意投入的人，不必等到確定對方完美才開始。從襪子總是丟在地上這類小摩擦，到真正遇到難關，關係的品質有一部分是兩人相處後才建立的。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "3. 自我照顧和逃避難談的話題，是兩回事"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "西奈克談到，當雙方都願意面對不舒服、把話說開，爭執有機會走向解決，而不是只爭誰對誰錯。這說的是安全、彼此尊重的關係裡難免有的尷尬、失望或分歧，不是要忍受威脅、控制或反覆越界。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "4. 在安全的關係裡，可以試著用新的方式回應舊情緒"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "Chan 用「情感校正經驗」來講這個過程：現在的一件小事，可能勾起早年被忽略的感受；但如果眼前的人值得信任，就有機會把不安說出來，而不是照舊沉默或生氣。例如，伴侶聊天時低頭回訊息，你可以說：「你剛剛看手機時，我有點不安，想先把這段聊完。」這是她描述的相處機會，不是保證能治癒舊傷。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "5. 比起替每個按讚定罪，先看自己期待什麼"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "兩人在對談中聊到，沒有說清楚期待的曖昧關係，有時會占去不少心力。Chan 也用「能量外洩」談社群互動：同樣是一個按讚，可能只是欣賞照片，也可能暗自期待對方來私訊。不能光靠一個動作判定越界；重要的是自己的意圖，以及彼此同意的界線。"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "兩個可以試試的小練習"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            {
+              "inlines": [
+                {
+                  "text": "放寬一項偏好，看看自己會注意到什麼。Chan 在訪談中分享，她曾請有意願的客戶約見九個不符合慣常類型的人，先把「非得找到那個人」的壓力拿掉，回頭觀察自己看重什麼。這是她的教練練習，不是研究證實有效的處方，也不必硬湊九人或放寬安全與價值觀底線。若彼此對交往有不同期待，先說清楚。"
+                }
+              ]
+            },
+            {
+              "inlines": [
+                {
+                  "text": "盤點一次自己的曖昧互動；下次小事勾起強烈情緒，也給自己一點時間。問問自己：「我在期待對方怎麼回應？」或「我現在不舒服的是哪件事？」如果對方值得信任，再試著用一句話說出不安。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "結語：一幅死鳥素描，為什麼值得掛起來？"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "西奈克說，他收到自己買的一幅死鳥素描時立刻後悔。一位藝術家朋友提醒他，一套好的收藏，可以容納各種情緒。他後來把畫裱起來掛在牆上。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            {
+              "text": "一段關係也不必只有好心情。與其問「我們怎麼又不舒服了」，有時更值得問：「這件事能不能說清楚？我們兩個都願意一起面對嗎？」"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "h-441ebb8ac8",
+          "inlines": [
+            {
+              "text": "參考來源"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            {
+              "inlines": [
+                {
+                  "text": "原始節目：How to Get Better at Love",
+                  "href": "https://www.youtube.com/watch?v=7Lpu0h0hqHw"
+                }
+              ]
+            },
+            {
+              "inlines": [
+                {
+                  "text": "訪談轉錄（第三方）",
+                  "href": "https://pod.wave.co/podcast/a-bit-of-optimism/the-dating-advice-making-us-worse-at-love-with-relationship-expert-amy-chan"
+                }
+              ]
+            },
+            {
+              "inlines": [
+                {
+                  "text": "Gilbert & Ebert：Decisions and Revisions（原始研究）",
+                  "href": "https://pubmed.ncbi.nlm.nih.gov/11999920/"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "source": "notion"
+    },
     {
       "id": "439ebb8a-c86a-81f0-a509-e81a9651716d",
       "title": "每 2 分鐘就被訊息打斷？Cal Newport 揭開「AI 工作廢料」陷阱與 3 招注意力重生藍圖",
